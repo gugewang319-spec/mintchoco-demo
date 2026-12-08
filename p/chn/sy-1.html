@@ -1,0 +1,571 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>渠道 · 上色样张 1 · 接力挂轨</title>
+<!-- 构图①「接力挂轨」上色样张：A 一级渠道页 / B 二级某个渠道 / C 试跑出错状态，竖着排在一页里。
+     材料只有一种：薄荷巧克力奶茶店。签条＝sg7 杯套签条；一级按钮＝巧克力牌；操作＝圆章、小料；上游目录＝送货箱。
+     组件取自 ../mc/mc.css + mc.js（页顶、底栏、状态色）；本页样式一律 y- 前缀，避免和库撞名。 -->
+<link rel="stylesheet" href="../mc/mc.css?v=3">
+<style>
+@font-face{font-family:yZK;src:url(sy-zk.ttf)}
+@font-face{font-family:yWK;src:url(sy-wk.ttf)}
+:root{--zk:yZK;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .23 0 0 0 0 .17 0 0 0 1.1 -.35'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+html,body{height:auto}
+body{overflow-x:hidden;overflow-y:auto;font-family:yWK,sans-serif;color:var(--ink);background-color:#e4f3ed;background-image:repeating-linear-gradient(90deg,#d7eee5 0,#d7eee5 18px,#edf8f3 18px,#edf8f3 36px)}
+.y-pg{width:min(100%,412px);margin:0 auto;position:relative;padding-bottom:40px}
+.y-pg img{display:block}
+/* ── 样张标题和段标 ── */
+.y-top{padding:40px 24px 8px;position:relative}
+.y-top h1{position:relative;font:30px/1 var(--zk);font-weight:400;letter-spacing:.04em;white-space:nowrap}
+.y-top h1 small{position:absolute;left:150px;top:24px;font:20px/1 Script;color:var(--mint-d);transform:rotate(-6deg)}
+.y-top p{margin-top:24px!important}
+.y-top p{margin-top:12px;font-size:13px;line-height:20px;color:var(--cocoa)}
+.y-top .y-leaf{position:absolute;right:10px;top:14px;width:34px;rotate:28deg}
+.y-top .y-bd{position:absolute;right:44px;top:20px;width:12px}
+.y-lab{position:relative;padding:44px 24px 12px}
+.y-lab .y-row{display:flex;align-items:center;gap:12px}
+.y-lab .y-sq{position:relative;width:32px;height:32px;flex:none}
+.y-lab .y-sq img{width:32px;height:32px}
+.y-lab .y-sq b{position:absolute;inset:0;display:grid;place-items:center;font:17px/1 BalooX;color:#f3e2c6;text-shadow:0 1px 0 #3a2117;padding-top:1px}
+.y-lab h2{font:20px/1 var(--zk);font-weight:400;letter-spacing:.04em}
+.y-lab h2 i{font:18px/1 Script;color:var(--mint-d);font-style:normal;margin-left:6px}
+.y-lab p{margin:8px 0 0 44px;font-size:12px;line-height:18px;color:var(--cocoa)}
+.y-wave{height:8px;margin:12px 0 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 5Q6 1 12 5T24 5' fill='none' stroke='%238a5c46' stroke-width='.9' opacity='.6'/%3E%3C/svg%3E") repeat-x 0 0/24px 8px}
+
+/* ── 一屏：L1 条纹（body）+ L2 远景字 + L3 场景层 ── */
+.y-scr{position:relative;overflow:hidden;width:100%}
+.y-l3{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(253,250,242,.34),rgba(253,250,242,.2) 45%,rgba(253,250,242,.12));border-top:1.2px solid rgba(138,92,70,.55)}
+.y-l3::after{content:"";position:absolute;inset:0;background:var(--grain) 0 0/180px 180px;mix-blend-mode:multiply;opacity:.1}
+.y-l2{position:absolute;pointer-events:none;font:150px/1 BalooX;color:#2f7d64;opacity:.06;letter-spacing:-.02em;white-space:nowrap}
+.y-l2v{position:absolute;pointer-events:none;writing-mode:vertical-rl;font:13px/1 Baloo;font-weight:700;letter-spacing:.5em;color:#2f7d64;opacity:.22}
+.y-scr .drizzle{z-index:25}
+.y-scr .lhead{z-index:20}
+.y-scr .ttl h1{font-family:var(--zk)}
+.y-scr .pnav{position:absolute;top:633px;bottom:auto}
+.y-scr .navfade{position:absolute;top:595px;bottom:auto;height:120px}
+.y-fold{position:absolute;left:0;right:0;height:0;border-top:1px dashed rgba(138,92,70,.28);pointer-events:none}
+.y-fold span{position:absolute;left:12px;top:3px;font:11px/1 Script;color:var(--cocoa);opacity:.6}
+.y-a{position:absolute}
+
+/* ── 计数小票（右上，今天出了多少单） ── */
+.y-ctr{position:absolute;z-index:22;width:72px;padding:14px 0 12px;text-align:center;background:linear-gradient(180deg,#f3ead8,#fffdf6 22%,#fdf8ec);box-shadow:1px 2px 0 rgba(91,58,44,.1),3px 7px 12px -6px rgba(91,58,44,.35);border-left:1px solid rgba(138,92,70,.22);border-right:1px solid rgba(138,92,70,.22)}
+.y-ctr::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:radial-gradient(circle at 4px 0,#fdf8ec 4px,transparent 4.5px) 0 0/8px 6px repeat-x}
+.y-ctr::before{content:"";position:absolute;left:8px;right:8px;top:8px;border-top:1px dashed rgba(138,92,70,.35)}
+.y-ctr small{display:block;font:11px/1 yWK;color:var(--cocoa);letter-spacing:.3em;margin-top:2px}
+.y-ctr b{font:26px/1.1 BalooX;color:var(--ink)}
+.y-ctr i{font:12px/1 var(--zk);font-style:normal;margin-left:1px;color:var(--cocoa)}
+
+/* ── 方案名 ── */
+.y-plan .k{display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;color:var(--cocoa);letter-spacing:.12em}
+.y-plan .k .dt{display:inline-flex;align-items:center;gap:4px}
+.y-plan .k .dt{position:relative;cursor:pointer}.y-plan .k .dt::before{content:"";position:absolute;inset:-18px -14px}
+.y-plan .k .dt i{width:5px;height:5px;border-radius:50%;background:#c9b6a5}
+.y-plan .k .dt i:first-child{width:8px;height:8px;background:var(--mint-d);box-shadow:inset 1px 1px 0 rgba(255,255,255,.5)}
+.y-plan h3{font:27px/1 var(--zk);font-weight:400;letter-spacing:.06em;margin-top:6px;white-space:nowrap}
+.y-plan h3 em{font:19px/1 Script;color:var(--mint-d);font-style:normal;margin-left:6px;display:inline-block;transform:rotate(-5deg)}
+.y-pick{display:flex;align-items:center;gap:4px;min-height:44px;font-size:13px;color:var(--ink)}
+.y-pick img{width:20px;rotate:-12deg}
+.y-pick svg{margin-left:2px}
+
+/* ── 杯套签条（sg7 语言） ── */
+.y-sl{position:absolute}
+.y-sl svg.bd{display:block;overflow:visible;position:relative;z-index:1}
+.y-sl>img{position:absolute;pointer-events:none;z-index:2}
+.y-sl>img.bk{z-index:0}
+.y-sl .mk{position:absolute;overflow:visible;pointer-events:none;z-index:3}
+.y-rb{position:absolute;z-index:3;font:12px/19px Script;color:#fbf6ea;text-align:left;padding-left:9px;white-space:nowrap;letter-spacing:.02em}
+.y-rb b{font:13px/19px BalooX;margin:0 4px 0 1px}
+.y-rb span{font:12px/19px var(--zk);letter-spacing:.06em}
+.y-rb.dk{color:var(--ink)}
+.y-in{position:absolute;z-index:3}
+.y-mn{display:block;font:700 14.5px/20px Baloo;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
+.y-mn small{font:600 11px Baloo;color:var(--cocoa);opacity:.75;letter-spacing:0}
+.y-ch{display:block;font-size:12px;line-height:18px;color:var(--cocoa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.y-ch b{font-weight:400;color:var(--ink)}
+.en{font-family:Baloo,yWK;font-weight:600;letter-spacing:.01em}
+.y-caps{display:flex;gap:3px;margin-top:3px;align-items:center}
+.y-caps img{width:15px;height:15px}
+.y-caps img.nx{opacity:.22}
+.y-lat{position:absolute;z-index:3;text-align:right;line-height:1;white-space:nowrap}
+.y-lat small{display:block;font:10px/1 yWK;color:var(--cocoa);letter-spacing:.2em;margin-bottom:3px}
+.y-lat b{font:18px/1 BalooX;color:var(--ink)}
+.y-lat i{font:11px/1 yWK;font-style:normal;color:var(--cocoa);margin-left:1px}
+.y-lat.bad b,.y-lat.bad small{color:#a8574a}
+.y-sl.dim .y-in,.y-sl.dim .y-lat{opacity:.62}
+.y-sl.sw{transform-origin:0 50%;animation:y-sw 5.3s ease-in-out infinite alternate}
+.y-sl.sw:nth-of-type(2n){animation-duration:6.9s;animation-delay:-2s}
+@keyframes y-sw{from{rotate:-.35deg}to{rotate:.35deg}}
+
+/* ── 一级巧克力牌 ── */
+.y-bar{position:absolute;display:block;padding:0;-webkit-tap-highlight-color:transparent}
+.y-bar svg{display:block;overflow:visible}
+.y-bar:active svg{translate:0 2px}
+.y-last{font-size:12px;line-height:18px;color:var(--cocoa)}
+.y-last b{font:13px/1 BalooX;color:var(--ink);font-weight:400}
+.y-last div{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;color:var(--ink)}
+.y-last img{width:16px}
+
+/* ── 手写注（彩铅） ── */
+.y-note{position:absolute;font:12px/16px yWK;color:#8a5c46;letter-spacing:.12em;opacity:.85;pointer-events:none}
+.y-note.v{writing-mode:vertical-rl}
+svg.y-pen{position:absolute;overflow:visible;pointer-events:none}
+
+/* ── 段名 ── */
+.y-h{position:absolute;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.y-h b{font:20px/1 var(--zk);font-weight:400;letter-spacing:.04em}
+.y-h i{font:17px/1 Script;color:var(--mint-d);font-style:normal}
+.y-h span{font-size:12px;color:var(--cocoa);letter-spacing:.04em}
+.y-h span b{font:13px/1 BalooX;color:var(--ink);letter-spacing:0}
+
+/* ── 小渠道签条（竖） ── */
+.y-track{position:absolute;left:0;right:0;overflow-x:auto;overflow-y:visible;scrollbar-width:none}
+.y-track::-webkit-scrollbar{display:none}
+.y-tin{position:relative;height:100%}
+.y-vt{position:absolute;z-index:2;top:0;width:72px;cursor:pointer;transform-origin:36px 4px;animation:y-sw2 4.6s ease-in-out infinite alternate}
+.y-vt:nth-child(2n){animation-duration:5.4s;animation-delay:-1.4s}.y-vt:nth-child(3n){animation-duration:6.1s;animation-delay:-3s}
+@keyframes y-sw2{from{rotate:-.9deg}to{rotate:.9deg}}
+.y-vt svg{display:block;overflow:visible}
+.y-vt .vn{position:absolute;left:0;right:0;top:34px;text-align:center;font:16px/1 var(--zk);letter-spacing:.06em}
+.y-vt .vpr{position:absolute;left:0;right:0;top:58px;text-align:center;font:600 11px/1 Baloo;color:var(--cocoa)}
+.y-vt .vk{position:absolute;left:0;right:0;top:74px;text-align:center;font:700 11px/1 Baloo;color:var(--ink);letter-spacing:.04em}
+.y-vt .vc{position:absolute;left:10px;font:19px/1 BalooX;color:var(--ink)}
+.y-vt .vc small{font:10px/1 yWK;color:var(--cocoa);margin-left:2px}
+.y-vt>img{position:absolute;pointer-events:none}
+.y-vt.add{animation:none}
+.y-vt.add .vn{color:var(--cocoa);font-size:14px;top:98px}
+
+/* ── 小料按钮（三级圆形小甜点） ── */
+.y-tp{position:absolute;border-radius:50%;background:var(--img) 50% 50%/104% 104% no-repeat;box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.55),1px 2px 0 rgba(91,58,44,.14),3px 7px 10px -5px rgba(91,58,44,.4);display:grid;place-items:center;-webkit-tap-highlight-color:transparent;transition:translate .2s cubic-bezier(.23,1,.32,1)}
+.y-tp b{font:16px/1 var(--zk);font-weight:400;color:var(--mint-dd);text-shadow:0 1px 0 rgba(255,255,255,.6);padding-top:1px}
+.y-tp::before{content:"";position:absolute;inset:-4px;border-radius:50%}
+.y-tp:active{translate:0 1px}
+.y-tpl{position:absolute;font-size:12px;line-height:16px;color:var(--cocoa);white-space:nowrap}
+
+/* ── 小票纸卷（最近调用） ── */
+.y-roll{position:absolute}
+.y-roll svg.pp{position:absolute;left:0;top:0;overflow:visible}
+.y-r{position:absolute;left:0;right:0;display:grid;grid-template-columns:28px minmax(0,1fr) auto;column-gap:12px;align-items:center}
+.y-r .ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#f8fcf9;box-shadow:0 0 0 1px rgba(138,92,70,.2),1px 2px 3px -1px rgba(91,58,44,.25);position:relative;z-index:1}
+.y-r .ic img{width:24px;height:24px}
+.y-r .t{min-width:0;font-size:14.5px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.y-r .t b{font:700 13.5px Baloo}
+.y-r .s{display:block;font-size:11px;line-height:16px;color:var(--cocoa);opacity:.8;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.y-r .tm{text-align:right;font:13px/18px BalooX;letter-spacing:.06em}
+.y-r .tm small{display:block;font:11px/16px yWK;letter-spacing:.06em;color:var(--mint-d)}
+.y-r .tm small.bad{color:#a8574a}
+.y-r .tm small.ev{color:var(--mint-dd)}
+.y-r.ev .t{color:#2f6e58}
+.y-r.ev .t em{font:15px/1 BalooX;font-style:normal;color:var(--mint-d)}
+
+/* ── 二级：渠道大签条里的字 ── */
+.y-cf{display:grid;grid-template-columns:32px minmax(0,1fr);row-gap:4px;align-items:baseline}
+.y-cf dt{font-size:11px;color:var(--cocoa);letter-spacing:.14em}
+.y-cf dd{font:700 14.5px/20px Baloo;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.y-cf dd small{font:600 11px Baloo;color:var(--cocoa)}
+
+/* ── 圆章（seal-vb5 蜡封 + 套色错位） ── */
+.y-seal{position:absolute;z-index:5;padding:0;-webkit-tap-highlight-color:transparent}
+.y-seal i{position:absolute;inset:0;display:block;transition:translate .25s cubic-bezier(.3,1.3,.5,1),scale .25s}
+.y-seal svg{position:absolute;inset:-14%;width:128%;height:128%;overflow:visible}
+.y-seal:active i{translate:0 1px;scale:.93}
+.y-seal::before{content:"";position:absolute;inset:-4px}
+
+/* ── 模型行（杯高＝上下文窗口） ── */
+.y-m{position:absolute;left:0;right:0}
+.y-m .cup{position:absolute;left:24px;bottom:12px;width:30px;border-style:solid;border-width:13px 0 3px;border-image:var(--img) 30 0 7 0 fill stretch}
+.y-m .cup.e{border-image-slice:34 0 7 0}
+.y-m .gnd{position:absolute;left:18px;bottom:7px;width:42px;height:8px;border-radius:50%;background:radial-gradient(closest-side,rgba(91,58,44,.28),transparent)}
+.y-m .ctx{position:absolute;left:14px;width:50px;text-align:center;bottom:-6px;font:10px/1 BalooX;color:var(--cocoa);letter-spacing:.04em}
+.y-m .mt2{position:absolute;left:72px;right:72px;bottom:14px}
+.y-m .y-mn{font-size:14.5px}
+.y-m .sb{display:block;font-size:12px;line-height:18px;color:var(--cocoa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.y-m .sb b{font:12.5px BalooX;color:var(--ink);font-weight:400}
+.y-m .sb.bad{color:#a8574a}
+.y-m.miss .y-mn{text-decoration:line-through;text-decoration-color:rgba(168,87,74,.8);text-decoration-thickness:1.4px;color:var(--cocoa)}
+.y-m .mk{position:absolute;overflow:visible}
+.y-m .ghost{position:absolute;left:24px;bottom:12px;overflow:visible}
+.y-sep{position:absolute;left:24px;right:24px;height:9px;background:radial-gradient(circle at 4.5px 4.5px,#fff8 0 .8px,#c9b6a5 1.1px 2.2px,transparent 2.6px) repeat-x 0 0/12px 9px;opacity:.7;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+
+/* ── 送货箱 ── */
+.y-crate{position:absolute}
+.y-crate svg{position:absolute;left:0;top:0;overflow:visible}
+.y-crate .cups{position:absolute;left:0;top:0;width:100%;height:100%}
+.y-cc{position:absolute;width:46px;border-style:solid;border-width:19px 0 4px;border-image:var(--img) 30 0 7 0 fill stretch;padding:0;cursor:pointer}
+.y-cc.up{translate:0 -30px}
+.y-cc:active{translate:0 -4px}
+.y-cc.up:active{translate:0 -34px}
+.y-lbl{position:absolute;text-align:center;line-height:1}
+.y-lbl b{display:block;font:700 13px/16px Baloo;color:var(--ink);white-space:nowrap}
+.y-lbl span{display:block;margin-top:3px;font:12px/14px BalooX;color:var(--mint-dd)}
+.y-lbl span small{font:10px yWK;color:var(--cocoa);margin-left:2px}
+.y-new{position:absolute;font:13px/1 var(--zk);color:#b0604f;pointer-events:none}
+
+/* ── 出单机 + 试跑小票 ── */
+.y-pr{position:absolute}
+.y-pr>img{width:100%;position:relative;z-index:2}
+.y-win{position:absolute;z-index:3;text-align:center;line-height:1}
+.y-win small{display:block;font:10px/1 yWK;color:var(--cocoa);letter-spacing:.3em;margin-bottom:4px}
+.y-win b{font:21px/1 BalooX;color:var(--ink)}
+.y-rc{position:absolute;z-index:4;padding:22px 14px 18px;background:linear-gradient(180deg,#b9a690,#efe6d4 5px,#fffdf6 22px,#fdf9ef 70%,#fbf5e8);box-shadow:2px 3px 0 rgba(91,58,44,.08),4px 10px 16px -8px rgba(91,58,44,.35);animation:y-print 1.6s cubic-bezier(.23,1,.32,1) .3s both}
+.y-rc::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:7px;background:radial-gradient(circle at 5px 0,#fbf5e8 5px,transparent 5.5px) 0 0/10px 7px repeat-x}
+@keyframes y-print{from{clip-path:inset(0 -30px 100% -30px);translate:0 -40px}to{clip-path:inset(0 -30px -30px -30px);translate:0 0}}
+.y-rc h4{position:relative;font:18px/1 var(--zk);font-weight:400;letter-spacing:.14em;color:#4a3027;text-align:center}
+.y-rc h4::after{content:attr(data-ink);position:absolute;left:0;right:0;top:0;color:#3f9a80;mix-blend-mode:multiply;opacity:.55;transform:translate(.06em,.05em)}
+.y-rc .d{text-align:center;font:11px/1 Baloo;font-weight:700;color:var(--cocoa);margin-top:6px;letter-spacing:.1em}
+.y-rc hr{border:0;border-top:1.2px dashed rgba(138,92,70,.45);margin:10px 0}
+.y-rc .l{display:grid;grid-template-columns:16px minmax(0,1fr);column-gap:6px;font-size:12px;line-height:17px;margin-top:6px}
+.y-rc .l img{width:16px;margin-top:1px}
+.y-rc .l b{font:12px BalooX}
+.y-rc .l .bad{color:#a8574a}
+.y-rc .l .ok{color:#2f6e58}
+.y-rc .qq{font-size:12px;line-height:18px;color:var(--ink);padding:2px 0}
+.y-rc .qq small{display:block;font-size:10px;color:var(--cocoa);letter-spacing:.2em}
+.y-rc .ft{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--cocoa);line-height:15px}
+
+/* 减少动效 */
+@media (prefers-reduced-motion:reduce){.y-sl.sw,.y-vt,.y-rc{animation:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <filter id="pencil" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="8" result="g"/><feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.75" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter>
+ <filter id="grainF" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComponentTransfer in="g" result="s"><feFuncA type="linear" slope=".16"/></feComponentTransfer><feBlend in="SourceGraphic" in2="s" mode="multiply" result="b"/><feComposite in="b" in2="SourceGraphic" operator="in"/></filter>
+ <linearGradient id="gMint" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0" stop-color="#e4f6ee"/><stop offset=".52" stop-color="#b4e0cc"/><stop offset="1" stop-color="#88c8ad"/></linearGradient>
+ <radialGradient id="gMintIn" cx="42%" cy="38%" r="65%"><stop offset="0" stop-color="#c9ebdc"/><stop offset=".68" stop-color="#b4e0cc"/><stop offset="1" stop-color="#96d1b7"/></radialGradient>
+ <linearGradient id="gChoco" x1="15%" y1="15%" x2="85%" y2="85%"><stop offset="0" stop-color="#bb8d70"/><stop offset=".55" stop-color="#8f6049"/><stop offset="1" stop-color="#683f2f"/></linearGradient>
+ <linearGradient id="gCream" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0" stop-color="#fffbf2"/><stop offset=".55" stop-color="#f6e9d0"/><stop offset="1" stop-color="#e6d1af"/></linearGradient>
+ <radialGradient id="gCreamIn" cx="45%" cy="42%" r="65%"><stop offset="0" stop-color="#fffdf8"/><stop offset=".75" stop-color="#fbf3e4"/><stop offset="1" stop-color="#efe0c5"/></radialGradient>
+ <linearGradient id="gBerry" x1="15%" y1="15%" x2="85%" y2="85%"><stop offset="0" stop-color="#fad2cb"/><stop offset=".55" stop-color="#ee9f97"/><stop offset="1" stop-color="#d47b73"/></linearGradient>
+ <linearGradient id="gDrip" x1="25%" y1="0" x2="75%" y2="100%"><stop offset="0" stop-color="#9c674c"/><stop offset=".55" stop-color="#6c4232"/><stop offset="1" stop-color="#56331f"/></linearGradient>
+ <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4b37"/><stop offset=".5" stop-color="#633d2d"/><stop offset="1" stop-color="#523224"/></linearGradient>
+ <linearGradient id="gSeg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#875640"/><stop offset="1" stop-color="#5f3a2b"/></linearGradient>
+ <linearGradient id="gFoil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8f1e6"/><stop offset=".45" stop-color="#9fd6c3"/><stop offset="1" stop-color="#6fb89f"/></linearGradient>
+ <linearGradient id="gStick" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d5a43"/><stop offset=".35" stop-color="#6e4332"/><stop offset="1" stop-color="#4f3024"/></linearGradient>
+ <linearGradient id="gStickH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d5a43"/><stop offset=".35" stop-color="#6e4332"/><stop offset="1" stop-color="#4f3024"/></linearGradient>
+ <linearGradient id="gKraft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd3a6"/><stop offset="1" stop-color="#d9b47f"/></linearGradient>
+ <linearGradient id="gKraftD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c7349"/><stop offset="1" stop-color="#c39b6a"/></linearGradient>
+ <linearGradient id="gFlap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2dcb3"/><stop offset="1" stop-color="#ddb985"/></linearGradient>
+ <pattern id="halftone" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#2f6e58"/></pattern>
+ <pattern id="flute" width="4" height="6" patternUnits="userSpaceOnUse"><path d="M2 0v6" stroke="#a5784c" stroke-width="1.1" opacity=".55"/></pattern>
+</defs></svg>
+
+<div class="y-pg" id="pg">
+ <header class="y-top">
+  <h1>渠道 · 上色样张<small>colour proof</small></h1>
+  <p>构图①「接力挂轨」上色。签条、巧克力牌、圆章、小料、送货箱，都取自同一家薄荷巧克力奶茶店。</p>
+  <img class="y-leaf" src="../tok/tg-leaf.png" alt=""><img class="y-bd" src="../tok/tg-bead.png" alt="">
+  <div class="y-wave"></div>
+ </header>
+
+ <div class="y-lab"><div class="y-row"><span class="y-sq"><img src="../tok/rs-square.png" alt=""><b>A</b></span><h2>一级 · 渠道页<i>relay</i></h2></div><p>首屏只有一个主角：日常聊天先找谁、没回轮到谁。</p></div>
+ <section class="y-scr" id="A" aria-label="一级：渠道页"></section>
+
+ <div class="y-lab"><div class="y-row"><span class="y-sq"><img src="../tok/rs-square.png" alt=""><b>B</b></span><h2>二级 · 主渠道<i>inside</i></h2></div><p>地址、钥匙、在用的模型；上游新来的在送货箱里，点一杯就放进来。</p></div>
+ <section class="y-scr" id="B" aria-label="二级：主渠道"></section>
+
+ <div class="y-lab"><div class="y-row"><span class="y-sq"><img src="../tok/rs-square.png" alt=""><b>C</b></span><h2>状态 · 试跑出错<i>test run</i></h2></div><p>1 号钥匙不对没回，2 号接上；出单机吐一张小票。</p></div>
+ <section class="y-scr" id="C" aria-label="状态：试跑出错"></section>
+</div>
+
+<script src="../ui.js?v=68"></script>
+<script src="../mc/mc.js?v=3"></script>
+<script>
+(function(){
+const INK='#5b3a2c',C='#8a5c46',P='#fbf6ea',TOK='../tok/';
+const ST=MC.STATES,CUP={ok:'mint',making:'cocoa',fail:'berry',warn:'caramel',empty:'empty'};
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let n=0;const uid=p=>(p||'y')+(n++);
+const el=(h,parent)=>{const t=document.createElement('template');t.innerHTML=h.trim();const e=t.content.firstChild;parent&&parent.appendChild(e);return e};
+
+/* 小料＝能力：流式 / 工具 / 思考 / 看图 / 缓存 */
+const CAP=[['drop','流式'],['square','工具'],['leaf','思考'],['ice','看图'],['pearl','缓存']];
+const caps=s=>`<span class="y-caps" aria-label="能力：${CAP.filter((c,i)=>s[i]==='1').map(c=>c[1]).join('、')}">${CAP.map((c,i)=>`<img class="${s[i]==='1'?'':'nx'}" src="${TOK}rs-${c[0]}.png" alt="">`).join('')}</span>`;
+
+/* ── 杯套签条：左缺口、右压褶 ── */
+function sbody(x0,x1,t,h,c){const r=c,m=t+h/2,nn=7,k=Math.max(3,Math.round(h/16)),st=h/k,b=st/2;
+ let d=`M${x0+r} ${t}H${x1}`;for(let i=0;i<k;i++)d+=`A${b} ${b} 0 0 1 ${x1} ${t+st*(i+1)}`;
+ return d+`H${x0+r}Q${x0} ${t+h} ${x0} ${t+h-r}V${m+nn}L${x0+nn} ${m}L${x0} ${m-nn}V${t+r}Q${x0} ${t} ${x0+r} ${t}Z`}
+function sleeve(o){ /* o:{x,y,w,h,st,dash,dim,rb,rbW,leaf,mark,inner,lat,sw,big} x,y=签条本体左上 */
+ const id=uid('s'),T=30,x0=8,G=o.w,x1=G-16,H=o.h,s=ST[o.st]||ST.empty,tagX=x0+16,tagW=o.rbW||86;
+ const B=sbody(x0,x1,T,H,8),cell=o.big?[24,19]:[20,16];
+ let g=`<svg class="bd" width="${G}" height="${T+H+12}" aria-hidden="true"><defs>
+ <linearGradient id="f${id}" x1="0" x2="1"><stop offset=".25" stop-color="${P}"/><stop offset="1" stop-color="${s.tint}"/></linearGradient>
+ <linearGradient id="m${id}" x1="0" x2="1"><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient>
+ <mask id="k${id}"><rect width="${G}" height="${T+H+12}" fill="url(#m${id})"/></mask>
+ <pattern id="d${id}" width="${cell[0]}" height="${cell[1]}" patternUnits="userSpaceOnUse" patternTransform="translate(${x1%cell[0]} ${T+2})"><rect x="1.5" y="1.5" width="${cell[0]-3}" height="${cell[1]-3}" rx="2.5" fill="${s.dia}" opacity=".55"/><path d="M4 ${cell[1]-3.5}V4.5Q4 4 4.5 4H${cell[0]-4}" fill="none" stroke="#fff" stroke-width=".8" opacity=".55"/></pattern>
+ <linearGradient id="b${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.band[0]}"/><stop offset="1" stop-color="${s.band[1]}"/></linearGradient>
+ <clipPath id="c${id}"><path d="${B}"/></clipPath></defs>
+ <path d="${sbody(x0+3,x1+3,T+7,H,8)}" fill="${INK}" opacity=".07"/><path d="${sbody(x0,x1,T+3,H,8)}" fill="${INK}" opacity=".15"/>
+ <path d="${B}" fill="${o.dash?'rgba(252,250,244,.55)':`url(#f${id})`}"/>
+ <g clip-path="url(#c${id})">${o.dash?'':`<rect x="0" y="${T}" width="${G}" height="${H}" fill="url(#d${id})" mask="url(#k${id})"/>`}`;
+ {let w=`M0 ${T+H}V${T+H-(o.big?12:6)}`;const sp=o.big?24:16;for(let x=0;x<G;x+=sp)w+=`q${sp/4} -${o.big?4:3} ${sp/2} 0t${sp/2} 0`;g+=`<path d="${w}V${T+H}Z" fill="${s.band[1]}" opacity="${o.big?.4:.3}"/>`+(o.big?`<path d="${w.replace(/V[\d.]+Z?$/,'')}" fill="none" stroke="${INK}" stroke-width=".7" opacity=".3"/>`:'')}
+ g+=`<path d="M${x0+2} ${T+1.5}H${x1-6}" stroke="#fff" stroke-width="1.2" opacity=".8" stroke-linecap="round"/></g>`;
+ g+=`<path d="${B}" fill="none" stroke="${INK}" stroke-width="1.4" ${o.dash?'stroke-dasharray="6 4"':''}/>`;
+ g+=`<path d="${sbody(x0+4,x1-4,T+4,H-(o.big?18:12),5)}" fill="none" stroke="${C}" stroke-width=".7" opacity=".35"/>`;
+ if(o.rb)g+=`<path d="M${tagX} ${T-10}H${tagX+tagW}l-6 9.5 6 9.5H${tagX}Z" fill="url(#b${id})" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/><path d="M${tagX+3} ${T-7}H${tagX+tagW-8}l-4 6.5 4 6.5H${tagX+3}Z" fill="none" stroke="${P}" stroke-width=".7" opacity=".6"/>`;
+ g+='</svg>';
+ const cx=x1-2,cy=T+H/2,cw=30,ch=36,mk={ok:'ok',fail:'fail',making:'making'}[o.mark||''];
+ let im=`<img src="${TOK}tg-${CUP[o.cupSt||o.st]}.png" style="left:${cx-cw/2}px;top:${cy-ch/2}px;width:${cw}px;height:${ch}px" alt="">`
+  +`<img src="${TOK}tg-bead.png" style="left:${x0-6}px;top:${cy-7}px;width:14px;height:14px" alt="">`
+  +(o.rb?`<img class="bk" src="${TOK}tg-straw.png" style="left:${tagX+tagW-15}px;top:${T-36}px;height:32px" alt="">`:'')
+  +(o.leaf?`<img src="${TOK}tg-leaf.png" style="left:${x1-(o.big?70:62)}px;top:${T-(o.big?20:16)}px;width:${o.big?32:24}px;transform:rotate(-14deg)" alt="">`:'')
+  +(mk?`<svg class="mk" width="18" height="18" viewBox="-9 -9 18 18" style="left:${cx-9}px;top:${cy-4}px">${MC.mark(mk)}</svg>`:'');
+ const e=el(`<div class="y-sl${o.dim?' dim':''}${o.sw&&!RM?' sw':''}" style="left:${o.x-x0}px;top:${o.y-T}px;width:${G}px">${g}${im}${o.rb?`<span class="y-rb${o.st==='empty'?' dk':''}" style="left:${tagX}px;top:${T-10}px;width:${tagW-6}px">${o.rb}</span>`:''}<div class="y-in" style="left:${x0+20}px;right:${o.inR||100}px;top:${T}px;height:${H}px;display:flex;flex-direction:column;justify-content:center">${o.inner||''}</div>${o.lat||''}</div>`);
+ e.dataset.cx=cx;e.dataset.cy=cy;return e}
+
+/* ── 一级巧克力牌：薄荷锡纸 + 排块 + 白巧嵌字 + 一口咬痕 ── */
+function bar(w,h,label){const id=uid('b'),fw=34,r=9,x0=fw-12,sg=h-14,gx=x0+10;
+ const rr=(x,y,ww,hh,rad)=>`M${x+rad} ${y}H${x+ww-rad}Q${x+ww} ${y} ${x+ww} ${y+rad}V${y+hh-rad}Q${x+ww} ${y+hh} ${x+ww-rad} ${y+hh}H${x+rad}Q${x} ${y+hh} ${x} ${y+hh-rad}V${y+rad}Q${x} ${y} ${x+rad} ${y}Z`;
+ const body=rr(x0,0,w-x0,h,r),seg=(x,y,ww,hh)=>`<path d="${rr(x,y,ww,hh,4)}" fill="url(#gSeg)"/><path d="M${x+1.5} ${y+hh-4}V${y+4}Q${x+1.5} ${y+1.5} ${x+4} ${y+1.5}H${x+ww-4}" fill="none" stroke="#c99a7a" stroke-width="1.1" opacity=".55" stroke-linecap="round"/><path d="M${x+ww-1.2} ${y+5}V${y+hh-4}Q${x+ww-1.2} ${y+hh-1.2} ${x+ww-4} ${y+hh-1.2}H${x+5}" fill="none" stroke="#2e1a12" stroke-width="1.1" opacity=".45" stroke-linecap="round"/>`;
+ const px=gx+2*(sg/2+4),pw=w-px-10;
+ let s=`<svg width="${w+6}" height="${h+10}" viewBox="0 0 ${w+6} ${h+10}" aria-hidden="true"><defs><mask id="bt${id}"><rect x="-10" y="-10" width="${w+30}" height="${h+30}" fill="#fff"/><circle cx="${w-3}" cy="2" r="11" fill="#000"/><circle cx="${w-17}" cy="-4" r="9" fill="#000"/><circle cx="${w+3}" cy="16" r="7" fill="#000"/></mask></defs>
+ <g mask="url(#bt${id})"><path d="${body}" transform="translate(4 7)" fill="${INK}" opacity=".1"/><path d="${body}" transform="translate(1.5 3)" fill="#3a2117" opacity=".3"/>
+ <path d="${body}" fill="url(#gBar)" stroke="#3d2419" stroke-width="1.3"/>
+ ${seg(gx,7,sg/2,sg/2-2)}${seg(gx,7+sg/2+2,sg/2,sg/2-2)}${seg(gx+sg/2+4,7,sg/2,sg/2-2)}${seg(gx+sg/2+4,7+sg/2+2,sg/2,sg/2-2)}
+ <path d="${rr(px,7,pw,h-14,6)}" fill="#55331f" opacity=".55"/><path d="M${px+1.5} ${h-11}V${12}Q${px+1.5} ${8.5} ${px+5} ${8.5}H${px+pw-6}" fill="none" stroke="#2e1a12" stroke-width="1.3" opacity=".55" stroke-linecap="round"/><path d="M${px+pw-1} ${12}V${h-10}Q${px+pw-1} ${h-8} ${px+pw-5} ${h-8}H${px+6}" fill="none" stroke="#c99a7a" stroke-width="1.1" opacity=".5" stroke-linecap="round"/>
+ <ellipse cx="${gx+7}" cy="11" rx="4" ry="1.6" fill="#fff" opacity=".28" transform="rotate(-20 ${gx+7} 11)"/>
+ </g>
+ <defs><clipPath id="bc${id}"><path d="${body}"/></clipPath></defs>
+ <g clip-path="url(#bc${id})" mask="url(#bt${id})" fill="none"><g stroke="#9a6a50" stroke-width="5" opacity=".9"><circle cx="${w-3}" cy="2" r="12.2"/><circle cx="${w-17}" cy="-4" r="10.2"/><circle cx="${w+3}" cy="16" r="8.2"/></g><g stroke="#3d2419" stroke-width="2.6"><circle cx="${w-3}" cy="2" r="11"/><circle cx="${w-17}" cy="-4" r="9"/><circle cx="${w+3}" cy="16" r="7"/></g></g>
+ <circle cx="${w+4}" cy="-4" r="1.6" fill="#6e4332"/><circle cx="${w-1}" cy="-10" r="1.1" fill="#6e4332"/><circle cx="${w+10}" cy="4" r="1.2" fill="#6e4332"/>
+ <path d="M0 ${r}Q0 0 ${r} 0H${fw}l-3 5 4 4-4 5 4 5-4 5 4 5-4 5 4 5-4 5 3 ${h-48}H${r}Q0 ${h} 0 ${h-r}Z" fill="url(#gFoil)" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/>
+ <path d="M3 9L12 3L16 14L6 20Z" fill="#fff" opacity=".38"/><path d="M16 14L27 9L24 24L13 27Z" fill="#3f9a80" opacity=".14"/><path d="M6 20L13 27L9 38L3 33Z" fill="#3f9a80" opacity=".12"/><path d="M13 27L24 24L27 37L15 41Z" fill="#fff" opacity=".3"/><path d="M9 38L15 41L13 ${h-3}L4 ${h-6}Z" fill="#fff" opacity=".22"/><path d="M15 41L27 37L28 ${h-4}L13 ${h-3}Z" fill="#3f9a80" opacity=".1"/>
+ <path d="M3 9L12 3L16 14L27 9M6 20L16 14L13 27L24 24M3 33L9 38L15 41L27 37M9 38L13 27" fill="none" stroke="#3f9a80" stroke-width=".6" opacity=".35"/>
+ <path d="M7 6L11 4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>
+ <text x="${px+pw/2}" y="${h/2+1.2}" text-anchor="middle" dominant-baseline="central" font-family="yZK" font-size="19" letter-spacing="3" fill="#2a160e" opacity=".7">${label}</text>
+ <text x="${px+pw/2}" y="${h/2}" text-anchor="middle" dominant-baseline="central" font-family="yZK" font-size="19" letter-spacing="3" fill="#f4e4c8">${label}</text>
+ </svg>`;return s}
+
+/* ── 圆章：mint＝6 瓣薄荷蜡封，berry＝奶油底莓果圈 + 巧克力淋酱；字做套色错位 ── */
+function seal(ch,kind,size,label,x,y){const fs=size<44?31:27,mint=kind==='mint';
+ const shape='M50 10.5C56.5 10.5 62.2 16 67.8 19.3C73.4 22.5 81 24.6 84.2 30.3C87.5 35.9 85.5 43.5 85.5 50C85.5 56.5 87.5 64.1 84.2 69.8C81 75.4 73.4 77.5 67.8 80.7C62.2 84 56.5 89.5 50 89.5C43.5 89.5 37.8 84 32.2 80.7C26.6 77.5 19 75.4 15.8 69.8C12.5 64.1 14.5 56.5 14.5 50C14.5 43.5 12.5 35.9 15.8 30.3C19 24.6 26.6 22.5 32.2 19.3C37.8 16 43.5 10.5 50 10.5Z';
+ const txt=`<text x="51.4" y="51.3" text-anchor="middle" dominant-baseline="central" font-family="yZK" font-size="${fs}" fill="${mint?'#e3a08f':'#7cc4ad'}" opacity=".6" style="mix-blend-mode:multiply">${ch}</text><text x="50" y="50.9" text-anchor="middle" dominant-baseline="central" font-family="yZK" font-size="${fs}" fill="#fff" opacity=".7">${ch}</text><text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-family="yZK" font-size="${fs}" fill="${mint?'#2b6652':'#a8574a'}" style="mix-blend-mode:multiply">${ch}</text>`;
+ const art=mint?`<path d="M67.2 19.6C67.8 12.8 74.8 8.4 82 9.6C81.4 16.8 75.4 21.8 67.2 19.6Z" fill="url(#gMint)" stroke="${C}" stroke-width="1.15" stroke-linejoin="round"/><path d="M68.5 18.8Q74.5 14.6 80.2 10.8" fill="none" stroke="${C}" stroke-width=".65" opacity=".65"/>
+ <path d="${shape}" transform="translate(1.5 3)" fill="${C}" opacity=".16"/><g filter="url(#grainF)"><path d="${shape}" fill="url(#gMint)" stroke="${C}" stroke-width="1.15" stroke-linejoin="round"/><path d="M19.8 33C22.8 26.8 28.8 23.4 34.8 20.6" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.7" stroke-linecap="round"/>
+ <circle cx="50" cy="50" r="31.2" fill="url(#gChoco)" stroke="${C}" stroke-width=".65" stroke-opacity=".65"/><circle cx="50" cy="50" r="26.2" fill="url(#gMintIn)" stroke="${C}" stroke-width=".65" stroke-opacity=".65"/><path d="M26.6 46A24.4 24.4 0 0 1 71.8 39.2" fill="none" stroke="#2b6652" stroke-opacity=".14" stroke-width="2.2" stroke-linecap="round"/>${txt}</g>`
+ :`<circle cx="51.5" cy="53" r="37" fill="${C}" opacity=".16"/><g filter="url(#grainF)"><circle cx="50" cy="50" r="37" fill="url(#gCream)" stroke="${C}" stroke-width="1.15"/><path d="M21.8 30.8A34.2 34.2 0 0 0 16.2 46" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.8" stroke-linecap="round"/>
+ <circle cx="50" cy="50" r="30.6" fill="url(#gBerry)" stroke="${C}" stroke-width=".65" stroke-opacity=".65"/><circle cx="50" cy="50" r="26.2" fill="url(#gCreamIn)" stroke="${C}" stroke-width=".65" stroke-opacity=".65"/>
+ <path d="M32.5 17.4A37 37 0 0 1 67.5 17.4C68.2 19.6 66.2 22.3 63.6 22.1C61.3 21.9 60.4 19.9 58.8 20.6C57.2 21.3 57.8 30.4 54.4 30.6C51 30.8 51.6 21.6 49 20.7C45.8 19.5 41.2 21.6 36.2 20.5C33.4 19.8 31.8 18.7 32.5 17.4Z" fill="url(#gDrip)" stroke="${C}" stroke-width=".95" stroke-linejoin="round"/><path d="M38.8 16.5Q48 14.3 56.5 16" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.35" stroke-linecap="round"/>${txt}</g>`;
+ return `<button class="y-seal" aria-label="${label}" style="left:${x}px;top:${y}px;width:${size}px;height:${size}px"><i style="rotate:${mint?6:-7}deg"><svg viewBox="0 0 100 100" aria-hidden="true">${art}</svg></i></button>`}
+
+/* 小料按钮 */
+const topping=(img,x,y,s,inner,label)=>`<button class="y-tp" aria-label="${label}" style="--img:url(${TOK}rs-${img}.png);left:${x}px;top:${y}px;width:${s}px;height:${s}px">${inner}</button>`;
+/* 彩铅线 */
+const pen=(x,y,w,h,d,col,extra,z)=>`<svg class="y-pen" style="left:${x}px;top:${y}px;z-index:${z||4}" width="${w}" height="${h}" aria-hidden="true"><g filter="url(#pencil)" fill="none" stroke="${col||'#8a5c46'}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</g>${extra||''}</svg>`;
+const sec=(b,i,s)=>`<b>${b}</b>${i?`<i>${i}</i>`:''}${s?`<span>${s}</span>`:''}`;
+
+/* 巧克力棒（竖 / 横） */
+function stickV(x,y,h){return `<svg class="y-a" style="left:${x-9}px;top:${y-6}px;z-index:1" width="18" height="${h+16}" aria-hidden="true">
+ <rect x="5" y="9" width="10" height="${h}" rx="5" fill="${INK}" opacity=".14"/>
+ <rect x="4" y="${h-10}" width="10" height="16" rx="4" fill="#e6c48f" stroke="${INK}" stroke-width="1.2"/><path d="M6 ${h-4}h6M6 ${h}h6" stroke="#c49a62" stroke-width="1"/>
+ <path d="M4 10Q4 6 9 6T14 10V${h-12}q-1.5 4-3 0t-3 1-4-1Z" fill="url(#gStick)" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>
+ <path d="M6.3 12V${h-16}" stroke="#c99a7a" stroke-width="1.1" opacity=".55" stroke-linecap="round"/></svg>`}
+function stickH(x,y,w){return `<svg class="y-a" style="left:${x}px;top:${y-6}px;z-index:1" width="${w}" height="20" aria-hidden="true"><rect x="0" y="9" width="${w}" height="10" rx="5" fill="${INK}" opacity=".12"/><path d="M-6 6H${w+6}V16H-6Z" fill="url(#gStickH)" stroke="${INK}" stroke-width="1.2"/><path d="M-6 8.2H${w+6}" stroke="#c99a7a" stroke-width="1.1" opacity=".5"/></svg>`}
+
+/* 场景层 + 远景 */
+function scene(S,h,big,vtxt){S.style.height=h+'px';S.innerHTML='';el(`<div class="y-l3"></div>`,S);
+ if(big)el(`<div class="y-l2" style="right:-34px;top:${big[1]}px">${big[0]}</div>`,S);
+ if(vtxt)el(`<div class="y-l2v" style="right:6px;top:${vtxt[1]}px">${vtxt[0]}</div>`,S)}
+function head(S,title,en,ctr){S.appendChild(MC.head({title,en,back:'回到设置'}));el(`<img class="drizzle" src="../mc/img/drizzle.png" alt="">`,S);
+ el(`<div class="y-ctr" style="right:18px;top:40px" aria-label="${ctr[0]} ${ctr[1]} ${ctr[2]}"><small>${ctr[0]}</small><b>${ctr[1]}</b><i>${ctr[2]}</i></div>`,S)}
+function nav(S){MC.nav('设置',{dots:[]});const f=document.body.lastElementChild,nv=f,fd=nv.previousElementSibling;S.append(fd,nv);el(`<div class="y-fold" style="top:715px"><span>first screen · 715</span></div>`,S)}
+
+/* ── 液面（方案杯里的奶茶，只这一小块会晃） ── */
+const LQ=[];
+function planCup(S,x,y){const w=40,h=48,id=uid('pc');
+ const e=el(`<div class="y-a" style="left:${x}px;top:${y}px;width:${w+16}px;height:${h+30}px;z-index:3" aria-hidden="true">
+ <img src="${TOK}tg-straw.png" style="position:absolute;left:${w-12}px;top:-6px;height:44px;rotate:16deg">
+ <svg style="position:absolute;left:0;top:14px;overflow:visible" width="${w}" height="${h}"><defs><clipPath id="${id}"><path d="M2 2L6 ${h-3}Q${w/2} ${h+1} ${w-6} ${h-3}L${w-2} 2Z"/></clipPath><linearGradient id="l${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9efe5"/><stop offset=".6" stop-color="#a6dcc6"/><stop offset="1" stop-color="#7cc4ad"/></linearGradient></defs>
+ <path d="M4 ${h+3}h${w-4}" stroke="${INK}" stroke-width="5" opacity=".12" stroke-linecap="round"/>
+ <path d="M2 2L6 ${h-3}Q${w/2} ${h+1} ${w-6} ${h-3}L${w-2} 2Z" fill="rgba(255,255,255,.45)"/>
+ <g clip-path="url(#${id})"><path class="lq" d="" fill="url(#l${id})"/><path class="lqf" d="" fill="none" stroke="#fff" stroke-width="1.6" opacity=".9"/>
+ <circle cx="12" cy="${h-8}" r="4.2" fill="#5b3a2c"/><circle cx="21" cy="${h-6}" r="4.2" fill="#6d4636"/><circle cx="28" cy="${h-10}" r="4.2" fill="#5b3a2c"/><circle cx="17" cy="${h-14}" r="4.2" fill="#6d4636"/>
+ <circle cx="11" cy="${h-9.5}" r="1.2" fill="${P}" opacity=".6"/><circle cx="27" cy="${h-11.5}" r="1.2" fill="${P}" opacity=".6"/></g>
+ <path d="M2 2L6 ${h-3}Q${w/2} ${h+1} ${w-6} ${h-3}L${w-2} 2" fill="none" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/>
+ <path d="M7 8L9.5 ${h-10}" stroke="#fff" stroke-width="1.6" opacity=".7" stroke-linecap="round"/>
+ <rect x="-1" y="-1" width="${w+2}" height="5" rx="2.5" fill="${P}" stroke="${INK}" stroke-width="1.2"/></svg></div>`,S);
+ LQ.push({e,w,h,lv:16,t:Math.random()*9})}
+let lqOn=0;function lqFrame(t){for(const q of LQ){if(!q.vis&&!q.once)continue;q.once=0;const N=14,pts=[];
+  for(let i=0;i<=N;i++){const x=q.w*i/N,a=RM?0:1;pts.push([x,q.lv+a*(Math.sin(t/900+i*.55+q.t)*1.6+Math.sin(t/1530-i*.9)*1.1)])}
+  let d=`M0 ${pts[0][1]}`;pts.forEach(p=>d+=`L${p[0].toFixed(1)} ${p[1].toFixed(2)}`);
+  q.e.querySelector('.lq').setAttribute('d',d+`V${q.h+4}H0Z`);q.e.querySelector('.lqf').setAttribute('d',d)}
+ if(!RM)requestAnimationFrame(lqFrame)}
+
+/* ═════════════ A 一级：渠道页 ═════════════ */
+function buildA(W){const S=document.getElementById('A');scene(S,1330,['RELAY',230],['MINT CHOCO · ORDER RELAY',760]);
+ head(S,'渠道','channel',['今日','128','次']);
+ planCup(S,10,108);
+ el(`<div class="y-a y-plan" style="left:62px;top:116px"><div class="k">回复方案<span class="dt" role="button" tabindex="0" aria-label="切换方案，共 2 个"><i></i><i></i></span></div><h3>日常聊天${W>=400?'<em>daily chat</em>':''}</h3></div>`,S);
+ el(`<button class="y-a y-pick" style="right:20px;top:128px" aria-label="思考档位：中等，点开换"><img src="${TOK}rs-leaf.png" alt="">思考 · 中等<svg width="10" height="8" viewBox="0 0 10 8"><path d="M1.5 2l3.5 4 3.5-4" fill="none" stroke="${C}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`,S);
+ const RX=30,ys=[188,284,380,476],hs=[72,72,72,56];
+ S.insertAdjacentHTML('beforeend',stickV(RX,164,388));
+ const D=[
+  {st:'ok',mark:'ok',rb:'No.<b>1</b><span>先上</span>',rbW:84,leaf:1,m:'claude-sonnet-4-5',sfx:'-20250929',c:'主渠道',p:'Anthropic',cp:'11111',lat:['上次','1.8','秒']},
+  {st:'ok',mark:'ok',rb:'No.<b>2</b><span>接力</span>',rbW:84,m:'claude-sonnet-4-5',sfx:'-20250929',c:'备用',p:'Anthropic',cp:'11111',lat:['上次','2.4','秒']},
+  {st:'empty',rb:'No.<b>3</b><span>兜底</span>',rbW:84,m:'gemini-2.5-flash',c:'便宜站',p:'Gemini',cp:'10110',lat:null,latH:'<small>还没</small><small>轮到过</small>'},
+  {st:'empty',dash:1,dim:1,rb:'No.<b>4</b><span>停用</span>',rbW:84,m:'gpt-4.1-mini',c:'试用站',p:'停用，不会轮到它',cp:'',lat:null}];
+ D.forEach((d,i)=>{const x=52+16*i,y=ys[i],w=W-12-x;
+  S.insertAdjacentHTML('beforeend',`<svg class="y-a" style="left:${RX+4}px;top:${y+hs[i]/2-5}px;z-index:1" width="${x-RX-4}" height="10" aria-hidden="true"><path d="M0 2H${x-RX-4}V8H0Z" fill="url(#gStickH)" stroke="${INK}" stroke-width="1.1"/></svg>`);
+  const inner=`<b class="y-mn">${d.m}${d.sfx?`<small>${d.sfx}</small>`:''}</b><span class="y-ch"><b>${d.c}</b> · ${/^[A-Za-z]/.test(d.p)?`<span class="en">${d.p}</span>`:d.p}</span>${d.cp?caps(d.cp):''}`;
+  const lat=d.lat?`<div class="y-lat" style="right:52px;top:${30+hs[i]/2-15}px"><small>${d.lat[0]}</small><b>${d.lat[1]}</b><i>${d.lat[2]}</i></div>`:d.latH?`<div class="y-lat" style="right:52px;top:${30+hs[i]/2-14}px">${d.latH}</div>`:'';
+  const s=sleeve({x,y,w,h:hs[i],st:d.st,mark:d.mark,dash:d.dash,dim:d.dim,rb:d.rb,rbW:d.rbW,leaf:d.leaf,inner,lat,inR:d.lat||d.latH?100:60,sw:1});
+  s.style.zIndex=10-i;s.setAttribute('role','button');s.tabIndex=0;s.setAttribute('aria-label',`${i+1} 号 ${d.m} · ${d.c}`);S.appendChild(s)});
+ // 白巧克力裱的往下小箭头（流向）
+ S.insertAdjacentHTML('beforeend',`<svg class="y-a" style="left:${RX-5}px;top:268px;z-index:2" width="10" height="200" aria-hidden="true">${[0,96,192].map(o=>`<path d="M2 ${o}l3 3.5 3-3.5M2 ${o+5}l3 3.5 3-3.5" fill="none" stroke="#f4e4c8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>`);
+ el(`<div class="y-note v" style="left:3px;top:292px">没回就往下</div>`,S);
+ S.insertAdjacentHTML('beforeend',pen(2,392,16,26,`<path d="M8 2C9 8 7 14 8 22M4 17l4 6 4-6"/>`));
+ // 一级：试跑方案
+ el(`<div class="y-a y-last" style="left:24px;top:562px">上次试跑 <b>22:40</b><div><img src="${MC.cup('ok')}" alt="">1 号回好了</div></div>`,S);
+ const bw=Math.min(196,W-176);el(`<button class="y-bar" style="left:${W-20-bw}px;top:556px" aria-label="试跑方案">${bar(bw,52,'试跑方案')}</button>`,S);
+ nav(S);
+ // ── 渠道（横签条）
+ el(`<div class="y-h" style="left:24px;top:740px">${sec('渠道','channels','4 个 · 一把钥匙一个')}</div>`,S);
+ const tr=el(`<div class="y-track" style="top:772px;height:176px" role="listbox" aria-label="渠道"><div class="y-tin" style="width:${Math.max(W,420)}px"></div></div>`,S),tin=tr.firstChild;
+ tin.insertAdjacentHTML('beforeend',stickH(0,12,Math.max(W,420)));
+ const CH=[['主渠道','OpenAI','a1b2',5,'ok',1],['备用','Anthropic','c3d4',6,'ok'],['便宜站','Gemini','e5f6',4,'warn'],['试用站','OpenAI','7a8b',2,'fail']];
+ CH.forEach((c,i)=>tin.appendChild(vtag(20+i*80,c)));
+ const ad=vtag(340,null);tin.appendChild(ad);
+ // ── 最近调用（小票纸卷）
+ el(`<div class="y-h" style="left:24px;top:972px">${sec('最近调用','receipts','')}</div>`,S);
+ roll(S,16,1008,W-32);
+ el(`${topping('drop',W/2-56,1258,40,`<svg width="14" height="12" viewBox="0 0 14 12"><path d="M3 3l4 4 4-4M3 7.5l4 4 4-4" fill="none" stroke="${C}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,'再出 6 张更早的')}`,S);
+ el(`<div class="y-tpl" style="left:${W/2-8}px;top:1270px">更早的 <b style="font:12px BalooX;color:var(--ink)">6</b> 张</div>`,S);
+}
+/* 小渠道签条（竖） */
+function vtag(x,c){const id=uid('v'),W=72;
+ if(!c){const h=132,y1=14+h;let d=`M4 ${y1}V24Q4 14 14 14H${W-10}Q${W-4} 14 ${W-4} 24V${y1}`;for(let i=0;i<4;i++)d+=`A${(W-8)/8} ${(W-8)/8} 0 0 1 ${W-4-(W-8)/4*(i+1)} ${y1}`;
+  return el(`<div class="y-vt add" style="left:${x}px"><svg width="${W}" height="${y1+10}" aria-hidden="true"><path d="${d}Z" fill="rgba(252,250,244,.5)" stroke="${C}" stroke-width="1.3" stroke-dasharray="5 4"/><rect x="${W/2-6}" y="0" width="12" height="22" rx="3" fill="url(#gStickH)" stroke="${INK}" stroke-width="1.1"/></svg>${topping('pearl',W/2-20,46,40,`<svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 2v10M2 7h10" stroke="${P}" stroke-width="2.2" stroke-linecap="round"/></svg>`,'新渠道')}<span class="vn">新渠道</span></div>`)}
+ const s=ST[c[4]],sel=c[5],h=sel?150:136,y1=14+h,k=4,st=(W-8)/k;
+ let d=`M4 ${y1}V24Q4 14 14 14H${W-14}Q${W-4} 14 ${W-4} 24V${y1}`;for(let i=0;i<k;i++)d+=`A${st/2} ${st/2} 0 0 1 ${W-4-st*(i+1)} ${y1}`;d+='Z';
+ const e=el(`<div class="y-vt" role="option" tabindex="0" aria-selected="${!!sel}" aria-label="${c[0]}，${c[1]}，钥匙尾号 ${c[2]}，${c[3]} 个模型" style="left:${x}px"><svg width="${W}" height="${y1+10}" aria-hidden="true"><defs>
+ <linearGradient id="f${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="${P}"/><stop offset="1" stop-color="${s.tint}"/></linearGradient>
+ <linearGradient id="hm${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient><mask id="m${id}"><rect width="${W}" height="${y1+10}" fill="url(#hm${id})"/></mask>
+ <pattern id="h${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2.5" cy="2.5" r="1.05" fill="${s.band[1]}"/></pattern>
+ <linearGradient id="b${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.band[0]}"/><stop offset="1" stop-color="${s.band[1]}"/></linearGradient><clipPath id="c${id}"><path d="${d}"/></clipPath></defs>
+ <path d="${d}" transform="translate(3 6)" fill="${INK}" opacity=".07"/><path d="${d}" transform="translate(0 3)" fill="${INK}" opacity=".15"/><path d="${d}" fill="url(#f${id})"/>
+ <g clip-path="url(#c${id})"><rect y="14" width="${W}" height="${h}" fill="url(#h${id})" mask="url(#m${id})" opacity=".55"/><rect x="0" y="14" width="${W}" height="10" fill="url(#b${id})"/><path d="M0 24h${W}" stroke="${INK}" stroke-width=".8" opacity=".45"/><path d="M6 15.5h${W-14}" stroke="#fff" stroke-width="1" opacity=".55"/></g>
+ <path d="${d}" fill="none" stroke="${INK}" stroke-width="1.4"/>
+ <path d="M10 ${h-14}H${W-10}" stroke="${C}" stroke-width=".8" stroke-dasharray="1.5 2.5" opacity=".6"/>
+ <rect x="${W/2-6}" y="0" width="12" height="22" rx="3" fill="url(#b${id})" stroke="${INK}" stroke-width="1.1"/><path d="M${W/2-2} 4v13" stroke="${P}" stroke-width="1" opacity=".6" stroke-linecap="round"/></svg>
+ <span class="vn">${c[0]}</span><span class="vpr">${c[1]}</span><span class="vk">····${c[2]}</span>
+ <span class="vc" style="top:${h-34}px">${c[3]}<small>个</small></span>
+ <img src="${TOK}tg-${CUP[c[4]]}.png" style="right:4px;top:${h-36}px;width:22px" alt="">
+ ${sel?`<img src="${TOK}tg-leaf.png" style="right:-6px;top:6px;width:22px;rotate:24deg" alt="">`:''}</div>`);
+ if(c[4]==='fail')e.insertAdjacentHTML('beforeend',`<svg width="14" height="14" viewBox="-9 -9 18 18" style="position:absolute;right:8px;top:${h-22}px;overflow:visible">${MC.mark('fail')}</svg>`);
+ if(c[4]==='ok')e.insertAdjacentHTML('beforeend',`<svg width="14" height="14" viewBox="-9 -9 18 18" style="position:absolute;right:8px;top:${h-22}px;overflow:visible">${MC.mark('ok')}</svg>`);
+ return e}
+/* 小票纸卷：撕口在上，往下渐淡，透出条纹 */
+function roll(S,x,y,w){const R=[
+  {ic:'rs-bead',t:'主渠道 · <b>claude-sonnet-4-5</b>',s:'日常聊天 · 1 号先上',tm:'23:01',v:'回好了'},
+  {ic:'rs-leaf',ev:1,t:'1 号没回 → <em>2</em> 号接上',s:'401 钥匙不对 · 换备用',tm:'22:58',v:'回好了',vc:'ev'},
+  {ic:'cup-berry',mc:1,t:'便宜站 · <b>gemini-2.5-flash</b>',s:'等了 30 秒没回',tm:'22:41',v:'没发出去',vc:'bad'},
+  {ic:'rs-cup',t:'试跑 · 日常聊天',s:'2 个候选都回了',tm:'22:40',v:'回好了'}],rh=56,H=36+R.length*rh+20;
+ let tear=`M0 10`;for(let i=0;i<=w;i+=12)tear+=`L${i+6} ${i/12%2?6:12}L${Math.min(i+12,w)} ${8+(i%5)}`;
+ const g=`<svg class="pp" width="${w}" height="${H}" aria-hidden="true"><defs><linearGradient id="rp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6" stop-opacity=".88"/><stop offset=".55" stop-color="#fdf8ec" stop-opacity=".62"/><stop offset="1" stop-color="#fdf8ec" stop-opacity="0"/></linearGradient><linearGradient id="ro" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="${C}" stop-opacity=".5"/><stop offset="1" stop-color="${C}" stop-opacity="0"/></linearGradient></defs>
+ <path d="${tear}V${H}H0Z" transform="translate(2 3)" fill="${INK}" opacity=".06"/><path d="${tear}V${H}H0Z" fill="url(#rp)"/><path d="${tear}" fill="none" stroke="${C}" stroke-width="1" opacity=".55"/><path d="M0 10V${H}M${w} 10V${H}" stroke="url(#ro)" stroke-width="1"/>
+ <path d="M14 28H${w-14}" stroke="${C}" stroke-width="1" stroke-dasharray="1.5 3" opacity=".6"/>
+ <path d="M30 ${36+rh/2+14}V${36+(R.length-1)*rh+rh/2-14}" stroke="none"/>
+ ${R.slice(0,-1).map((r,i)=>`<g fill="none" stroke="#3f9a80" stroke-width=".9" opacity=".55"><circle cx="31" cy="${36+i*rh+rh/2+20}" r="2"/><circle cx="29" cy="${36+i*rh+rh/2+27}" r="1.5"/><circle cx="31.5" cy="${36+i*rh+rh/2+33}" r="1.1"/></g>`).join('')}</svg>`;
+ const e=el(`<div class="y-roll" style="left:${x}px;top:${y}px;width:${w}px;height:${H}px">${g}<div style="position:absolute;left:14px;top:14px;font:10px/1 Baloo;font-weight:700;letter-spacing:.24em;color:var(--cocoa)">MINT CHOCO · CALLS</div><div style="position:absolute;right:14px;top:14px;font:10px/1 BalooX;letter-spacing:.1em;color:var(--cocoa)">12/08</div>
+ ${R.map((r,i)=>`<div class="y-r${r.ev?' ev':''}" style="top:${36+i*rh+4}px;padding:0 14px 0 17px"><span class="ic"><img src="${r.mc?'../mc/img/':TOK}${r.ic}.png" alt="" style="${r.mc?'width:18px;height:auto':''}"></span><span class="t">${r.t}<span class="s">${r.s}</span></span><span class="tm">${r.tm}<small class="${r.vc||''}">${r.v}</small></span></div>`).join('')}</div>`,S)}
+
+/* ═════════════ B 二级：主渠道 ═════════════ */
+function buildB(W){const S=document.getElementById('B');scene(S,1060,['12',250],['API · EXAMPLE · COM',780]);
+ head(S,'主渠道','main',['在用','5','杯']);
+ const cw=W-24;
+ const inner=`<dl class="y-cf"><dt>地址</dt><dd>api.example.com<small>/v1</small></dd><dt>钥匙</dt><dd>····a1b2</dd></dl>`;
+ const card=sleeve({x:16,y:136,w:cw,h:76,st:'ok',big:1,rb:'<span>OpenAI 格式</span>',rbW:98,leaf:1,mark:'ok',inner,inR:68});S.appendChild(card);
+ S.insertAdjacentHTML('beforeend',seal('复','mint',44,'复制地址',W-196,190)+seal('改','mint',44,'改地址或钥匙',W-146,194)+seal('撕','berry',44,'删掉这个渠道',W-96,190));
+ el(`<div class="y-note" style="left:${W-196}px;top:242px;font-size:11px;letter-spacing:.3em">复制 · 改 · 删</div>`,S);
+ el(`<div class="y-h" style="left:24px;top:264px">${sec('在用的模型','',`杯越高，窗口越长`)}</div>`,S);
+ const M=[
+  {st:'ok',mk:'ok',n:'claude-sonnet-4-5',sfx:'-20250929',ctx:'200k',ch:46,sb:`<b>200k</b> / 64k · $3 / $15`,cp:'11111',act:'测'},
+  {st:'ok',mk:'ok',n:'gpt-4.1-mini',ctx:'1M',ch:58,sb:`<b>1M</b> / 32k · $0.4 / $1.6`,cp:'11011',act:'测'},
+  {st:'fail',mk:'fail',n:'o4-mini',ctx:'200k',ch:46,sb:'测试没过 · 404 上游没有这个模型',bad:1,act:'测'},
+  {st:'miss',n:'deepseek-chat',ctx:'64k',ch:38,sb:'上游没了 · 还在 1 个方案里',act:'撕'},
+  {st:'warn',n:'text-embedding-3-small',ctx:'8k',ch:26,sb:'价格没填 · 只做检索',act:'测'}];
+ let y=298;M.forEach((m,i)=>{const rh=Math.max(m.ch+18,54);
+  const cupH=m.ch,cup=m.st==='miss'?`<svg class="ghost" width="30" height="${cupH}" viewBox="0 0 30 ${cupH}" aria-hidden="true"><path d="M2 11L5 ${cupH-2}H25L28 11Z" fill="rgba(252,250,244,.4)" stroke="${C}" stroke-width="1.3" stroke-dasharray="4 3" stroke-linejoin="round"/><rect x="0" y="4" width="30" height="7" rx="3" fill="none" stroke="${C}" stroke-width="1.3" stroke-dasharray="4 3"/><path d="M9 ${cupH/2+2}l12 8M21 ${cupH/2+2}l-12 8" stroke="${C}" stroke-width="1.2" opacity=".6" stroke-linecap="round"/></svg>`:`<i class="cup${m.st==='empty'?' e':''}" style="--img:url(${TOK}tg-${CUP[m.st]}.png);height:${cupH}px"></i>`;
+  const act=m.act==='撕'?seal('撕','berry',40,'从这个渠道删掉 '+m.n,W-64,rh/2-24):topping('bead',W-66,rh/2-24,42,`<b>${m.act}</b>`,'测一下 '+m.n);
+  el(`<div class="y-m${m.st==='miss'?' miss':''}" style="top:${y}px;height:${rh}px"><i class="gnd"></i>${cup}${m.mk?`<svg class="mk" width="16" height="16" viewBox="-9 -9 18 18" style="left:31px;bottom:${12+cupH*.32}px">${MC.mark(m.mk)}</svg>`:''}
+  <div class="mt2"><b class="y-mn">${m.n}${m.sfx?`<small>${m.sfx}</small>`:''}</b><span class="sb${m.bad?' bad':''}">${m.sb}</span>${m.cp?caps(m.cp):''}</div>${act}</div>`,S);
+  y+=rh;if(i<M.length-1)el(`<div class="y-sep" style="top:${y-5}px"></div>`,S)});
+ nav(S);
+ // ── 上游到货：送货箱
+ el(`<div class="y-h" style="left:24px;top:740px">${sec('上游到货','delivery',`刚拆 · <b>3</b> 杯新的`)}</div>`,S);
+ el(topping('pearl',W-64,726,40,`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="${P}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M13 2.5v3.2H9.8"/></svg>`,'再问一次上游'),S);
+ crate(S,20,788,W-40);
+}
+function crate(S,x,y,w){const h=226,b0=18,b1=w-18,ft=124,fb=h-6,id=uid('cr'),slot=(b1-b0)/3;
+ const tape=(tx,ty,th,rag)=>{let d=`M${tx} ${ty}H${tx+18}V${ty+th}`;for(let i=0;i<6;i++)d+=`L${tx+18-3*(i+.5)} ${ty+th+(i%2?-3:2)+(rag||0)}`;return `<path d="${d}L${tx} ${ty+th}Z" fill="#a6dcc6" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/><path d="M${tx+3} ${ty+2}V${ty+th-3}M${tx+15} ${ty+2}V${ty+th-3}" stroke="#fff" stroke-width=".8" opacity=".6"/><text x="${tx+9}" y="${ty+4}" transform="rotate(90 ${tx+9} ${ty+4})" font-family="Baloo" font-weight="800" font-size="7" letter-spacing="1" fill="#2f6e58" opacity=".55" dominant-baseline="central">MINT</text>`};
+ let shreds='',sd=7;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;for(let i=0;i<44;i++){const sx=b0+4+rnd()*(b1-b0-8),c=['#9fd6c3','#fbf3e0','#e8cf9f','#b9e3d2'][i%4],l=5+rnd()*8,a=(rnd()-.5)*10,bb=(rnd()-.5)*12;const d=`M${sx.toFixed(1)} ${ft+5}c${a.toFixed(1)} ${(-l*.4).toFixed(1)} ${bb.toFixed(1)} ${(-l*.6).toFixed(1)} ${(a*.3).toFixed(1)} ${(-l).toFixed(1)}`;shreds+=`<path d="${d}" fill="none" stroke="${INK}" stroke-width="2.8" stroke-linecap="round" opacity=".22"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round"/>`}
+ const back=`<svg width="${w}" height="${h}" aria-hidden="true">
+  <path d="M${b0+8} 46L${b0+26} 12H${b1-26}L${b1-8} 46Z" fill="url(#gFlap)" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M${b0+30} 18H${b1-30}" stroke="#fff" stroke-width="1" opacity=".6"/>
+  <path d="M${w/2-22} 12l4 10-3 9 6 15M${w/2+20} 12l-3 8 4 10-2 16" fill="none" stroke="#c39b6a" stroke-width=".9" opacity=".7"/>
+  <path d="M${b0} 50L${b0-16} 28L${b0-14} 96L${b0} ${ft}Z" fill="url(#gFlap)" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M${b1} 50L${b1+16} 30L${b1+14} 98L${b1} ${ft}Z" fill="url(#gFlap)" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M${b1+2} 44l13-12 2 20-6 4 5 7-9 6Z" fill="#9fd6c3" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round" opacity=".95"/><path d="M${b1+4} 46l10-9M${b1+5} 52l10-8" stroke="#fff" stroke-width=".8" opacity=".6"/>
+  <path d="M${b0} 46H${b1}V${ft+10}H${b0}Z" fill="url(#gKraftD)" stroke="${INK}" stroke-width="1.3"/>
+  <path d="M${b0} 46H${b1}V58Q${w/2} 64 ${b0} 58Z" fill="#6e4b30" opacity=".25"/>
+  ${tape(b0+slot*2-9,12,16,-1)}
+ </svg>`;
+ const front=`<svg width="${w}" height="${h+12}" aria-hidden="true"><defs><clipPath id="${id}"><rect x="${b0}" y="${ft}" width="${b1-b0}" height="${fb-ft}" rx="3"/></clipPath></defs>
+  <rect x="${b0+4}" y="${ft+8}" width="${b1-b0}" height="${fb-ft}" rx="3" fill="${INK}" opacity=".08"/><rect x="${b0+2}" y="${ft+3}" width="${b1-b0}" height="${fb-ft}" rx="3" fill="${INK}" opacity=".16"/>
+  ${shreds}
+  <g filter="url(#grainF)"><rect x="${b0}" y="${ft}" width="${b1-b0}" height="${fb-ft}" rx="3" fill="url(#gKraft)"/>
+  <g clip-path="url(#${id})"><rect x="${b0}" y="${ft}" width="${b1-b0}" height="7" fill="url(#flute)"/><rect x="${b0}" y="${ft}" width="${b1-b0}" height="7" fill="#c9a06c" opacity=".35"/>
+  <rect x="${b1-74}" y="${fb-40}" width="90" height="60" fill="url(#halftone)" opacity=".16" transform="rotate(-8 ${b1-30} ${fb-10})"/>
+  <path d="M${b0} ${ft+7.5}H${b1}" stroke="${INK}" stroke-width=".9" opacity=".5"/></g>
+  <rect x="${b0}" y="${ft}" width="${b1-b0}" height="${fb-ft}" rx="3" fill="none" stroke="${INK}" stroke-width="1.3"/>
+  <path d="M${b0+2} ${ft+9}V${fb-4}" stroke="#fff" stroke-width="1" opacity=".45"/>
+  </g>
+  <g transform="translate(${b0+14} ${fb-28}) rotate(-3)" style="mix-blend-mode:multiply"><rect width="104" height="20" rx="3" fill="none" stroke="#3f9a80" stroke-width="1.3" opacity=".75"/><text x="52.7" y="10.7" text-anchor="middle" dominant-baseline="central" font-family="Baloo" font-weight="800" font-size="9.5" letter-spacing="1.4" fill="#e3a08f" opacity=".7">MINT CHOCO</text><text x="52" y="10" text-anchor="middle" dominant-baseline="central" font-family="Baloo" font-weight="800" font-size="9.5" letter-spacing="1.4" fill="#2f6e58" opacity=".85">MINT CHOCO</text></g>
+  <g transform="translate(${b1-36} ${fb-34})" fill="none" stroke="${INK}" stroke-width="1.2" opacity=".42" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14V3M1 6l3-3 3 3M12 14V3M9 6l3-3 3 3"/><path d="M0 18h16"/></g>
+  <g transform="translate(${b1-58} ${fb-34})" opacity=".42" stroke="${INK}" fill="none" stroke-width="1.1" stroke-linejoin="round"><path d="M1 3h12l-1.6 13H2.6Z"/><path d="M4 8l2.5 2 2-3 2 2"/></g>
+  ${tape(b0+slot*2-9,ft-3,30,0)}
+  <text x="${b0+132}" y="${fb-14}" font-family="Baloo" font-weight="700" font-size="10.5" fill="${INK}" opacity=".5" letter-spacing="2.4">OPENAI · 12/08 23:04</text>
+ </svg>`;
+ const e=el(`<div class="y-crate" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${back}<div class="cups"></div>${front}</div>`,S);
+ e.lastElementChild.style.zIndex=3;e.firstElementChild.style.zIndex=1;e.children[1].style.zIndex=2;
+ const N=[['gpt-5-mini','400k',92,'mint'],['gpt-4.1','1M',108,'mint'],['o3','200k',82,'mint']],cs=e.children[1];
+ N.forEach((m,i)=>{const cx=b0+slot*(i+.5),up=i===1;
+  cs.insertAdjacentHTML('beforeend',`<button class="y-cc${up?' up':''}" aria-label="把 ${m[0]} 放进来" style="--img:url(${TOK}tg-${m[3]}.png);left:${cx-23}px;top:${ft+22-m[2]}px;height:${m[2]}px"></button>`);
+  e.insertAdjacentHTML('beforeend',`<div class="y-lbl" style="left:${cx-slot/2}px;width:${slot}px;top:${ft+14};z-index:4;top:${ft+16}px"><b>${m[0]}</b><span>${m[1]}<small>窗口</small></span></div>`);
+  const nx=cx+20,ny=ft+30-m[2]-(up?30:0);
+  e.insertAdjacentHTML('beforeend',`<span class="y-new" style="left:${nx}px;top:${ny}px;z-index:4">新</span>`+pen(nx-9,ny-8,34,30,`<path d="M3 15C2 6 13 2 22 4C30 6 31 16 25 22C18 28 6 26 3 17C2 13 5 9 9 7" stroke-width="2.1"/><path d="M5 13C5 6 14 3 21 5C28 7 29 15 24 21" stroke-width="1.3" opacity=".7"/>`,'#b8503f'));
+ });
+ // 拿起一杯：彩铅弧线指回架上
+ const cx=b0+slot*1.5;
+ e.insertAdjacentHTML('beforeend',`<i style="position:absolute;z-index:2;left:${cx-22}px;top:${ft+8}px;width:44px;height:8px;border-radius:50%;background:radial-gradient(closest-side,rgba(91,58,44,.3),transparent)"></i>`);
+ S.insertAdjacentHTML('beforeend',pen(x+cx-86,y-30,80,44,`<path d="M74 40C64 18 40 6 12 10"/><path d="M19 4l-8 6 8 5"/>`));
+ el(`<div class="y-note" style="left:${x+cx-150}px;top:${y-16}px">点一杯 · 放进来</div>`,S);
+}
+
+/* ═════════════ C 状态：试跑出错 ═════════════ */
+function buildC(W){const S=document.getElementById('C');scene(S,770,null,['TEST · 23:06',320]);
+ const RX=30;S.insertAdjacentHTML('beforeend',stickV(RX,24,236));
+ const T=[{x:52,y:52,st:'fail',mark:'fail',rb:'No.<b>1</b><span>没回</span>',m:'claude-sonnet-4-5',sfx:'-20250929',c:'主渠道',p:'<span style="color:#a8574a">401 钥匙不对</span>',lat:`<small>没回</small><b>0.4</b><i>秒</i>`,bad:1},
+  {x:68,y:164,st:'ok',mark:'ok',rb:'No.<b>2</b><span>接上了</span>',m:'claude-sonnet-4-5',sfx:'-20250929',c:'备用',p:'首字 <span class="en">0.9</span> 秒',lat:`<small>回好了</small><b>2.1</b><i>秒</i>`}];
+ T.forEach(d=>{S.insertAdjacentHTML('beforeend',`<svg class="y-a" style="left:${RX+4}px;top:${d.y+31}px;z-index:1" width="${d.x-RX-4}" height="10" aria-hidden="true"><path d="M0 2H${d.x-RX-4}V8H0Z" fill="url(#gStickH)" stroke="${INK}" stroke-width="1.1"/></svg>`);
+  S.appendChild(sleeve({x:d.x,y:d.y,w:W-12-d.x,h:72,st:d.st,mark:d.mark,rb:d.rb,rbW:d.st==='ok'?96:84,leaf:d.leaf,inner:`<b class="y-mn">${d.m}<small>${d.sfx}</small></b><span class="y-ch"><b>${d.c}</b> · ${d.p}</span>${caps('11111')}`,lat:`<div class="y-lat${d.bad?' bad':''}" style="right:52px;top:${30+36-16}px">${d.lat}</div>`,inR:100}))});
+ S.insertAdjacentHTML('beforeend',pen(W-46,118,36,56,`<path d="M14 2C28 14 28 34 12 48"/><path d="M20 49l-9 0 3-8"/>`,'#c25f50'));
+ el(`<div class="y-note" style="right:52px;top:138px;color:#a8574a">没回 · 自动换 2 号</div>`,S);
+ // 出单机吐小票
+ const pw=Math.min(268,W-60),px=(W-pw)/2+14,ph=pw*313/480,py=272;
+ const pr=el(`<div class="y-pr" style="left:${px}px;top:${py}px;width:${pw}px;height:${ph}px"><img src="printer.png" alt="出单机"><div class="y-win" style="left:${pw*.35}px;top:${pw*.155}px;width:${pw*.3}px"><small>试跑</small><b>23:06</b></div></div>`,S);
+ const sw=pw*.56,sx=px+pw*.22,sy=py+ph*.705;
+ el(`<div class="y-rc" style="left:${sx}px;top:${sy}px;width:${sw}px" role="status"><h4 data-ink="试跑小票">试跑小票</h4><div class="d">日常聊天 · 23:06</div><hr>
+  <div class="l"><img src="${TOK}tg-berry.png" alt=""><span>1 号 主渠道<br><span class="bad">401 钥匙不对</span></span></div>
+  <div class="l"><img src="${TOK}tg-mint.png" alt=""><span>2 号 备用<br><span class="ok">回好了 · <b>2.1</b> 秒</span></span></div><hr>
+  <div class="qq"><small>它回的</small>「晚上好，今天也辛苦啦。」</div><hr>
+  <div class="ft"><span>主渠道要换<br>一把钥匙</span></div></div>`,S);
+ const rc=S.querySelector('.y-rc');rc.insertAdjacentHTML('beforeend',seal('换','mint',44,'去主渠道换钥匙',sw-54,rc.offsetHeight-60));
+ S.querySelectorAll('img.y-cl').forEach(i=>i.remove());
+ S.insertAdjacentHTML('beforeend',`<img src="${TOK}tg-leaf.png" style="position:absolute;left:${px-10}px;top:${py+ph-34}px;width:30px;rotate:-30deg;z-index:3" alt=""><img src="../mc/img/pearl.png" style="position:absolute;left:${px+pw-8}px;top:${py+ph-18}px;width:16px;z-index:3" alt=""><img src="../mc/img/pearl.png" style="position:absolute;left:${px+pw+8}px;top:${py+ph-10}px;width:11px;z-index:3" alt="">`);
+}
+
+function build(){n=0;LQ.length=0;document.querySelectorAll('body>.pnav,body>.navfade').forEach(x=>x.remove());
+ const W=document.getElementById('A').clientWidth;buildA(W);buildB(W);buildC(W);
+ const io=new IntersectionObserver(es=>es.forEach(en=>{const q=LQ.find(q=>q.e===en.target);if(q)q.vis=en.isIntersecting}));LQ.forEach(q=>{q.once=1;io.observe(q.e)});if(!lqOn||RM){lqOn=1;lqFrame(0)}
+ document.querySelectorAll('.y-cc').forEach(b=>b.onclick=()=>{b.classList.toggle('up');if(b.classList.contains('up')&&MC.toast)MC.toast(b.getAttribute('aria-label').replace('把 ','').replace(' 放进来','')+' 放进来了')})}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,200)});
+document.fonts.ready.then(build);
+})();
+</script></body></html>
