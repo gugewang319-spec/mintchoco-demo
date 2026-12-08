@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>渠道 · 构图灰稿 2 · 冷柜陈列</title>
+<link rel="stylesheet" href="gb.css">
+<style>
+/* 本稿：渠道＝冷柜里的一层，模型＝站在层板上的杯子 */
+.g2-case{position:absolute;left:16px;width:428px;border:1.2px solid var(--mid);border-right:0;border-radius:24px 0 0 8px;background:rgba(250,251,250,.55)}
+.g2-case::before{content:"";position:absolute;left:12px;top:8px;width:4px;bottom:8px;border-radius:2px;background:rgba(255,255,255,.9)}
+.g2-cap{position:absolute;left:16px;width:428px;height:16px;background:var(--g4);border-radius:24px 0 0 0}
+.g2-shelf{position:absolute;left:16px;width:428px;height:8px;background:var(--g4)}
+.g2-lab{position:absolute;left:28px;height:32px;padding:0 12px;background:var(--g2);border:1.2px solid var(--mid);border-top:0;border-radius:0 0 8px 8px;display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}
+.g2-lab b{font-weight:800}.g2-lab span{color:var(--mid)}
+.g2-c{position:absolute;width:64px;border:1.2px solid var(--ink);border-top-width:4px;border-radius:2px 2px 12px 12px;background:var(--g2);padding:8px 4px 0;font-size:11px;line-height:14px;text-align:center;word-break:keep-all;overflow-wrap:normal}
+.g2-c.ok{background:linear-gradient(transparent 40%,var(--g3) 40%)}
+.g2-c.bad{background:var(--g4);color:#fff}
+.g2-c.miss{background:transparent;border-style:dashed;color:var(--mid)}
+.g2-c.new{background:transparent;border:1.2px dashed var(--mid);border-radius:50%;width:44px;padding-top:12px;color:var(--mid)}
+.g2-c.sel{box-shadow:0 0 0 4px var(--g0),0 0 0 6px var(--ink)}
+.g2-ord{position:absolute;left:-8px;top:-16px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font:800 13px/24px ui-monospace,monospace;text-align:center}
+.g2-ord::after{content:"";position:absolute;left:11px;top:-8px;height:8px;border-left:1px solid var(--ink)}
+.g2-plan{position:absolute;left:24px;right:24px;height:88px;background:var(--g2);border:1.2px solid var(--mid);border-radius:4px 16px 16px 4px;padding:12px 16px}
+.g2-plan b{font-size:13px;line-height:20px}
+.g2-plan .ch{display:flex;align-items:center;gap:4px;margin-top:8px;flex-wrap:nowrap;font-size:12px;line-height:20px;white-space:nowrap;overflow:hidden}
+.g2-plan .ch i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font:800 11px/1 ui-monospace,monospace;flex:none}
+.g2-plan .ch em{font-style:normal;color:var(--mid)}
+.g2-plan .ft{position:absolute;right:16px;top:12px;font-size:12px;color:var(--mid)}
+.g2-row{position:absolute;left:24px;right:24px;height:64px;border-bottom:1px dashed var(--line)}
+.g2-row .hd{position:absolute;left:0;top:20px;width:20px;font-size:16px;color:var(--mid)}
+.g2-row .no{position:absolute;left:28px;top:12px;font:800 28px/28px ui-monospace,monospace}
+.g2-row .mn{position:absolute;left:64px;top:12px;font-size:13px;line-height:20px;font-weight:800}
+.g2-row .sb{position:absolute;left:64px;top:32px;font-size:12px;line-height:20px;color:var(--mid)}
+.g2-row .on{position:absolute;right:0;top:20px;font-size:13px}
+.g2-row.off{opacity:.5}
+.g2-rcpt{position:absolute;background:#fafbfa;border:1.2px solid var(--mid);padding:12px 16px;font-size:13px;line-height:20px}
+.g2-tagx{position:absolute;background:#fafbfa;border:1.2px solid var(--mid);border-radius:4px 16px 16px 16px;padding:12px 16px;font-size:13px;line-height:20px}
+.g2-tagx::before{content:"";position:absolute;top:-8px;width:12px;height:12px;background:#fafbfa;border-left:1.2px solid var(--mid);border-top:1.2px solid var(--mid);transform:rotate(45deg)}
+.g2-call{position:absolute;left:24px;right:24px;height:40px;border-bottom:1px dashed var(--line);display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px}
+.g2-call time{font:12px ui-monospace,monospace;color:var(--mid)}.g2-call p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.g2-call em{font-style:normal;font-size:12px;color:var(--mid)}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+<header class="top"><span class="kicker">CHANNEL / GB-2 / 冷柜陈列</span><button class="gt" id="gt" type="button" aria-label="显示或隐藏 8 像素网格" aria-pressed="false"><span aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></header>
+<div class="hero"><div><h1>渠道当主角</h1><p>一个玻璃冷柜：一层是一个渠道，<br>层板上站着它的模型。方案编号挂在杯上。</p></div><div class="big">2<small>VERSION</small></div></div>
+
+<div class="sh"><b>A</b><h2>一级：渠道页</h2><p>冷柜从左边进来、往右出血。看一眼就知道每个渠道有哪些模型、哪杯坏了、哪杯被方案用着。</p></div>
+<section class="scr" id="sa" style="height:1188px" aria-label="一级屏灰稿">
+  <div class="drz"></div><div class="fold"></div>
+  <span class="bk" aria-hidden="true">‹</span><div class="tt">渠道</div>
+  <div class="ctr"><span>今日</span><b>128</b><span>次</span></div>
+  <div class="p1" style="left:24px;top:576px;width:176px">新渠道</div>
+  <div class="a t13 mut" style="left:216px;top:580px;width:172px">柜子往下还有 1 层<br>下面是回复方案</div>
+  <div class="nav" aria-hidden="true"><span><i></i>今天</span><span><i></i>记忆</span><span><i></i>聊天</span><span><i></i>人格</span><span class="on"><i></i>设置</span></div>
+
+  <div class="a" style="left:24px;top:896px"><b class="t13">回复方案</b> <span class="t13 mut">杯上的编号就是这里的顺序</span></div>
+  <div class="g2-plan" style="top:924px"><b>日常聊天</b><span class="ft">聊天 · QQ · 思考中等</span><div class="ch"><i>1</i>sonnet-4-5<i>2</i>sonnet-4-5<i>3</i>2.5-flash</div><div class="ch" style="margin-top:0"><em>主渠道 → 备用 → 便宜站</em></div></div>
+  <div class="g2-plan" style="top:1020px;height:64px"><b>记忆整理</b><span class="ft">后台 · 思考关</span></div>
+  <span class="mt" style="left:232px;top:1068px">杯套签条 sg7</span>
+  <div class="a" style="left:24px;top:1104px"><b class="t13">最近调用</b> <span class="t13 mut">贴在柜门上的小票，3 条</span></div>
+  <div class="g2-call" style="top:1128px"><time>23:01</time><p>主渠道 · claude-sonnet-4-5</p><em>回好了</em></div>
+  <span class="pin" style="left:4px;top:132px">1</span><span class="pin" style="left:4px;top:248px">2</span><span class="pin" style="left:160px;top:128px">3</span><span class="pin" style="left:4px;top:580px">4</span><span class="pin" style="left:4px;top:928px">5</span>
+</section>
+<div class="notes">
+  <p class="note"><span class="n">1</span><span>主角：一台玻璃冷柜，左边带圆角进来、右边出血。一层＝一个渠道，层板前沿挂名签：名字 · 格式 · 钥匙末四位 · 模型数。层太多时柜子往下长，页面滚。</span></p>
+  <p class="note"><span class="n">2</span><span>杯子＝渠道模型。杯高＝上下文窗口；液面＝测过且通过；深杯 × ＝测试没过；虚线空杯＝上游目录里没了；层尾虚线圆＝上游有新的（数字）。</span></p>
+  <p class="note"><span class="n">3</span><span>回复方案不单独占主角：编号小圆牌直接挂在被选中的杯上（1 → 2 → 3），一眼看出方案跨了哪几个渠道。</span></p>
+  <p class="note"><span class="n">4</span><span>唯一一级：新渠道（就地展开表单）。点一层的名签进该渠道（地址、钥匙、拉目录），点杯子原地挂出价签（见 C）。</span></p>
+  <p class="note"><span class="n">5</span><span>方案列表在柜子下面；点一张进二级页 B 调顺序、试跑。</span></p>
+</div>
+
+<div class="sh"><b>B</b><h2>二级：回复方案</h2><p>点「日常聊天」进来。这里排顺序、开关候选、试跑。</p></div>
+<section class="scr" style="height:1000px" aria-label="二级屏灰稿">
+  <div class="drz"></div><div class="fold"></div>
+  <span class="bk" aria-hidden="true">‹</span><div class="tt">日常聊天</div>
+  <div class="ctr"><span>思考</span><b style="font-size:13px;font-family:inherit">中等</b><span>▾</span></div>
+  <div class="a t13 mut" style="left:74px;top:108px">聊天和 QQ 用这个 · 出错往下一个</div>
+  <div class="g2-row" style="top:144px"><span class="hd">≡</span><span class="no">1</span><span class="mn">claude-sonnet-4-5-20250929</span><span class="sb">主渠道 · 200k · $3 / $15</span><span class="on">[✓]</span></div>
+  <div class="g2-row" style="top:208px"><span class="hd">≡</span><span class="no">2</span><span class="mn">claude-sonnet-4-5-20250929</span><span class="sb">备用 · 200k · $3 / $15</span><span class="on">[✓]</span></div>
+  <div class="g2-row" style="top:272px"><span class="hd">≡</span><span class="no">3</span><span class="mn">gemini-2.5-flash</span><span class="sb">便宜站 · 1M · $0.3 / $2.5</span><span class="on">[✓]</span></div>
+  <div class="g2-row off" style="top:336px"><span class="hd">≡</span><span class="no">4</span><span class="mn">gpt-4.1-mini</span><span class="sb">试用站 · 先不用</span><span class="on">[ &nbsp;]</span></div>
+  <div class="dsh" style="left:24px;top:412px;width:364px;height:48px;display:grid;place-items:center;color:var(--mid)">＋ 从冷柜里挑一杯</div>
+  <span class="mt" style="left:200px;top:136px">普通行 rv11 · 序号用数字牌</span>
+  <span class="mt" style="left:232px;top:452px">挑杯＝就地小选单</span>
+  <div class="p1" style="left:24px;top:568px;width:364px">试跑这个方案</div>
+  <div class="nav" aria-hidden="true"><span><i></i>今天</span><span><i></i>记忆</span><span><i></i>聊天</span><span><i></i>人格</span><span class="on"><i></i>设置</span></div>
+  <div class="g2-rcpt" style="left:24px;top:736px;width:364px;height:132px"><b>试跑结果 · 23:06</b><br>1 号 主渠道：没回，401 钥匙不对（0.4 秒）<br>2 号 备用：回好了，首字 0.9 秒，共 2.1 秒<br><span class="mut">这次由 2 号回复</span></div>
+  <span class="mt" style="left:248px;top:728px">热敏小票</span>
+  <div class="a t13 mut" style="left:24px;top:888px;width:364px">状态变体：1 号失败时它在列表里变深、写原因，但顺序不动；小票接在一级按钮下方打印出来。</div>
+  <span class="pin" style="left:4px;top:148px">6</span><span class="pin" style="left:4px;top:740px">7</span>
+</section>
+<div class="notes">
+  <p class="note"><span class="n">6</span><span>候选＝普通行：拖 ≡ 改顺序，[✓] 开关（不用开关控件）。思考档位放在页头右侧 counter，就地小选单。</span></p>
+  <p class="note"><span class="n">7</span><span>试跑结果打一张小票：哪个失败、为什么、最后谁回的。</span></p>
+</div>
+
+<div class="sh"><b>C</b><h2>状态：点了一杯</h2><p>在冷柜里点「deepseek-chat」：上游目录里已经没有它了。</p></div>
+<section class="scr" id="sc" style="height:404px" aria-label="点杯状态">
+  <div class="g2-tagx" style="left:24px;top:200px;width:364px;height:164px"><b>deepseek-chat · 上游没了</b><br><span class="mut">上次拉目录 22:30 时已不在主渠道的目录里。</span><br>还在「日常聊天」里吗：不在<br><span class="mut">64k / 8k · $0.27 / $1.1 · 流式 · 工具</span></div>
+  <span class="seal" style="left:280px;top:308px">测</span><span class="seal" style="left:332px;top:308px;background:var(--g3)">撕</span>
+  <span class="mt" style="left:200px;top:188px">价签（从杯上挂下来）</span>
+  <span class="pin" style="left:4px;top:204px">8</span>
+</section>
+<div class="notes">
+  <p class="note"><span class="n">8</span><span>价签原地从杯上垂下来，层板下面的内容往下让，被点的杯子位置不动。价签里写能力、价格、窗口、测一下；上游没了的写清楚影响到哪个方案。</span></p>
+</div>
+<div class="pros"><b>好：</b>渠道、模型、方案三层关系一屏看全；坏杯、下架、新货都长在物件上，数据就是装饰；冷柜玻璃和全站玻璃同材料。<br><b>坏：</b>模型名只能写短名，全名要点开；渠道多于 4 个或一层模型超过 5 个时柜子要横滑或很长；方案顺序只是小圆牌，不够显眼。</div>
+</main>
+<script>
+const app=document.getElementById('app'),gt=document.getElementById('gt');
+gt.addEventListener('click',()=>gt.setAttribute('aria-pressed',String(app.classList.toggle('grid-on'))));
+/* 冷柜：层顶 y、名签、杯子 [短名, 高, 状态, 方案编号] */
+const TIERS=[
+ {y:144,lab:['主渠道','OpenAI','····a1b2','12 模型'],cups:[['sonnet<br>4-5',88,'ok',1],['gpt-4.1<br>mini',72,'ok'],['o4-mini',64,'bad'],['deep<br>seek',56,'miss'],['+3',44,'new']]},
+ {y:288,lab:['备用','Anthropic','····c3d4','6 模型'],cups:[['sonnet<br>4-5',88,'ok',2],['haiku<br>4-5',72,'ok'],['opus<br>4-1',80,'']]},
+ {y:432,lab:['便宜站','Gemini','····e5f6','4 模型'],cups:[['2.5<br>flash',96,'ok',3],['2.5 pro',96,'ok'],['flash<br>lite',72,'']]},
+ {y:744,lab:['试用站','OpenAI','····7a8b','钥匙测试没过'],cups:[['gpt-4.1<br>mini',72,'bad'],['gpt-4o',64,'bad']],dim:1},
+];
+function vitrine(sec,tiers,top,bot,cap){
+ const h=s=>{const t=document.createElement('template');t.innerHTML=s.trim();return t.content.firstChild};
+ sec.appendChild(h(`<div class="g2-case" style="top:${top}px;height:${bot-top}px"></div>`));
+ if(cap)sec.appendChild(h(`<div class="g2-cap" style="top:${top}px"></div>`));
+ tiers.forEach(t=>{const sy=t.y+96;
+  sec.appendChild(h(`<div class="g2-shelf" style="top:${sy}px"></div>`));
+  sec.appendChild(h(`<div class="g2-lab" style="top:${sy+8}px${t.dim?';background:var(--g3)':''}"><b>${t.lab[0]}</b><span>${t.lab[1]} · ${t.lab[2]} · ${t.lab[3]}</span></div>`));
+  let x=40;t.cups.forEach(c=>{const w=c[2]==='new'?44:64;
+   const el=h(`<div class="g2-c ${c[2]}${c[4]?' sel':''}" style="left:${x}px;top:${sy-c[1]}px;height:${c[1]}px">${c[0]}${c[3]?`<span class="g2-ord">${c[3]}</span>`:''}</div>`);
+   sec.appendChild(el);x+=w+8});
+ });
+}
+const sa=document.getElementById('sa');
+vitrine(sa,TIERS.slice(0,3),124,560,1);
+vitrine(sa,TIERS.slice(3),728,872,0);
+sa.insertAdjacentHTML('beforeend',`<span class="mt" style="left:248px;top:128px">玻璃冷柜（全站同款玻璃）</span><span class="mt" style="left:296px;top:148px">杯子＝渠道模型</span><span class="mt" style="left:256px;top:328px">巧克力层板</span><span class="mt" style="left:256px;top:352px">名签挂在层板前沿</span><span class="mt" style="left:232px;top:768px">整层变灰＝钥匙不行</span>`);
+const sc=document.getElementById('sc');
+vitrine(sc,[{y:24,lab:['主渠道','OpenAI','····a1b2','12 模型'],cups:[['sonnet<br>4-5',88,'ok',1],['gpt-4.1<br>mini',72,'ok'],['o4-mini',64,'bad'],['deep<br>seek',56,'miss',0,1],['+3',44,'new']]}],8,184,0);
+</script>
+</body>
+</html>

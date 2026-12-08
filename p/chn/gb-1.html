@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>渠道 · 构图灰稿 1 · 接力挂轨</title>
+<link rel="stylesheet" href="gb.css">
+<style>
+/* 本稿：回复方案的接力顺序当主角 */
+.g1-rail{position:absolute;left:28px;top:164px;width:8px;height:412px;background:var(--g4);border-radius:4px}
+.g1-hook{position:absolute;height:2px;background:var(--g4)}
+.g1-sl{position:absolute;background:var(--g2);border:1.2px solid var(--mid);border-radius:4px 16px 16px 4px;overflow:hidden}
+.g1-sl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--g4)}
+.g1-sl .no{position:absolute;left:16px;top:12px;font:800 28px/28px ui-monospace,monospace}
+.g1-sl .mn{position:absolute;left:48px;top:12px;font-size:13px;line-height:20px;font-weight:800}
+.g1-sl .ch{position:absolute;left:48px;top:32px;font-size:13px;line-height:20px;color:var(--mid)}
+.g1-sl .tp{position:absolute;left:48px;top:60px}
+.g1-sl .cup{right:16px;top:12px}
+.g1-sl .rt{position:absolute;right:16px;top:44px;font-size:11px;line-height:16px;color:var(--mid);text-align:right}
+.g1-sl.off{background:transparent;border-style:dashed}
+.g1-sl.off::before{background:var(--g3)}
+.g1-sl.bad{background:var(--g3)}
+.g1-fall{position:absolute;left:4px;font-size:11px;line-height:16px;color:var(--g4);writing-mode:vertical-rl;letter-spacing:.1em}
+.g1-tag{position:absolute;top:768px;width:76px;height:132px;background:var(--g2);border:1.2px solid var(--mid);border-radius:4px 4px 16px 16px;padding:24px 8px 0}
+.g1-tag::before{content:"";position:absolute;left:28px;top:-12px;width:20px;height:20px;border:1.2px solid var(--mid);border-radius:4px;background:var(--g3)}
+.g1-tag b{display:block;font-size:13px;line-height:20px}
+.g1-tag span{display:block;font-size:11px;line-height:16px;color:var(--mid)}
+.g1-row{position:absolute;left:24px;right:24px;height:44px;border-bottom:1px dashed var(--line);display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:8px;align-items:center}
+.g1-row time{font:12px ui-monospace,monospace;color:var(--mid)}
+.g1-row p{font-size:13px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g1-row em{font-style:normal;font-size:12px;color:var(--mid)}
+.g1-mrow{position:absolute;left:24px;right:24px;height:56px;border-bottom:1px dashed var(--line)}
+.g1-mrow .mn{position:absolute;left:32px;top:8px;font-size:13px;line-height:20px;font-weight:800}
+.g1-mrow .sb{position:absolute;left:32px;top:28px;font-size:12px;line-height:20px;color:var(--mid)}
+.g1-mrow .cup{left:0;top:12px}
+.g1-mrow .ts{position:absolute;right:0;top:6px;width:44px;height:44px;border:1.2px solid var(--mid);border-radius:50%;display:grid;place-items:center;font-size:13px}
+.g1-mrow.miss{opacity:.6}
+.g1-mrow.miss .mn{text-decoration:line-through}
+.g1-rc{position:absolute;background:#fafbfa;border:1.2px solid var(--mid);padding:12px 16px;font-size:13px;line-height:20px}
+.g1-rc::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:radial-gradient(circle at 4px 0,#fafbfa 4px,transparent 4.5px) 0 0/8px 8px repeat-x}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+<header class="top"><span class="kicker">CHANNEL / GB-1 / 接力挂轨</span><button class="gt" id="gt" type="button" aria-label="显示或隐藏 8 像素网格" aria-pressed="false"><span aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></header>
+<div class="hero"><div><h1>方案当主角</h1><p>一打开先看「谁先回、出错轮到谁」。<br>渠道退到下面，点进去才看模型。</p></div><div class="big">1<small>VERSION</small></div></div>
+
+<div class="sh"><b>A</b><h2>一级：渠道页</h2><p>设置 › 渠道。首屏只有一个主角：日常聊天的接力顺序。</p></div>
+<section class="scr" style="height:1176px" aria-label="一级屏灰稿">
+  <div class="drz"></div><div class="fold"></div>
+  <span class="bk" aria-hidden="true">‹</span><div class="tt">渠道</div>
+  <div class="ctr"><span>今日</span><b>128</b><span>次</span></div>
+
+  <!-- 方案名 -->
+  <div class="a t28" style="left:56px;top:120px">日常聊天 <span class="mut" style="font-size:13px;font-weight:400">▾ 共 2 个方案</span></div>
+  <div class="a t13 mut" style="right:24px;top:124px">思考 · 中等 ▾</div>
+  <span class="mt" style="left:56px;top:152px">奶油玻璃名签</span>
+
+  <!-- 挂轨 + 四个候选 -->
+  <div class="g1-rail"></div><span class="mt" style="left:8px;top:568px">巧克力棒挂轨</span>
+  <div class="g1-hook" style="left:36px;top:216px;width:12px"></div>
+  <div class="g1-hook" style="left:36px;top:320px;width:28px"></div>
+  <div class="g1-hook" style="left:36px;top:424px;width:44px"></div>
+  <div class="g1-hook" style="left:36px;top:524px;width:60px"></div>
+  <div class="g1-sl" style="left:48px;top:176px;width:340px;height:88px"><span class="no">1</span><span class="mn">claude-sonnet-4-5-20250929</span><span class="ch">主渠道 · Anthropic</span><span class="tp"><i class="s"></i><i class="l"></i><i class="q"></i><i class="d x"></i><i class="c"></i></span><span class="cup ok"></span><span class="rt">上次 1.8 秒</span></div>
+  <div class="g1-sl" style="left:64px;top:280px;width:324px;height:88px"><span class="no">2</span><span class="mn">claude-sonnet-4-5-20250929</span><span class="ch">备用 · Anthropic</span><span class="tp"><i class="s"></i><i class="l"></i><i class="q"></i><i class="d x"></i><i class="c"></i></span><span class="cup ok"></span><span class="rt">上次 2.4 秒</span></div>
+  <div class="g1-sl" style="left:80px;top:384px;width:308px;height:88px"><span class="no">3</span><span class="mn">gemini-2.5-flash</span><span class="ch">便宜站 · Gemini</span><span class="tp"><i class="s"></i><i class="l"></i><i class="q x"></i><i class="d"></i><i class="c x"></i></span><span class="cup"></span><span class="rt">还没轮到过</span></div>
+  <div class="g1-sl off" style="left:96px;top:488px;width:292px;height:72px"><span class="no mut">4</span><span class="mn mut">gpt-4.1-mini</span><span class="ch">试用站 · 停用，不会轮到它</span><span class="cup em"></span></div>
+  <div class="g1-fall" style="top:268px">出错往下</div>
+  <span class="mt" style="left:220px;top:164px">杯套签条 sg7（名签＝序号）</span>
+  <span class="mt" style="left:248px;top:268px">状态小杯</span>
+  <span class="mt" style="left:200px;top:440px">小料＝能力</span>
+
+  <div class="a t13 mut" style="left:24px;top:588px;width:168px">上次试跑 22:40<br>1 号回好了</div>
+  <div class="p1" style="left:212px;top:576px;width:176px">试跑方案</div>
+  <span class="mt" style="left:268px;top:556px">巧克力牌</span>
+
+  <div class="nav" aria-hidden="true"><span><i></i>今天</span><span><i></i>记忆</span><span><i></i>聊天</span><span><i></i>人格</span><span class="on"><i></i>设置</span></div>
+
+  <!-- 首屏下面：渠道 -->
+  <div class="a" style="left:24px;top:728px"><b class="t13">渠道</b> <span class="t13 mut">4 个 · 一个渠道一把钥匙</span></div>
+  <div class="g1-tag" style="left:24px"><b>主渠道</b><span>OpenAI</span><span>····a1b2</span><span>12 模型</span></div>
+  <div class="g1-tag" style="left:112px"><b>备用</b><span>Anthropic</span><span>····c3d4</span><span>6 模型</span></div>
+  <div class="g1-tag" style="left:200px"><b>便宜站</b><span>Gemini</span><span>····e5f6</span><span>4 模型</span></div>
+  <div class="g1-tag" style="left:288px;background:var(--g3)"><b>试用站</b><span>OpenAI</span><span>····7a8b</span><span>测试没过</span></div>
+  <div class="dsh" style="left:376px;top:768px;width:76px;height:132px;border-radius:4px 4px 16px 16px"><span class="a t13 mut" style="left:8px;top:24px">＋新渠道</span></div>
+  <span class="mt" style="left:24px;top:908px">短签条挂在轨上（小号），横滑</span>
+
+  <!-- 最近调用 -->
+  <div class="a" style="left:24px;top:944px"><b class="t13">最近调用</b> <span class="t13 mut">按时间倒序</span></div>
+  <div class="g1-row" style="top:968px"><time>23:01</time><p>主渠道 · claude-sonnet-4-5</p><em>回好了</em></div>
+  <div class="g1-row" style="top:1012px"><time>22:58</time><p>1 号没回 → 备用接上</p><em>回好了</em></div>
+  <div class="g1-row" style="top:1056px"><time>22:41</time><p>便宜站 · gemini-2.5-flash</p><em>没发出去</em></div>
+  <div class="g1-row" style="top:1100px"><time>22:40</time><p>试跑 · 日常聊天</p><em>回好了</em></div>
+  <span class="mt" style="left:224px;top:944px">小票纸卷（普通行 rv11）</span>
+
+  <span class="pin" style="left:4px;top:128px">1</span><span class="pin" style="left:4px;top:232px">2</span><span class="pin" style="left:188px;top:588px">3</span><span class="pin" style="left:4px;top:776px">4</span><span class="pin" style="left:4px;top:976px">5</span>
+</section>
+<div class="notes">
+  <p class="note"><span class="n">1</span><span>方案名是页的大标题级信息；多个方案时就地小选单切换（不弹层）。思考档位同样就地选。</span></p>
+  <p class="note"><span class="n">2</span><span>主角：一根竖挂轨，候选按顺序往右下错开垂挂，越往下越靠后。拖签条改顺序；点小杯就地测这一个。</span></p>
+  <p class="note"><span class="n">3</span><span>这一屏唯一的一级按钮：试跑整个方案。结果在原地吐小票（见 C）。</span></p>
+  <p class="note"><span class="n">4</span><span>渠道降为次要：小签条横排，钥匙只露末四位。点一张进二级页 B。</span></p>
+  <p class="note"><span class="n">5</span><span>最近调用来自 /model-calls 的 channel_name，只列全站，不按渠道筛。</span></p>
+</div>
+
+<div class="sh"><b>B</b><h2>二级：某个渠道</h2><p>点渠道签条进来。这里管地址、钥匙、它下面的模型和上游目录。</p></div>
+<section class="scr" style="height:1032px" aria-label="二级屏灰稿">
+  <div class="drz"></div><div class="fold"></div>
+  <span class="bk" aria-hidden="true">‹</span><div class="tt">主渠道</div>
+  <div class="ctr"><b>12</b><span>模型</span></div>
+  <div class="blk" style="left:24px;top:124px;width:364px;height:96px;border-radius:4px 16px 16px 4px"></div>
+  <div class="a t13 mono" style="left:40px;top:136px">https://api.example.com/v1</div>
+  <div class="a t13" style="left:40px;top:160px">钥匙 <span class="mono">····a1b2</span></div>
+  <div class="a t13 mut" style="left:40px;top:184px">OpenAI 格式</div>
+  <span class="mt" style="left:248px;top:116px">杯套签条（大号）</span>
+  <span class="seal" style="left:248px;top:164px">复</span><span class="seal" style="left:296px;top:164px">改</span><span class="seal" style="left:344px;top:164px;background:var(--g3)">撕</span>
+  <span class="mt" style="left:248px;top:212px">圆章：复制 / 改 / 删</span>
+
+  <div class="a" style="left:24px;top:244px"><b class="t13">渠道模型</b> <span class="t13 mut">已加 12 · 上游新 3 · 上游没了 1</span></div>
+  <div class="g1-mrow" style="top:272px"><span class="cup ok"></span><span class="mn">claude-sonnet-4-5-20250929</span><span class="sb">200k / 64k · $3 / $15 · <span class="tp"><i class="s"></i><i class="l"></i><i class="q"></i><i class="c"></i></span></span><button class="ts">测</button></div>
+  <div class="g1-mrow" style="top:328px"><span class="cup ok"></span><span class="mn">gpt-4.1-mini</span><span class="sb">1M / 32k · $0.4 / $1.6 · <span class="tp"><i class="s"></i><i class="l"></i><i class="d"></i></span></span><button class="ts">测</button></div>
+  <div class="g1-mrow" style="top:384px"><span class="cup bad"></span><span class="mn">o4-mini</span><span class="sb">测试没过 · 404 上游没有这个模型</span><button class="ts">测</button></div>
+  <div class="g1-mrow miss" style="top:440px"><span class="cup em"></span><span class="mn">deepseek-chat</span><span class="sb">上游没了 · 还在 1 个方案里</span><button class="ts">删</button></div>
+  <div class="g1-mrow" style="top:496px"><span class="cup"></span><span class="mn">text-embedding-3-small</span><span class="sb">价格没填 · <span class="tp"><i class="s x"></i></span></span><button class="ts">测</button></div>
+  <span class="mt" style="right:64px;top:388px">普通行 rv11 + 状态小杯</span>
+  <div class="p1" style="left:24px;top:568px;width:364px">拉上游目录</div>
+  <div class="nav" aria-hidden="true"><span><i></i>今天</span><span><i></i>记忆</span><span><i></i>聊天</span><span><i></i>人格</span><span class="on"><i></i>设置</span></div>
+
+  <div class="a" style="left:24px;top:736px"><b class="t13">上游目录</b> <span class="t13 mut">刚拉到 · 3 个新的</span></div>
+  <div class="g1-mrow" style="top:760px"><span class="a t13" style="left:0;top:16px">[✓]</span><span class="mn">gpt-5-mini <span class="mut" style="font-weight:400">· 新</span></span><span class="sb">400k / 128k</span></div>
+  <div class="g1-mrow" style="top:816px"><span class="a t13" style="left:0;top:16px">[✓]</span><span class="mn">gpt-4.1 <span class="mut" style="font-weight:400">· 新</span></span><span class="sb">1M / 32k</span></div>
+  <div class="g1-mrow" style="top:872px"><span class="a t13" style="left:0;top:16px">[ &nbsp;]</span><span class="mn">o3 <span class="mut" style="font-weight:400">· 新</span></span><span class="sb">200k / 100k</span></div>
+  <div class="blk" style="left:24px;top:944px;width:160px;height:44px;background:var(--g3);display:grid;place-items:center;font-weight:800">加进来 2 个</div>
+  <span class="mt" style="left:200px;top:956px">二级薄荷排块</span>
+  <span class="pin" style="left:4px;top:132px">6</span><span class="pin" style="left:4px;top:440px">7</span><span class="pin" style="left:4px;top:740px">8</span>
+</section>
+<div class="notes">
+  <p class="note"><span class="n">6</span><span>渠道本身一张大签条：地址、钥匙末四位、格式。改就地展开表单，存用店章「存」。</span></p>
+  <p class="note"><span class="n">7</span><span>状态变体：测试没过（深杯 ×）、上游没了（虚线空杯、名字划掉，写明还被哪个方案用着）。</span></p>
+  <p class="note"><span class="n">8</span><span>拉目录后原地接在下面，多选勾选；已加的灰掉不出现。拉目录是这屏唯一一级。</span></p>
+</div>
+
+<div class="sh"><b>C</b><h2>状态：试跑出错</h2><p>点「试跑方案」后，签条原地变化，出一张小票。</p></div>
+<section class="scr" style="height:420px" aria-label="试跑出错状态">
+  <div class="g1-rail" style="top:16px;height:280px"></div>
+  <div class="g1-sl bad" style="left:48px;top:24px;width:340px;height:88px"><span class="no">1</span><span class="mn">claude-sonnet-4-5-20250929</span><span class="ch">主渠道 · 没回</span><span class="tp"><i class="s"></i><i class="l"></i><i class="q"></i><i class="d x"></i><i class="c"></i></span><span class="cup bad"></span><span class="rt">401 钥匙不对<br>0.4 秒</span></div>
+  <div class="g1-fall" style="top:120px">换下一个</div>
+  <div class="g1-sl" style="left:64px;top:128px;width:324px;height:88px"><span class="no">2</span><span class="mn">claude-sonnet-4-5-20250929</span><span class="ch">备用 · 接上了</span><span class="tp"><i class="s"></i><i class="l"></i><i class="q"></i><i class="d x"></i><i class="c"></i></span><span class="cup ok"></span><span class="rt">2.1 秒</span></div>
+  <div class="g1-rc" style="left:80px;top:240px;width:308px;height:132px"><b>试跑小票 · 23:06</b><br>1 号 主渠道：401 钥匙不对<br>2 号 备用：回好了 · 首字 0.9 秒<br><span class="mut">去主渠道换钥匙 ›</span></div>
+  <span class="mt" style="left:224px;top:228px">热敏小票（齿边）</span>
+  <span class="pin" style="left:4px;top:32px">9</span>
+</section>
+<div class="notes">
+  <p class="note"><span class="n">9</span><span>出错的签条变深、写原因；往下一根接上的那张写「接上了」。小票只写结果，不写技术栈。</span></p>
+</div>
+<div class="pros"><b>好：</b>一眼看懂「谁先回、出错轮到谁」，和后端回复方案一一对应；主角够大、有方向感。<br><b>坏：</b>渠道和模型被压到二级，第一次配置的人要先进二级加渠道；两个以上方案时首屏只看得到一个。</div>
+</main>
+<script>
+const app=document.getElementById('app'),gt=document.getElementById('gt');
+gt.addEventListener('click',()=>gt.setAttribute('aria-pressed',String(app.classList.toggle('grid-on'))));
+</script>
+</body>
+</html>
