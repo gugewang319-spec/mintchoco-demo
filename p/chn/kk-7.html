@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>渠道 · 灰稿 kk-7</title>
+<style>
+/* kk-7 灰稿（Kiki）：按参考的精致度补齐——背景有纵向明度渐变+细格纸纹+底部波浪地平线；描边成体系（深块外一圈浅、里一圈中灰，全套同一套，不用黑线）；装饰只占角、头、接缝（斜线块=装饰占位）；设置行等长，行头一枚徽章。
+   以下为 kk-6 说明（Kiki）：只看构图和信息层级，没有颜色和装饰。
+   不叠卡：只有一块实色深板装「现在用的是谁、能不能用」，两项设置直接长在页面上，试跑挂在深板右下角接缝。
+   所有间距 4 的倍数；圆角 8–24。 */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#d9d9d9;font-family:system-ui,"PingFang SC","Noto Sans SC",sans-serif}
+.app{position:relative;width:min(100%,412px);height:100%;margin:0 auto;background:#ececec;overflow:hidden}
+.bg{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#e6e6e6 0 36px,#efefef 36px 72px)}
+.drip{position:absolute;left:0;right:0;top:0;height:32px;background:#8c8c8c;border-radius:0 0 12px 12px}
+.hd{position:absolute;left:16px;top:56px;display:flex;align-items:center;gap:12px}
+.hd i{width:44px;height:44px;border-radius:50%;background:#f7f7f7}
+.hd b{font-size:28px;color:#333}
+main{position:absolute;left:16px;right:16px;top:132px}
+
+/* 主信息：一块实色深板 */
+.hero{position:relative;padding:24px 24px 32px;border-radius:24px;background:#3b3b3b;color:#f4f4f4}
+.ey{display:flex;align-items:center;gap:8px;font-size:13px;color:#a8a8a8}
+.ey em{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#6a6a6a;color:#f4f4f4;font-style:normal;font-size:12px}
+.key{margin-top:12px;font-size:min(32px,8vw);white-space:nowrap;line-height:40px;font-weight:700;letter-spacing:-.01em}
+.st{margin-top:12px;font-size:14px;color:#c4c4c4}
+.st b{color:#f4f4f4;font-weight:600}
+/* 试跑：挂在深板右下角接缝 */
+.go{position:absolute;right:20px;bottom:-28px;width:64px;height:64px;border-radius:50%;background:#bdbdbd;border:0;display:grid;place-items:center;color:#333;font-size:12px}
+.go span{display:block;line-height:16px;text-align:center}
+
+/* 设置：直接在页面上，没有外框 */
+.set{margin-top:56px;display:flex;flex-direction:column;gap:20px}
+.set h3{font-size:13px;font-weight:400;color:#7a7a7a;letter-spacing:.08em}
+.row{display:flex;align-items:center;justify-content:space-between}
+.row small{display:block;font-size:12px;color:#8a8a8a}
+.row p{font-size:17px;color:#333;margin-top:4px}
+.val{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:8px;background:#cfcfcf;color:#333;font-size:15px;border:0}
+.val:after{content:"";border:4px solid transparent;border-top:5px solid #555;margin-top:4px}
+
+.tabs{position:absolute;left:16px;right:16px;bottom:24px;height:64px;border-radius:32px;background:#f7f7f7;display:flex;justify-content:space-around;align-items:center;color:#777;font-size:12px}
+.tabs b{color:#333}
+.note{position:absolute;left:16px;right:16px;bottom:100px;font-size:11px;color:#999;line-height:16px}
+
+/* —— kk-7 精致度 —— */
+.bg{background:
+  linear-gradient(0deg,rgba(0,0,0,.06) 1px,transparent 1px) 0 0/12px 12px,
+  linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px) 0 0/12px 12px,
+  linear-gradient(180deg,#f2f2f2 0%,#e8e8e8 55%,#d6d6d6 100%)}
+.hz{position:absolute;left:0;right:0;bottom:0;height:200px;pointer-events:none}
+.ph{position:absolute;background:repeating-linear-gradient(135deg,#9a9a9a 0 4px,#c2c2c2 4px 8px);opacity:.9}
+.ph i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 10px/12px system-ui;color:#fff;font-style:normal;white-space:nowrap;background:#777;padding:0 4px;border-radius:4px}
+.hd i{box-shadow:0 0 0 2px #fff,0 0 0 4px #c8c8c8}
+.hero{box-shadow:inset 0 0 0 2px #5a5a5a,0 0 0 4px #f6f6f6,0 0 0 6px #c8c8c8}
+.go{box-shadow:0 0 0 4px #f6f6f6,0 0 0 6px #c8c8c8}
+.go:before{content:"";position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.7),rgba(255,255,255,0));z-index:-1}
+.row{gap:12px}
+.row .bd{flex:none;width:32px;height:32px;border-radius:50%;background:#7a7a7a;box-shadow:0 0 0 2px #f6f6f6,0 0 0 4px #c8c8c8}
+.row>div:nth-child(2){flex:1}
+.val{min-width:120px;justify-content:space-between;box-shadow:0 0 0 2px #f6f6f6}
+.set h3{display:flex;align-items:center;gap:8px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bg"></div>
+  <div class="drip"></div>
+  <svg class="hz" viewBox="0 0 412 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 64 C68 40 136 88 206 64 S344 40 412 64 V200 H0Z" fill="#cfcfcf"/>
+    <path d="M0 104 C68 84 136 124 206 104 S344 84 412 104 V200 H0Z" fill="#c2c2c2"/>
+    <path d="M0 140 C68 124 136 156 206 140 S344 124 412 140 V200 H0Z" fill="#b4b4b4"/>
+  </svg>
+  <div class="hd"><i></i><b>渠道</b></div>
+  <main>
+    <section class="hero" aria-label="现在用的渠道">
+      <div class="ph" style="right:-12px;top:-16px;width:80px;height:48px;border-radius:12px"><i>角：可可枝</i></div>
+      <div class="ph" style="left:50%;top:-12px;width:64px;height:24px;margin-left:-32px;border-radius:12px"><i>头：结</i></div>
+      <p class="ey"><em>1</em>现在先回你 · 主渠道</p>
+      <div class="key">claude-sonnet-4-5</div>
+      <p class="st">能用 · 上次 <b>1.8 秒</b></p>
+      <button class="go" type="button"><span>▶<br>试跑</span></button>
+    </section>
+    <section class="set" aria-label="回复方案">
+      <h3><span class="ph" style="position:static;display:inline-block;width:20px;height:12px;border-radius:4px"></span>回复方案</h3>
+      <div class="row"><span class="bd"></span><div><small>方案</small><p>聊天用哪套</p></div><button class="val" type="button">日常聊天</button></div>
+      <div class="row"><span class="bd"></span><div><small>思考</small><p>想多深再回</p></div><button class="val" type="button">中等</button></div>
+    </section>
+  </main>
+  <nav class="tabs"><span>今天</span><span>记忆</span><span>聊天</span><span>人格</span><b>设置</b></nav>
+</div>
+</body>
+</html>
