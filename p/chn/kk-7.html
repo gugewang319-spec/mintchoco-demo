@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>渠道 · 灰稿 kk-7</title>
 <style>
-/* kk-7 灰稿（Kiki）：按参考的精致度补齐——背景有纵向明度渐变（格纸纹已删，纹理只用原本的竖条纹）+底部波浪地平线；描边成体系（深块外一圈浅、里一圈中灰，全套同一套，不用黑线）；装饰只占角、头、接缝（斜线块=装饰占位）；设置行等长，行头一枚徽章。
+/* kk-7 灰稿（Kiki）：03:08 删掉照搬参考的底部波浪和双圈描边，层级只靠明度。原说明：按参考的精致度补齐——背景有纵向明度渐变（格纸纹已删，纹理只用原本的竖条纹）+底部波浪地平线；描边成体系（深块外一圈浅、里一圈中灰，全套同一套，不用黑线）；装饰只占角、头、接缝（斜线块=装饰占位）；设置行等长，行头一枚徽章。
    以下为 kk-6 说明（Kiki）：只看构图和信息层级，没有颜色和装饰。
    不叠卡：只有一块实色深板装「现在用的是谁、能不能用」，两项设置直接长在页面上，试跑挂在深板右下角接缝。
    所有间距 4 的倍数；圆角 8–24。 */
@@ -50,14 +50,11 @@ main{position:absolute;left:16px;right:16px;top:132px}
 .hz{position:absolute;left:0;right:0;bottom:0;height:200px;pointer-events:none}
 .ph{position:absolute;background:repeating-linear-gradient(135deg,#9a9a9a 0 4px,#c2c2c2 4px 8px);opacity:.9}
 .ph i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 10px/12px system-ui;color:#fff;font-style:normal;white-space:nowrap;background:#777;padding:0 4px;border-radius:4px}
-.hd i{box-shadow:0 0 0 2px #fff,0 0 0 4px #c8c8c8}
-.hero{box-shadow:inset 0 0 0 2px #5a5a5a,0 0 0 4px #f6f6f6,0 0 0 6px #c8c8c8}
-.go{box-shadow:0 0 0 4px #f6f6f6,0 0 0 6px #c8c8c8}
 .go:before{content:"";position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.7),rgba(255,255,255,0));z-index:-1}
 .row{gap:12px}
-.row .bd{flex:none;width:32px;height:32px;border-radius:50%;background:#7a7a7a;box-shadow:0 0 0 2px #f6f6f6,0 0 0 4px #c8c8c8}
+.row .bd{flex:none;width:32px;height:32px;border-radius:50%;background:#7a7a7a;}
 .row>div:nth-child(2){flex:1}
-.val{min-width:120px;justify-content:flex-end;box-shadow:0 0 0 2px #f6f6f6}
+.val{min-width:120px;justify-content:flex-end}
 /* 下拉指示：苹果式上下双箭头，紧跟值、和字垂直居中（Kiki） */
 .val:after{content:"";border:0;margin:0;flex:none;width:12px;height:16px;background:#555;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M2 6l4-4 4 4M2 10l4 4 4-4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
@@ -69,11 +66,6 @@ main{position:absolute;left:16px;right:16px;top:132px}
 <div class="app">
   <div class="bg"></div>
   <div class="drip"></div>
-  <svg class="hz" viewBox="0 0 412 200" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 64 C68 40 136 88 206 64 S344 40 412 64 V200 H0Z" fill="#cfcfcf"/>
-    <path d="M0 104 C68 84 136 124 206 104 S344 84 412 104 V200 H0Z" fill="#c2c2c2"/>
-    <path d="M0 140 C68 124 136 156 206 140 S344 124 412 140 V200 H0Z" fill="#b4b4b4"/>
-  </svg>
   <div class="hd"><i></i><b>渠道</b></div>
   <main>
     <section class="hero" aria-label="现在用的渠道">
