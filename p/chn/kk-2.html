@@ -8,7 +8,7 @@
 <style>
 /* kk-2（Kiki）：kk-1 改三件事——
    1 不要框中框：两个薄荷小方块去掉，两个选项写在同一片生图薄荷叶糖上（两列等宽、左缘对齐），点了原地展开小选单。
-   2 按钮不再是压在卡上的小块：卡的下半截直接是一层巧克力（代码画，色阶取自页顶淋酱），「试跑方案」写在这层上，压痕分格，左上来光。
+   2 按钮不再是压在卡上的小块：卡的下半截直接是一层巧克力（代码画，色阶取自页顶淋酱），「试跑方案」写在这层上，左上来光；卡内没有子框、嵌套卡片和分割线，层级只靠字号、颜色、留白、对齐。
    素材收到两件生图（挞、叶糖）+ 一张线稿底纹，马卡龙、糖饼、页面第二张底纹都拿掉。
    3 一个世界：Gemini 配色；所有生图物件、淋酱、纸纹走 kkgen/proc2.py 同一条流程（黑场染烤可可、白场奶盖白、
       brightness 1.03 / saturate 1.08 / contrast .96、明度下限、同一纸纹、冷薄荷投影烘焙进 png）；顶层全局罩染 + 静态纸纹。
@@ -34,18 +34,18 @@
 .tab{color:#7a4b3a}.tab.on{color:#3d221c}
 .tab .dot{background:var(--or);box-shadow:0 0 0 2px var(--cw)}
 
-.kk{position:relative;min-height:100%;padding:178px 16px 140px;font-family:var(--wk);color:var(--ck)}
+.kk{position:relative;min-height:100%;padding:176px 16px 140px;font-family:var(--wk);color:var(--ck)}
 .kk-drip{position:absolute;left:0;top:0;width:100%;z-index:25;pointer-events:none}
 .lhead .ttl h1{font-family:var(--zk);color:var(--ck)}
 .kk-far{position:absolute;z-index:0;pointer-events:none;opacity:.14}
 
 /* ── 卡 ── */
-.kc{position:relative;z-index:1;border-radius:22px;padding:22px 18px 0;background:var(--card);
+.kc{position:relative;z-index:1;border-radius:24px;padding:24px 16px 0;background:var(--card);
  border:1.25px solid var(--cm);
- box-shadow:inset 0 1.5px 0 rgba(255,253,247,.9),3px 4px 0 var(--sh),0 16px 30px -18px rgba(31,110,88,.16)}
-.kc-tex{position:absolute;inset:0;border-radius:21px;overflow:hidden;pointer-events:none}
+ box-shadow:3px 4px 0 var(--sh),0 16px 30px -18px rgba(31,110,88,.16)}
+.kc-tex{position:absolute;inset:0;border-radius:24px;overflow:hidden;pointer-events:none}
 .kc-tex::after{content:"";position:absolute;inset:0;background:url(kk2/grain.png) 0 0/128px;opacity:.45}
-.kc-tex img{position:absolute;right:-150px;bottom:-96px;width:420px;rotate:-22deg;opacity:.13}
+.kc-tex img{position:absolute;right:-148px;bottom:-96px;width:420px;rotate:-22deg;opacity:.13}
 
 /* 挞：坐在卡右上角，压住描边（投影已烘焙进 png） */
 .kc-tart{position:absolute;z-index:3;right:-12px;top:-56px;width:140px;rotate:5deg;pointer-events:none}
@@ -56,50 +56,57 @@
 .kc-no{position:relative;z-index:2;display:flex;align-items:center;gap:8px;margin-top:16px;font:15px/1 var(--wk);color:#16805f;white-space:nowrap}
 .kc-no b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--or);color:var(--cw);font:13px/1 var(--bx);box-shadow:1.5px 2px 0 var(--sh)}
 .kc-no em{font-style:normal;color:var(--cm)}
-.kc-key{position:relative;z-index:2;display:inline-block;margin-top:8px;font:30px/38px var(--bx);letter-spacing:-.01em;color:var(--ck);white-space:nowrap}
-.kc-key::before{content:"";position:absolute;z-index:-1;left:-6px;right:-10px;top:52%;bottom:2px;background:var(--ms);clip-path:polygon(2% 8%,100% 0,97% 100%,0 92%);rotate:-1deg}
+.kc-key{position:relative;z-index:2;display:inline-block;margin-top:8px;font:32px/38px var(--bx);letter-spacing:-.01em;color:var(--ck);white-space:nowrap}
 
 /* 两个选项：同一片叶糖，两列等宽，左缘对齐线 */
 .kc-opts{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
-.opt{position:relative;display:flex;flex-direction:column;gap:2px}
-.opt>small{font:12px/1 var(--wk);color:var(--cm);letter-spacing:.12em;padding-left:2px}
-.pick{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;width:124px;height:58px;margin-left:-6px;padding:0 6px 4px 22px;border:0;background:none;color:var(--ck);font:16px/1 var(--zk);letter-spacing:.04em;white-space:nowrap}
+.opt{position:relative;display:flex;flex-direction:column;gap:4px}
+.opt>small{font:12px/1 var(--wk);color:var(--cm);letter-spacing:.12em;padding-left:4px}
+.pick{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:124px;height:56px;margin-left:-8px;padding:0 8px 4px 24px;border:0;background:none;color:var(--ck);font:16px/1 var(--zk);letter-spacing:.04em;white-space:nowrap}
 .pick>img{position:absolute;left:0;top:0;width:124px;pointer-events:none}
 .pick>em,.pick>svg{position:relative;font-style:normal}
-.pick:active{translate:0 1px}
+.pick:active{scale:.98}
 .opt:nth-child(1) .pick{rotate:-2deg}.opt:nth-child(2) .pick{rotate:2deg}
 
 /* 原地小选单：一片奶盖糖霜，无描边，冷薄荷实心投影 */
 .menu{position:absolute;z-index:6;left:0;top:76px;min-width:116px;padding:4px;border-radius:12px;background:var(--cw);box-shadow:3px 4px 0 var(--ms);
  opacity:0;translate:0 -4px;pointer-events:none;transition:opacity .16s,translate .16s}
 .menu.on{opacity:1;translate:0 0;pointer-events:auto}
-.menu button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 12px;font:15px/1 var(--wk);color:var(--ck);border-radius:9px;text-align:left;white-space:nowrap}
+.menu button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 12px;font:15px/1 var(--wk);color:var(--ck);border-radius:8px;text-align:left;white-space:nowrap}
 .menu button i{width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.25px var(--cm)}
 .menu button.cur i{background:var(--mt);box-shadow:none}
 .menu button.cur{color:#16805f}
 
 /* 卡底巧克力层：就是卡本身的下半截，没有自己的框；整层可点 = 试跑方案 */
-.kc-base{position:relative;z-index:2;display:grid;grid-template-columns:96px 1fr;align-items:center;width:calc(100% + 36px);height:64px;margin:20px -18px 0;padding:6px 0 0;border:0;
- border-radius:0 0 21px 21px;background:#633826;color:#f1e2cf;text-align:left}
-.kc-base>svg.lip{position:absolute;left:0;top:-7px;width:100%;height:14px}
-.kc-base .lat{display:flex;flex-direction:column;gap:4px;padding-left:18px;font:11px/1 var(--wk);color:#c9a48e;letter-spacing:.08em}
+.kc-base{position:relative;z-index:2;display:grid;grid-template-columns:96px 1fr;align-items:center;width:calc(100% + 32px);height:64px;margin:20px -16px 0;padding:8px 0 0;border:0;
+ border-radius:0 0 24px 24px;background:#633826;color:#f1e2cf;text-align:left}
+.kc-base>svg.lip{position:absolute;left:0;top:-8px;width:100%;height:14px}
+.kc-base .lat{display:flex;flex-direction:column;gap:4px;padding-left:16px;font:11px/1 var(--wk);color:#c9a48e;letter-spacing:.08em}
 .kc-base .lat b{font:18px/1 var(--bx);color:#f1e2cf;letter-spacing:0}
-.kc-base .lat b i{font:11px/1 var(--wk);font-style:normal;margin-left:2px;color:#c9a48e}
+.kc-base .lat b i{font:11px/1 var(--wk);font-style:normal;margin-left:4px;color:#c9a48e}
 .kc-base .kc-run{display:flex;align-items:center;justify-content:center;gap:8px;height:100%;font:17px/1 var(--zk);letter-spacing:.18em;
  text-shadow:0 -1px 0 rgba(43,24,18,.6),0 1px 0 rgba(130,83,65,.5)}
 .kc-base .kc-run svg{width:12px;height:12px;flex:none}
-/* 分格压痕：竖线，左暗右亮（左上来光） */
+/* 不画分割线：两段只靠留白和字号分开 */
 .kc-base .lat,.kc-base .kc-run{position:relative;height:100%;justify-content:center}
-.kc-base .kc-run::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-left:1.5px solid #3f231b;border-right:1px solid #7a4b3a}
 .kc-base:active{background:#5a3324}
-.kc-base:active .go{translate:0 1px}
+.kc-base:active .kc-run{scale:.98}
 .kc-base:focus-visible{outline:2px solid var(--mt);outline-offset:-4px}
+
+/* 按意图显示：平时只留主信息和主按钮；碰到卡（触碰、聚焦、悬停）次要的才浮出来，4 秒没动作再退回 */
+.pick>svg,.kc-no em,.opt>small,.kc-base .lat{transition:opacity .2s}
+.pick>svg{opacity:0}
+.kc-no em,.opt>small{opacity:.4}
+.kc-base .lat{opacity:.55}
+.kc.act .pick>svg,.kc:focus-within .pick>svg,.pick[aria-expanded=true]>svg{opacity:1}
+.kc.act .kc-no em,.kc.act .opt>small,.kc:focus-within .opt>small,.kc.act .kc-base .lat{opacity:1}
+@media (hover:hover){.kc:hover .pick>svg{opacity:1}.kc:hover .kc-no em,.kc:hover .opt>small,.kc:hover .kc-base .lat{opacity:1}}
 
 /* 全局罩染 + 静态纸纹（最顶层，不挡点击） */
 .kk-tone{position:fixed;inset:0;z-index:999;pointer-events:none;background:linear-gradient(135deg,rgba(255,248,230,.12),rgba(184,232,216,.08));mix-blend-mode:soft-light}
 .kk-paper{position:fixed;inset:0;z-index:998;pointer-events:none;opacity:.035;mix-blend-mode:multiply;
  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .13 0 0 0 0 .11 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/128px}
-@media (prefers-reduced-motion:reduce){.menu{transition:none}}
+@media (prefers-reduced-motion:reduce){.menu,.pick>svg,.kc-no em,.opt>small,.kc-base .lat{transition:none}}
 </style>
 </head>
 <body>
@@ -122,7 +129,7 @@
     </div>
 
     <button class="kc-base" id="run" type="button" aria-label="试跑方案，上次 1.8 秒">
-      <svg class="lip" viewBox="0 0 360 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7.5C40 5.6 80 8.6 120 7 170 5.2 215 8.8 262 7.1 300 5.8 330 8.2 360 6.8V14H0Z" fill="#633826"/><path d="M0 7.5C40 5.6 80 8.6 120 7 170 5.2 215 8.8 262 7.1 300 5.8 330 8.2 360 6.8" fill="none" stroke="#3d221c" stroke-width="1.25" vector-effect="non-scaling-stroke"/><path d="M6 9.6C46 7.8 86 10.6 124 9.1" fill="none" stroke="#825341" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".9"/></svg>
+      <svg class="lip" viewBox="0 0 360 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7.5C40 5.6 80 8.6 120 7 170 5.2 215 8.8 262 7.1 300 5.8 330 8.2 360 6.8V14H0Z" fill="#633826"/></svg>
       <span class="lat">上次<b id="lat">1.8<i>秒</i></b></span>
       <span class="kc-run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.2v9.6L12.6 8z" fill="#f1e2cf"/></svg>试跑方案</span>
     </button>
@@ -150,6 +157,10 @@ pick(pb,document.getElementById('planM'),['日常聊天','长聊天'],0,v=>pb.qu
 const th=document.getElementById('think');
 pick(th,document.getElementById('thinkM'),['轻','中等','深'],1,v=>th.querySelector('em').textContent=v);
 document.getElementById('run').onclick=()=>{const s=(1.2+Math.random()*1.2).toFixed(1);document.getElementById('lat').innerHTML=s+'<i>秒</i>';MC.toast&&MC.toast('试跑 · '+s+' 秒')};
+const card=document.querySelector('.kc');let idle;
+const wake=()=>{card.classList.add('act');clearTimeout(idle);idle=setTimeout(()=>{if(!card.querySelector('.menu.on'))card.classList.remove('act')},4000)};
+['pointerdown','touchstart','focusin'].forEach(t=>card.addEventListener(t,wake,{passive:true}));
+document.addEventListener('pointerdown',e=>{if(!card.contains(e.target)){clearTimeout(idle);card.classList.remove('act')}});
 MC.nav('设置');
 })();
 </script>
