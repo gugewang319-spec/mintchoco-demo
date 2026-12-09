@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>渠道 · 主渠道卡样张 kk-3</title>
+<link rel="stylesheet" href="../mc/mc.css?v=3">
+<style>
+/* kk-1（Kiki）：只做主渠道「回复方案」一张卡。
+   去掉所有代码撒的碎花/图案；装饰 = 两件压卡边的生图物件（巧克力薄荷挞、薄荷马卡龙）
+   + 一层「生图线稿 → 单色 SVG」的可可枝底纹（大、旋转、出血、低不透明度）。
+   五色各管一件事：可可=字和描边｜深薄荷=小标签、底纹、彩色阴影｜薄荷=荧光笔和排块｜奶油=高光和巧克力牌上的字｜草莓=只标「1 号」。
+   卡底和底栏同档透明度、略带薄荷，不用实时 backdrop-filter。生图素材统一过 kk1 的处理（抠绿→色调映射到同一明度色阶→同一张纸纹）。演示数据全是假的。 */
+@font-face{font-family:KKZK;src:url(kk1/zk.ttf)}
+@font-face{font-family:KKWK;src:url(kk1/wk.ttf)}
+:root{
+ --ck:#4a2a1e;            /* 可可：字、描边 */
+ --md:#2f7d64;            /* 深薄荷：小标签、底纹、阴影基色 */
+ --m:#a8e4cf;             /* 薄荷：荧光笔、排块 */
+ --cr:#fff8ec;            /* 奶油：高光、巧克力牌上的字 */
+ --pk:#e4687f;            /* 草莓：只标 1 号 */
+ --sh:rgba(31,110,92,.30);/* 彩色阴影（深薄荷系，不用灰） */
+ --bx:BalooX,Baloo,sans-serif;--zk:KKZK,ZK,sans-serif;--wk:KKWK,WK,sans-serif}
+.kk{position:relative;min-height:100%;padding:178px 16px 140px;font-family:var(--wk);color:var(--ck)}
+.kk-drip{position:absolute;left:0;top:0;width:100%;z-index:25;pointer-events:none}
+.lhead .ttl h1{font-family:var(--zk)}
+/* 远景底纹：页面层，出血到屏幕外 */
+.kk-far{position:absolute;z-index:0;pointer-events:none;opacity:.16}
+
+/* ── 卡：和底栏同档透明度、略带薄荷；白描边+内高光；彩色投影 ── */
+.kc{position:relative;z-index:1;margin-top:0;border-radius:22px;padding:22px 18px 30px;
+ background:rgba(236,249,244,.64);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 2px 0 rgba(255,255,255,.95),0 18px 34px -16px var(--sh),0 2px 6px -2px rgba(31,110,92,.18)}
+/* 纸纹 + 底纹，只在卡里，圆角裁掉 */
+.kc-tex{position:absolute;inset:0;border-radius:22px;overflow:hidden;pointer-events:none}
+.kc-tex::after{content:"";position:absolute;inset:0;background:url(kk1/grain.png) 0 0/128px;opacity:.5}
+.kc-tex img{position:absolute;right:-150px;bottom:-96px;width:420px;rotate:-22deg;opacity:.15}
+
+/* 生图物件：压过卡边 */
+.kc-obj{position:absolute;pointer-events:none;filter:drop-shadow(0 8px 6px rgba(31,110,92,.22))}
+.kc-tart{right:-20px;top:-62px;width:156px;rotate:6deg;z-index:3}
+
+/* 头：标题 + 方案选单（薄荷排块） */
+.kc-hd{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding-right:64px}
+.kc-hd h2{font:24px/1 var(--zk);letter-spacing:.08em;color:var(--ck);white-space:nowrap}
+.blk{position:relative;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:7px;
+ background:var(--m);border:0;color:var(--ck);
+ box-shadow:inset 0 0 0 3px var(--m),inset 0 0 0 4.2px rgba(47,125,100,.38),0 3px 0 var(--md)}
+.blk:active{transform:translateY(2px);box-shadow:inset 0 0 0 3px var(--m),inset 0 0 0 4.2px rgba(47,125,100,.38),0 1px 0 var(--md)}
+.blk .cv{width:0;height:0;border:4px solid transparent;border-top:5px solid var(--ck);border-bottom:0;margin-top:2px}
+.kc-hd .blk{font:15px/1 var(--wk);white-space:nowrap;rotate:-2deg;min-height:44px;height:auto;padding:0 10px}
+
+.kc-no{position:relative;z-index:2;display:flex;align-items:center;gap:8px;margin-top:18px;font:15px/1 var(--wk);color:var(--md)}
+.kc-no b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pk);color:var(--cr);font:13px/1 var(--bx);box-shadow:0 2px 0 rgba(160,50,72,.45)}
+
+/* 主角：模型名 + 荧光笔（斜头单笔盖字下半） */
+.kc-key{position:relative;z-index:2;display:inline-block;margin-top:10px;font:30px/38px var(--bx);letter-spacing:-.01em;color:var(--ck);white-space:nowrap}
+.kc-key::before{content:"";position:absolute;z-index:-1;left:-6px;right:-10px;top:52%;bottom:2px;background:var(--m);clip-path:polygon(2% 8%,100% 0,97% 100%,0 92%);rotate:-1deg}
+
+/* 细节行：渠道（只看）+ 思考（排块，可点） */
+.kc-row{position:relative;z-index:2;display:flex;align-items:center;gap:16px;margin-top:20px;padding-right:96px}
+.kc-kv{display:flex;flex-direction:column;gap:6px}
+.kc-kv small{font:12px/1 var(--wk);color:var(--md);letter-spacing:.1em}
+.kc-kv span{font:17px/1 var(--zk);color:var(--ck);letter-spacing:.06em}
+.kc-row .blk{height:44px;white-space:nowrap;font:15px/1 var(--wk);rotate:1.5deg}
+.kc-row .blk small{font:12px/1 var(--wk);color:var(--md)}
+
+/* 马卡龙：上次 1.8 秒，写在甜点上，压过右边 */
+.kc-mac{position:absolute;z-index:3;right:-16px;top:150px;width:96px;height:98px;display:flex;flex-direction:column;align-items:center;justify-content:center;rotate:-6deg}
+.kc-mac img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 7px 5px rgba(31,110,92,.24))}
+.kc-mac small,.kc-mac b{position:relative}
+.kc-mac small{font:12px/1 var(--wk);color:var(--md)}
+.kc-mac b{font:22px/1 var(--bx);color:var(--ck);margin-top:4px}
+.kc-mac b i{font:12px/1 var(--wk);font-style:normal;margin-left:2px}
+.kc-mac .ok{position:absolute;right:12px;top:10px;width:20px;height:20px;border-radius:50%;background:var(--md);color:var(--cr);display:grid;place-items:center;font:11px/1 system-ui;box-shadow:0 0 0 2px var(--cr)}
+
+/* 试跑方案：巧克力牌（生图），不通栏，压过卡底边 */
+.kc-go{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;gap:8px;width:172px;height:62px;margin:24px 0 -50px -6px;
+ background:url(kk1/plaque.png) center/100% 100% no-repeat;border:0;color:var(--cr);font:16px/1 var(--zk);letter-spacing:.16em;rotate:-2deg;
+ filter:drop-shadow(0 8px 6px rgba(31,110,92,.28));text-shadow:0 1px 0 rgba(74,42,30,.6)}
+.kc-go:active{translate:0 2px}
+.kc-go svg{flex:none}
+</style>
+</head>
+<body>
+<div class="vp"><div class="app" id="app">
+<img class="kk-drip" src="kk1/drip.png" alt="">
+<main class="kk" id="kk">
+  <img class="kk-far" src="kk1/f-cacao.svg" alt="" aria-hidden="true" style="left:-120px;top:96px;width:300px;rotate:58deg">
+  <img class="kk-far" src="kk1/f-cacao.svg" alt="" aria-hidden="true" style="right:-160px;top:560px;width:340px;rotate:-120deg;opacity:.12">
+
+  <section class="kc" aria-label="回复方案">
+    <div class="kc-tex" aria-hidden="true"><img src="kk1/f-cacao.svg" alt=""></div>
+    <img class="kc-obj kc-tart" src="kk1/tart.png" alt="">
+
+    <div class="kc-hd"><h2>回复方案</h2><button class="blk" id="plan" type="button" aria-label="方案：日常聊天，点一下换">日常聊天<i class="cv"></i></button></div>
+    <p class="kc-no"><b>1</b>现在先回你</p>
+    <div class="kc-key" id="key">claude-sonnet-4-5</div>
+
+    <div class="kc-row">
+      <div class="kc-kv"><small>渠道</small><span>主渠道</span></div>
+      <button class="blk" id="think" type="button"><small>思考</small><b style="font-weight:400">中等</b><i class="cv"></i></button>
+    </div>
+
+    <span class="kc-mac" aria-label="上次 1.8 秒，成功"><img src="kk1/mac.png" alt=""><small>上次</small><b id="lat">1.8<i>秒</i></b><span class="ok">✓</span></span>
+
+    <button class="kc-go" id="run" type="button"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.2v9.6L12.6 8z" fill="#fff8ec"/></svg>试跑方案</button>
+  </section>
+</main>
+</div></div>
+<script src="../ui.js?v=68"></script>
+<script src="../mc/mc.js?v=3"></script>
+<script>
+(()=>{
+const app=document.getElementById('app'),K=document.getElementById('kk');
+app.insertBefore(MC.head({title:'渠道',back:'回到设置'}),K);
+const lv=['轻','中等','深'];let li=1;const th=document.getElementById('think');th.onclick=()=>{li=(li+1)%3;th.querySelector('b').textContent=lv[li]};
+const pl=['日常聊天','长聊天'];let pi=0;const pb=document.getElementById('plan');pb.onclick=()=>{pi=(pi+1)%2;pb.firstChild.textContent=pl[pi];pb.setAttribute('aria-label','方案：'+pl[pi]+'，点一下换')};
+document.getElementById('run').onclick=()=>{const s=(1.2+Math.random()*1.2).toFixed(1);document.getElementById('lat').innerHTML=s+'<i>秒</i>';MC.toast&&MC.toast('试跑 · '+s+' 秒')};
+MC.nav('设置');
+})();
+</script>
+</body>
+</html>
