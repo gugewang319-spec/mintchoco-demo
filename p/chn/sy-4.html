@@ -1,0 +1,416 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>渠道 · 上色样张 4</title>
+<!-- 上色样张第 4 版：茶茶选的「B + C 组合」。
+     卡片＝B 便签（Mind Wave 森シリーズ中紙3：圆角薄荷粗边框 + 奶油内页 + 可可点线横格，左下角线稿小景，横线在那里缩短）
+           + C 集章卡（Bubble Tina：右上角焦糖扇贝圆贴纸当编号章，下面压一条 No. 签条；渠道、延迟是字标下的两枚小圆章；
+             能力是一排集章圆格；试跑成功时可可珍珠小人跳进下一格盖章，整张卡再斜盖一个大章）。
+     构图＝B 的单焦点 + C 的舞台：方案名小黑板居中挂在顶上（Boba Story 的 MENU 板）；主卡放大、略左倾、在中间偏上；
+           2–4 号从后面探出来，沿左上→右下的对角线（Neko Atsume）；底部是一块带框的地毯舞台，渠道是站在上面的小糖罐，
+           左下角收据钉、右下角取餐铃压角。
+     画法：一个平面，不做体积；可可等粗描边（主线 1.3）、扁平底色 + 各材质细纹理、一律 (2,3) 可可薄影。
+           页顶淋酱换成本页代码画的扁平线稿版（sy-3 用的 drizzle.png 有光泽，不用）。
+     宽度：场景按 412 设计，窄屏整体等比缩放（构图不变）。本页样式一律 z4- 前缀。 -->
+<link rel="stylesheet" href="../mc/mc.css?v=3">
+<style>
+@font-face{font-family:z4ZK;src:url(sy4/zk.ttf)}
+@font-face{font-family:z4WK;src:url(sy4/wk.ttf)}
+:root{--zk:z4ZK;--paper:url(sy4/paper.webp)}
+body{font-family:z4WK,sans-serif}
+.app{overflow-x:hidden}
+.z4{position:relative;width:100%;overflow:hidden}
+.z4-st{position:absolute;left:0;top:0;width:412px;transform-origin:0 0}
+.z4 svg{overflow:visible}
+.z4 .lhead{z-index:30}
+.z4 .lhead .ttl h1{font-family:var(--zk)}
+.z4-a{position:absolute}
+
+/* 墙：站内薄荷竖条纹 + 浅条里的细叶、珠点（上密下疏） */
+.z4-field{position:absolute;left:0;right:0;top:0;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='96'%3E%3Cg fill='%23c4e8da' stroke='%233f9a80' stroke-width='.8' opacity='.62'%3E%3Cpath d='M27 9c3 2 3 7 0 10-3-3-3-8 0-10Z'/%3E%3Cpath d='M63 57c3 2 3 7 0 10-3-3-3-8 0-10Z'/%3E%3C/g%3E%3Cg stroke='%233f9a80' stroke-width='.6' opacity='.5'%3E%3Cpath d='M27 11v7M63 59v7'/%3E%3C/g%3E%3Cg fill='%238a5c46' opacity='.32'%3E%3Ccircle cx='27' cy='38' r='1.3'/%3E%3Ccircle cx='27' cy='86' r='1.3'/%3E%3Ccircle cx='63' cy='14' r='1.3'/%3E%3Ccircle cx='63' cy='86' r='1.3'/%3E%3C/g%3E%3Cpath d='M24.5 62c0-1.4 2.5-2 2.5 0 0-2 2.5-1.4 2.5 0 0 1.6-2.5 3-2.5 3s-2.5-1.4-2.5-3Z' fill='none' stroke='%233f9a80' stroke-width='.7' opacity='.45'/%3E%3Cpath d='M60.5 38c0-1.4 2.5-2 2.5 0 0-2 2.5-1.4 2.5 0 0 1.6-2.5 3-2.5 3s-2.5-1.4-2.5-3Z' fill='none' stroke='%233f9a80' stroke-width='.7' opacity='.45'/%3E%3C/svg%3E") 0 6px/72px 96px;
+ -webkit-mask-image:linear-gradient(180deg,#000 0,#000 34%,rgba(0,0,0,.28) 58%,rgba(0,0,0,.5) 100%);mask-image:linear-gradient(180deg,#000 0,#000 34%,rgba(0,0,0,.28) 58%,rgba(0,0,0,.5) 100%)}
+
+/* 小黑板 */
+.z4-board{position:absolute;z-index:6}
+.z4-board .pl{position:absolute;left:0;right:0;text-align:center;font:21px/1 var(--zk);letter-spacing:.12em;white-space:nowrap;color:#f3f0e2}
+.z4-board .ii{position:absolute;margin:0;width:38px;height:38px}
+.z4-tip{position:absolute;z-index:60;width:186px;font:13px/1.55 z4WK;color:var(--ink);padding:8px 12px;border-radius:8px;border:1.3px solid #5b3a2c;
+ background:var(--paper) 0 0/160px,#fcf7ea;box-shadow:2px 3px 0 rgba(91,58,44,.14);
+ opacity:0;transform:translateY(-4px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1);pointer-events:none}
+.z4-tip.on{opacity:1;transform:none}
+.z4-tip b{font-weight:normal;font-family:var(--zk);color:var(--mint-dd)}
+
+/* 卡 */
+.z4-cd{position:absolute;transform-origin:50% 50%;rotate:var(--r,0deg)}
+.z4-cd>svg{position:absolute;left:0;top:0}
+.z4-cd .tx{position:absolute;inset:0;pointer-events:none}
+.z4-cd.bk{cursor:pointer;transition:translate .3s cubic-bezier(.23,1,.32,1)}
+.z4-cd.peek{z-index:15!important;translate:var(--px,0) var(--py,-24px)}
+.z4-cd.fade{opacity:.55}
+.z4-cd.dim .tx,.z4-cd.dim svg .ink{opacity:.62}
+.z4-mn1{position:absolute;font:600 15px/1 Baloo;color:var(--cocoa);letter-spacing:.01em;white-space:nowrap}
+.z4-mn2{position:absolute;font:32px/1 BalooX;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+.z4-bd{position:absolute;width:44px;text-align:center;white-space:nowrap;color:var(--ink)}
+.z4-bd.ch{font:11.5px/1 var(--zk);letter-spacing:.02em}
+.z4-bd.lt{font:16px/1 BalooX}
+.z4-bd.lt i{display:block;font:10px/1 var(--zk);font-style:normal;color:var(--cocoa);margin-top:2px}
+.z4-bd.lt.na{font:13px/1 BalooX;color:var(--cocoa)}
+.z4-last{position:absolute;font:13px/1 BalooX;color:var(--cocoa);white-space:nowrap}
+.z4-rb{position:absolute;z-index:3;font:12px/18px Script;color:var(--ink);padding-left:8px;white-space:nowrap;letter-spacing:.02em}
+.z4-rb b{font:13px/18px BalooX;margin:0 4px 0 1px}
+.z4-rb .lb{font:12px/18px var(--zk);letter-spacing:.06em}
+.z4-sl{position:absolute;text-align:center;pointer-events:none}
+.z4-sl i{display:block;font:11px/1 Script;font-style:normal;color:var(--cocoa)}
+.z4-sl b{display:block;font:24px/1 BalooX;color:var(--ink);margin-top:-1px}
+.z4-sl.sm i{font-size:9px}.z4-sl.sm b{font-size:17px}
+.z4-sm{position:absolute;white-space:nowrap}
+.z4-sm .m{display:block;font:600 12.5px/22px Baloo;color:var(--ink)}
+.z4-sm .c{display:block;font:12px/22px var(--zk);color:var(--cocoa)}
+.z4-sm .c b{font:12px BalooX;margin-left:4px;color:var(--ink)}
+.z4-cd .slot .st{opacity:0}
+.z4-cd .slot.on .st{opacity:1}
+.z4-cd .slot.on .ic{stroke:#fbf6ea;opacity:1}
+.z4-stamp{position:absolute;z-index:4;pointer-events:none;opacity:0;-webkit-mask:url(sy4/ink.webp) 0 0/120px;mask:url(sy4/ink.webp) 0 0/120px}
+.z4-stamp.on{opacity:.88}
+.z4-pearl{position:absolute;z-index:5;width:28px;height:28px;margin:-14px 0 0 -14px;pointer-events:none}
+.z4-pearl svg{position:absolute;left:0;top:0}
+.z4-pearl .bo{animation:z4bob 2.3s ease-in-out infinite alternate}
+@keyframes z4bob{from{transform:translateY(0)}to{transform:translateY(-1.6px)}}
+
+/* 地毯舞台上：糖罐（渠道）、收据钉、铃 */
+.z4-rug{position:absolute;z-index:2;pointer-events:none}
+.z4-jar{position:absolute;z-index:5;width:50px;height:66px;cursor:pointer;transition:translate .3s cubic-bezier(.23,1,.32,1)}
+.z4-jar>svg{position:absolute;left:0;top:0}
+.z4-jar .nm{position:absolute;left:-6px;right:-6px;top:36px;text-align:center;font:12px/1 var(--zk);letter-spacing:.02em;color:var(--ink);white-space:nowrap}
+.z4-jar .ky{position:absolute;left:-4px;right:-4px;top:51px;text-align:center;font:700 9.5px/1 Baloo;letter-spacing:.06em;color:var(--cocoa)}
+.z4-jar[aria-selected=true]{translate:0 -6px}
+.z4-jar .lf{opacity:0;transition:opacity .2s}
+.z4-jar[aria-selected=true] .lf{opacity:1}
+.z4-jar .sel{opacity:0}
+.z4-jar[aria-selected=true] .sel{opacity:1}
+.z4-spike{position:absolute;z-index:8;pointer-events:none}
+.z4-stk{position:absolute;z-index:9;cursor:pointer}
+.z4-slip{position:absolute;left:0;width:128px;height:42px;transform-origin:24px 50%;transition:transform .32s cubic-bezier(.23,1,.32,1)}
+.z4-slip svg{position:absolute;left:0;top:0}
+.z4-slip .t{position:absolute;left:38px;top:7px;font:12.5px/1 BalooX;color:var(--ink)}
+.z4-slip .t em{font:11px BalooX;color:var(--mint-dd);margin-left:6px;font-style:normal}
+.z4-slip .c{position:absolute;left:38px;top:23px;font:12px/1 var(--zk);color:var(--cocoa);white-space:nowrap}
+.z4-slip .c b{font:11.5px BalooX;color:var(--ink);margin-left:5px}
+.z4-slip .mk{position:absolute;right:9px;top:11px;width:16px;height:16px}
+.z4-slip:not(.top) .t,.z4-slip:not(.top) .c,.z4-slip:not(.top) .mk{opacity:0;transition:opacity .2s}
+.z4-stk[aria-expanded=true] .z4-slip .t,.z4-stk[aria-expanded=true] .z4-slip .c,.z4-stk[aria-expanded=true] .z4-slip .mk{opacity:1}
+.z4-needle{position:absolute;z-index:10;pointer-events:none}
+.z4-bell{position:absolute;z-index:20;cursor:pointer;touch-action:manipulation}
+.z4-bell svg{position:absolute;left:0;top:0}
+.z4-bell .kn,.z4-bell .dm,.z4-bell .rg{transform-box:view-box;transform-origin:44px 52px}
+.z4-bell .rg{opacity:0}
+.z4-try{position:absolute;font:18px/1 var(--zk);letter-spacing:.14em;color:var(--ink);white-space:nowrap;pointer-events:none}
+.z4-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* 待机：各自周期，不同步；离屏暂停 */
+@keyframes z4sw{from{rotate:calc(var(--r,0deg) - var(--a,.4deg))}to{rotate:calc(var(--r,0deg) + var(--a,.4deg))}}
+.z4-cd{animation:z4sw var(--d,6s) ease-in-out infinite alternate}
+@keyframes z4tag{from{rotate:-4deg}to{rotate:-1.5deg}}
+.z4-bell .tg{transform-origin:100% 0;transform-box:fill-box;animation:z4tag 3.9s ease-in-out infinite alternate}
+.z4.off .z4-cd,.z4.off .z4-bell .tg,.z4.off .z4-pearl .bo{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.z4-cd,.z4-bell .tg,.z4-pearl .bo{animation:none}.z4-slip,.z4-jar,.z4-tip,.z4-cd{transition:none}}
+</style></head><body>
+<div class="vp"><div class="app" id="app"><div class="z4" id="S"><div class="z4-st" id="ST"></div></div></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <pattern id="pP" patternUnits="userSpaceOnUse" width="160" height="160"><image href="sy4/paper.webp" width="160" height="160"/></pattern>
+ <pattern id="pWd" patternUnits="userSpaceOnUse" width="256" height="64"><image href="sy4/wood.webp" width="256" height="64"/></pattern>
+ <pattern id="pCh" patternUnits="userSpaceOnUse" width="192" height="192"><image href="sy4/chalk.webp" width="192" height="192"/></pattern>
+ <pattern id="pHt" patternUnits="userSpaceOnUse" width="3.2" height="3.2" patternTransform="rotate(-38)"><path d="M0 .4H3.2" stroke="#8a5c46" stroke-width=".55" opacity=".55"/></pattern>
+ <!-- 薄荷边框：奶白细点 -->
+ <pattern id="pMd" patternUnits="userSpaceOnUse" width="6" height="6"><circle cx="1.5" cy="1.5" r=".75" fill="#fcf7ea" opacity=".55"/><circle cx="4.5" cy="4.5" r=".75" fill="#fcf7ea" opacity=".55"/></pattern>
+ <!-- 焦糖贴纸：可可细点 -->
+ <pattern id="pCd" patternUnits="userSpaceOnUse" width="4" height="4"><circle cx="1" cy="1" r=".5" fill="#8a5c46" opacity=".35"/><circle cx="3" cy="3" r=".5" fill="#8a5c46" opacity=".35"/></pattern>
+ <!-- 地毯心：细菱格 + 小珠 -->
+ <pattern id="pRg" patternUnits="userSpaceOnUse" width="16" height="14"><path d="M8 1 15 7 8 13 1 7Z" fill="none" stroke="#3f9a80" stroke-width=".7" opacity=".42"/><circle cx="8" cy="7" r="1.1" fill="#8a5c46" opacity=".38"/><circle cx="0" cy="0" r=".8" fill="#fcf7ea" opacity=".9"/><circle cx="16" cy="0" r=".8" fill="#fcf7ea" opacity=".9"/><circle cx="0" cy="14" r=".8" fill="#fcf7ea" opacity=".9"/><circle cx="16" cy="14" r=".8" fill="#fcf7ea" opacity=".9"/></pattern>
+ <!-- 地毯边：焦糖底 + 可可小三角 -->
+ <pattern id="pRb" patternUnits="userSpaceOnUse" width="10" height="10"><path d="M1 8 5 3 9 8Z" fill="#8a5c46" opacity=".32"/></pattern>
+</defs></svg>
+<div class="z4-sr" id="live" aria-live="polite"></div>
+<script src="../ui.js?v=68"></script>
+<script src="../mc/mc.js?v=3"></script>
+<script>
+(function(){
+const INK='#5b3a2c',C='#8a5c46',CR='#fcf7ea',MT='#7cc4ad',ML='#c4e8da',MD='#2f6e58',CAR='#e6bf7a',CARD='#c99a48',CHO='#6e4636',RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const Q=new URLSearchParams(location.search),K=+Q.get('slow')||1; /* 自查截图用：动画放慢 K 倍 */
+const S=document.getElementById('S'),ST=document.getElementById('ST'),app=document.getElementById('app');
+const DW=412,H=900;
+let uid=0;const U=p=>(p||'z')+(uid++);
+const el=(h,p)=>{const t=document.createElement('template');t.innerHTML=h.trim();const e=t.content.firstChild;(p||ST).appendChild(e);return e};
+
+/* 演示数据：方案「日常聊天」的 4 个候选、4 个渠道、最近调用。cp＝支持哪些能力，done＝集章格里已盖了几格 */
+const CAP=[['drop','流式'],['tool','工具'],['leaf','思考'],['eye','看图'],['pearl','缓存']];
+const BASE=[
+ {n:1,lb:'先上',m:'claude-sonnet-4-5',ch:'主渠道',lat:'1.8',st:'ok',cp:'11011',done:2,run:'1.6',last:'23:01',hist:'111011'},
+ {n:2,lb:'接力',m:'claude-sonnet-4-5',ch:'备用',lat:'2.4',st:'ok',cp:'11111',done:3,run:'2.4',last:'22:58',hist:'011111'},
+ {n:3,lb:'兜底',m:'gemini-2.5-flash',ch:'便宜站',lat:null,st:'empty',cp:'10110',done:1,run:'3.1',hist:'000100'},
+ {n:4,lb:'停用',m:'gpt-4.1-mini',ch:'试用站',lat:null,st:'off',cp:'11011',done:0}];
+let CAND=BASE.map(c=>({...c}));
+const CH=[['主渠道','a1b2','ok'],['备用','c3d4','ok'],['便宜站','e5f6','warn'],['试用站','7a8b','fail']];
+let SLIPS=[{tm:'23:01',c:'主渠道',v:'1.8',st:'ok'},{tm:'22:58',c:'备用',v:'2.4',st:'ok',relay:1},{tm:'22:41',c:'便宜站',v:'30',st:'fail'},{tm:'22:40',c:'主渠道',v:'1.6',st:'ok'}];
+
+/* ── 一种画法 ── */
+const SH=(d,o=.14)=>`<path d="${d}" transform="translate(2 3)" fill="${INK}" opacity="${o}"/>`;
+function mat(d,base,tex,o={}){const id=U('m');
+ return `<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><path d="${d}" fill="${base}"/>
+ <g clip-path="url(#${id})">${tex?`<rect x="-400" y="-400" width="1400" height="1400" fill="url(#${tex})" opacity="${o.to??1}"/>`:''}${o.extra||''}</g>
+ ${o.noLine?'':`<path d="${d}" fill="none" stroke="${o.line||INK}" stroke-width="${o.lw||1.3}" stroke-linejoin="round" ${o.dash?'stroke-dasharray="6 4"':''}/>`}`}
+const rr=(x,y,w,h,r)=>`M${x+r} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y+h-r}Q${x+w} ${y+h} ${x+w-r} ${y+h}H${x+r}Q${x} ${y+h} ${x} ${y+h-r}V${y+r}Q${x} ${y} ${x+r} ${y}Z`;
+const leafP=(s=1)=>`M${-6*s} ${4*s}C${-6*s} ${-3*s} ${-1*s} ${-7*s} ${6*s} ${-6*s}C${6*s} ${1*s} ${1*s} ${6*s} ${-6*s} ${4*s}Z`;
+const leaf=(x,y,s,r,fill=ML)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="${leafP(s)}" transform="translate(1.5 2)" fill="${INK}" opacity=".12"/><path d="${leafP(s)}" fill="${fill}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/><path d="M${-4.5*s} ${3*s}Q${0} ${-1*s} ${4.5*s} ${-4.6*s}" fill="none" stroke="${C}" stroke-width=".8"/></g>`;
+/* 扇贝边圆贴纸 */
+function seal(cx,cy,r,n){let d='';for(let k=0;k<=168;k++){const a=k/168*Math.PI*2,rr2=r-3.2+3.2*Math.abs(Math.cos(a*n/2));d+=(k?'L':'M')+(cx+rr2*Math.cos(a)).toFixed(2)+' '+(cy+rr2*Math.sin(a)).toFixed(2)}d+='Z';
+ return SH(d,.14)+mat(d,CAR,'pCd',{})+`<circle cx="${cx}" cy="${cy}" r="${r*.66}" fill="${CR}" stroke="${INK}" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="${r*.78}" fill="none" stroke="${CR}" stroke-width=".9" stroke-dasharray="2 2.2"/>`}
+/* 签条（右端燕尾，扁平） */
+function ribbon(x,y,w,h,fill){const d=`M${x} ${y}H${x+w}l-6 ${h/2} 6 ${h/2}H${x}Z`;
+ return SH(d,.12)+`<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/><path d="M${x+3} ${y+3}H${x+w-8}l-4 ${h/2-3} 4 ${h/2-3}H${x+3}Z" fill="none" stroke="${CR}" stroke-width=".7" opacity=".7"/>`}
+/* 能力小图标（单线） */
+const ICO={drop:'<path d="M0-6C3-2 4.4 0 4.4 2.2A4.4 4.4 0 0 1-4.4 2.2C-4.4 0-3-2 0-6Z"/>',
+ tool:'<path d="M-4.5-2.5H4.5V4.5H-4.5Z M-4.5 1H4.5 M0-2.5V4.5 M-2.5-2.5V-5H2.5V-2.5"/>',
+ leaf:'<path d="M-5 4C-5-3 0-6 5-5 5 1 1 5-5 4Z M-3.6 2.6 3-3"/>',
+ eye:'<path d="M-6 0Q0-6 6 0Q0 6-6 0Z"/><circle r="1.8"/>',
+ pearl:'<circle r="4.4"/><path d="M-2.2-1.6Q-1.4-2.8 0-2.9"/>'};
+/* 珍珠小人 */
+const pearlSVG=()=>`<svg width="28" height="28" viewBox="-14 -14 28 28" aria-hidden="true"><g class="bo"><g class="pb"><circle r="10" transform="translate(1.5 2)" fill="${INK}" opacity=".14"/><circle r="10" fill="${CHO}" stroke="${INK}" stroke-width="1.3"/>
+ <circle cx="-3.8" cy="-1" r="1.5" fill="${CR}"/><circle cx="3.8" cy="-1" r="1.5" fill="${CR}"/><path d="M-1.8 2.4Q0 4 1.8 2.4" fill="none" stroke="${CR}" stroke-width="1.1" stroke-linecap="round"/>
+ <ellipse cx="-6" cy="2.6" rx="1.7" ry="1" fill="${CAR}" opacity=".85"/><ellipse cx="6" cy="2.6" rx="1.7" ry="1" fill="${CAR}" opacity=".85"/></g></g></svg>`;
+/* 左下角线稿小景：薄荷巧克力杯 + 吸管 + 珍珠 + 小勺 + 热气 */
+function vignette(x,y){const cup=`M8 34H58L53 92Q52 98 46 98H20Q14 98 13 92Z`,lid=rr(4,26,58,9,3),band=`M10 52H56L54 72H12Z`;
+ return `<g transform="translate(${x} ${y})" class="ink">
+  <path d="M42 26 52 -2" stroke="${INK}" stroke-width="5.4" stroke-linecap="round"/><path d="M42 26 52 -2" stroke="${CR}" stroke-width="3" stroke-linecap="round"/><path d="M44.4 19.4 49.4 5.6" stroke="${MT}" stroke-width="3" stroke-dasharray="2.4 2.6"/>
+  ${SH(cup)}${mat(cup,CR,'pP',{to:.8,extra:`<path d="${band}" fill="${ML}"/><path d="M10 52H56M12 72H54" stroke="${C}" stroke-width=".8"/>${[[22,60],[34,64],[45,59],[28,68],[41,69]].map(([a,b])=>`<rect x="${a-1.6}" y="${b-1.3}" width="3.2" height="2.6" rx="1" fill="${CHO}"/>`).join('')}${[[20,86],[29,90],[38,87],[46,90],[25,93],[34,94]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="3" fill="${CHO}" stroke="${INK}" stroke-width=".7"/>`).join('')}`})}
+  ${mat(lid,ML,null,{lw:1.2})}<path d="M9 30.5H57" stroke="${CR}" stroke-width=".9" stroke-dasharray="2 2.4"/>
+  <g fill="none" stroke="${C}" stroke-width="1.1" stroke-linecap="round"><path d="M18 20Q14 15 18 10Q22 5 18 0"/><path d="M28 18Q25 14 28 10Q31 6 28 2"/></g>
+  <g transform="translate(70 70) rotate(18)"><path d="M0 0Q-1 9 0 30" transform="translate(1.5 2)" stroke="${INK}" stroke-width="3" opacity=".12" fill="none"/><ellipse cx="0" cy="-4" rx="4.6" ry="7" fill="${CR}" stroke="${INK}" stroke-width="1.2"/><ellipse cx="0" cy="-3.4" rx="2.4" ry="4.2" fill="${ML}"/><path d="M0 3V30" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path d="M0 3V30" stroke="${CR}" stroke-width="1.8" stroke-linecap="round"/></g>
+  ${[[64,99,3.6],[73,97,3],[81,100,3.3]].map(([a,b,r])=>`<circle cx="${a+1.2}" cy="${b+1.6}" r="${r}" fill="${INK}" opacity=".12"/><circle cx="${a}" cy="${b}" r="${r}" fill="${CHO}" stroke="${INK}" stroke-width="1"/>`).join('')}
+  ${leaf(2,98,.9,-30)}
+ </g>`}
+
+/* ── 卡 ──  box:{x,y,w,h,r,hero,sealL,px,py,fade} */
+function card(c,i,box){const {w,h}=box,hero=!!box.hero,off=c.st==='off',B=hero?12:8,R=hero?20:14,id=U('c');
+ const outer=rr(0,0,w,h,R),inner=rr(B,B,w-2*B,h-2*B,hero?11:8);
+ const lineC=off?'#b9a597':C;
+ let svg=`<svg width="${w}" height="${h}" aria-hidden="true">${SH(outer,.16)}
+  ${mat(outer,off?'#d9e9e2':c.st==='empty'?'#a8d8c6':MT,'pMd',{dash:off,line:off?'#a58c7a':INK})}
+  <path d="${rr(B/2,B/2,w-B,h-B,R-B/2+1)}" fill="none" stroke="${CR}" stroke-width=".9" stroke-dasharray="2.5 3" opacity=".85"/>
+  ${mat(inner,CR,'pP',{to:.9,lw:1,line:C})}`;
+ let tx='';
+ if(hero){
+  const LY=[82,128,172,214,252,290].filter(y=>y<h-B-8),VX=112,VY=196,sx=34,sp=36;
+  LY.forEach(y=>{const x1=y>VY?VX:B+12;svg+=`<path class="ink" d="M${x1} ${y}H${w-B-12}" stroke="${lineC}" stroke-width="1.6" stroke-dasharray="0 5.4" stroke-linecap="round" opacity=".62"/>`});
+  svg+=vignette(B+2,h-B-108);
+  // 右上小点缀：一缕热气 + 薄荷叶
+  svg+=`<g class="ink" transform="translate(${w-104} 18)"><path d="M4 22Q0 17 4 12Q8 7 4 2" fill="none" stroke="${C}" stroke-width="1.1" stroke-linecap="round"/>${leaf(18,13,.85,-20)}</g>`;
+  // 两枚小圆章：渠道 / 延迟
+  svg+=`<g class="ink"><circle cx="46" cy="124" r="22" transform="translate(1.5 2)" fill="${INK}" opacity=".12"/><circle cx="46" cy="124" r="22" fill="${ML}" stroke="${INK}" stroke-width="1.2"/><circle cx="46" cy="124" r="18.5" fill="none" stroke="${CR}" stroke-width=".9" stroke-dasharray="2 2.2"/>
+   <circle cx="98" cy="124" r="22" transform="translate(1.5 2)" fill="${INK}" opacity=".12"/><circle cx="98" cy="124" r="22" fill="#f3e2bd" stroke="${INK}" stroke-width="1.2"/><circle cx="98" cy="124" r="18.5" fill="none" stroke="${CR}" stroke-width=".9" stroke-dasharray="2 2.2"/></g>`;
+  tx+=`<span class="z4-bd ch" style="left:24px;top:118px">${c.ch}</span>`;
+  tx+=c.lat?`<span class="z4-bd lt" style="left:76px;top:111px"><span class="lat">${c.lat}</span><i>秒</i></span>`:`<span class="z4-bd lt na" style="left:76px;top:118px">--</span>`;
+  // 集章格：每种能力一格
+  svg+=`<g class="slots">`+CAP.map((k,j)=>{const cx=sx+j*sp,cy=166,has=c.cp[j]==='1',on=has&&stampedIdx(c).includes(j);
+   return `<g class="slot${on?' on':''}" data-j="${j}" transform="translate(${cx} ${cy})"><circle r="14" fill="${CR}" stroke="${has?C:'#bba898'}" stroke-width="1" stroke-dasharray="${has?'3 2.4':'1.4 2.4'}"/>
+    <g class="st"><circle r="13" fill="${MD}" opacity=".82"/><circle r="10.6" fill="none" stroke="${CR}" stroke-width=".8" opacity=".7"/></g>
+    <g class="ic" fill="none" stroke="${C}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="${has?.55:.28}">${ICO[k[0]]}</g>${has?'':`<path d="M-8 8 8-8" stroke="#bba898" stroke-width="1"/>`}</g>`}).join('')+`</g>`;
+  // 横线上记的账：上次时间（小钟）/ 最近 6 次（珍珠＝回好了，空圈＝没回）/ 钥匙尾号
+  const hist=c.hist||'000000',key=(CH.find(k=>k[0]===c.ch)||['','----'])[1];
+  svg+=`<g class="ink"><g transform="translate(${w-B-74} 207)" fill="none" stroke="${C}" stroke-width="1.1" stroke-linecap="round"><circle r="5"/><path d="M0-2.6V0L1.8 1.2"/></g>
+   ${hist.split('').map((v,q)=>{const x=128+q*15,y=246;return v==='1'?`<circle cx="${x+1}" cy="${y+1.4}" r="4.4" fill="${INK}" opacity=".12"/><circle cx="${x}" cy="${y}" r="4.4" fill="${CHO}" stroke="${INK}" stroke-width=".8"/>`:`<circle cx="${x}" cy="${y}" r="4.2" fill="${CR}" stroke="${C}" stroke-width=".9" stroke-dasharray="1.6 1.4"/><path d="M${x-1.8} ${y-1.8}l3.6 3.6m0-3.6-3.6 3.6" stroke="${C}" stroke-width=".9" stroke-linecap="round"/>`}).join('')}
+   <g transform="translate(130 283)" fill="none" stroke="${C}" stroke-width="1.1" stroke-linecap="round"><circle r="3.6"/><path d="M3.6 0H12M9 0v3M11.5 0v2.4"/></g></g>`;
+  tx+=`<span class="z4-last" style="left:${w-B-64}px;top:${214-14}px">${c.last||'--:--'}</span><span class="z4-last" style="left:148px;top:${290-14}px">··${key}</span>`;
+  // 卷角（接力时用）
+  svg+=`<path class="dog" d="M${w} ${h-30}L${w-20} ${h-10}L${w} ${h-10}Z" fill="#f1e6d0" stroke="${INK}" stroke-width="1" opacity="0"/>`;
+  // 签条压在贴纸下，从右沿探出去
+  svg+=ribbon(w-44,40,86,19,c.st==='ok'?MT:'#d9cbbd');
+  tx+=`<span class="z4-rb" style="left:${w-40}px;top:40px">No.<b>${c.n}</b><span class="lb">${c.lb}</span></span>`;
+  svg+=seal(w-14,12,29,14);
+  tx+=`<span class="z4-sl" style="left:${w-44}px;top:-3px;width:60px"><i>No.</i><b>${c.n}</b></span>`;
+  // 字标
+  const parts=c.m.split('-'),a=parts[0]+'-',b=parts.slice(1).join('-'),fs=Math.min(32,(w-B-12-26-30)/(b.length*.58));
+  tx=`<span class="z4-mn1" style="left:26px;top:28px">${a}</span><span class="z4-mn2" style="left:24px;top:${82-fs*.98}px;font-size:${fs.toFixed(1)}px">${b}</span>`+tx;
+ }else{
+  const step=22,y0=B+30;for(let y=y0;y<h-B-8;y+=step)svg+=`<path class="ink" d="M${B+8} ${y}H${w-B-8}" stroke="${lineC}" stroke-width="1.3" stroke-dasharray="0 4.6" stroke-linecap="round" opacity=".6"/>`;
+  // 角落三颗珍珠
+  const px=box.sealL?w-B-30:B+10;svg+=`<g class="ink">${[[0,0,3],[7,1.5,2.6],[3.5,-5,2.4]].map(([a,b2,r])=>`<circle cx="${px+a}" cy="${h-B-12+b2}" r="${r}" fill="${CHO}" stroke="${INK}" stroke-width=".8"/>`).join('')}</g>`;
+  const scx=box.sealL?10:w-10;svg+=seal(scx,10,19,12);
+  tx+=`<span class="z4-sl sm" style="left:${scx-20}px;top:-1px;width:40px"><i>No.</i><b>${c.n}</b></span>`;
+  const parts=c.m.split('-');tx+=`<span class="z4-sm" style="left:${B+10}px;top:${y0-18}px"><span class="m">${parts[0]}-</span><span class="m">${parts.slice(1).join('-')}</span><span class="c">${c.ch}${c.lat?`<b>${c.lat}秒</b>`:''}</span></span>`;
+ }
+ svg+='</svg>';
+ const lab=`${c.n} 号 ${c.lb}：${c.m}，${c.ch}${c.lat?'，上次 '+c.lat+' 秒':''}`;
+ const e=el(`<div class="z4-cd${hero?' hero':' bk'}${box.fade?' fade':''}${off||c.st==='fail'?' dim':''}" ${hero?'':'role="button" tabindex="0"'} aria-label="${lab}" style="left:${box.x}px;top:${box.y}px;width:${w}px;height:${h}px;z-index:${box.z};--r:${box.r}deg;--d:${[6.2,5.1,7.3,5.7][i]}s;--a:${hero?.3:.55}deg;--px:${box.px||0}px;--py:${box.py||-24}px">${svg}<div class="tx">${tx}</div></div>`);
+ if(hero){
+  e.insertAdjacentHTML('beforeend',`<div class="z4-pearl" style="left:${34+5*36}px;top:164px">${pearlSVG()}</div><div class="z4-stamp" style="left:${w-132}px;top:${h-126}px;rotate:-17deg"></div>`);
+ }else{const peek=()=>{e.classList.add('peek');clearTimeout(e._pt);e._pt=setTimeout(()=>e.classList.remove('peek'),2600)};
+  e.onclick=peek;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();peek()}}}
+ return e}
+function stampedIdx(c){const s=[];for(let j=0;j<5&&s.length<c.done;j++)if(c.cp[j]==='1')s.push(j);return s}
+
+/* 大章：薄荷印泥，章里是这次的秒数 */
+function stamp(v){return `<svg viewBox="0 0 100 100" width="104" height="104" aria-hidden="true"><g fill="none" stroke="${MD}" stroke-width="3"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="38" stroke-width="1.2"/></g>
+ <path d="M30 47l12 12 26-26" fill="none" stroke="${MD}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="50" y="81" text-anchor="middle" font-family="BalooX" font-size="15" fill="${MD}">${v}s</text>
+ <g fill="${MD}">${[0,1,2,3,4,5,6,7].map(k=>`<circle cx="${50+41*Math.cos(k*Math.PI/4+.4)}" cy="${50+41*Math.sin(k*Math.PI/4+.4)}" r="1.4"/>`).join('')}</g></svg>`}
+
+/* 收据纸 */
+function slipHTML(s,i,top){const w=128,h=42;let z=`M0 0H${w}V${h-5}`;for(let k=1;k<=16;k++){const x=w-w*k/16;z+=`L${x+w/32} ${h}L${x} ${h-5}`}z+='Z';
+ const tint=['#fcf7ea','#f8f1e2','#f5edde','#f2e9d8','#efe5d3'][i%5];
+ const mk=s.st==='ok'?`<path d="M-4.5 0-1.2 3.4 5-3.6" fill="none" stroke="${MD}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`:`<path d="M-4-4 4 4M4-4-4 4" stroke="${CHO}" stroke-width="2" stroke-linecap="round"/>`;
+ return `<div class="z4-slip${top?' top':''}" style="top:${i*5}px;left:${[0,6,-4,8,-6][i%5]}px;transform:rotate(${[-2,5,-6,4,-3][i%5]}deg)"><svg width="${w}" height="${h}" aria-hidden="true">${SH(z,.1)}${mat(z,tint,'pP',{to:.8,lw:1.1})}<circle cx="24" cy="21" r="3" fill="${INK}"/></svg><span class="t">${s.tm}${s.relay?'<em>1→2</em>':''}</span><span class="c">${s.c}<b>${s.v}秒</b></span><svg class="mk" viewBox="-9 -9 18 18">${mk}</svg></div>`}
+
+/* 页顶淋酱：扁平线稿（平涂巧克力 + 可可描边 + 细糖粒），不做光泽 */
+function drip(W){let d=`M-2 -2H${W+2}V12`;const xs=[];let x=W+2,s=11;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+ while(x>-2){const gap=16+rnd()*16,len=4+rnd()*(rnd()<.3?20:9),wd=7+rnd()*4,cx=x-gap/2;
+  d+=`L${(cx+wd/2+3).toFixed(1)} 12Q${(cx+wd/2).toFixed(1)} 12 ${(cx+wd/2).toFixed(1)} 15V${(12+len).toFixed(1)}A${(wd/2).toFixed(1)} ${(wd/2).toFixed(1)} 0 0 1 ${(cx-wd/2).toFixed(1)} ${(12+len).toFixed(1)}V15Q${(cx-wd/2).toFixed(1)} 12 ${(cx-wd/2-3).toFixed(1)} 12`;x-=gap}
+ d+=`L-2 12Z`;
+ let sp='';for(let k=0;k<W/14;k++){const a=8+k*14+rnd()*6,b=3+rnd()*5;sp+=`<path d="M${a.toFixed(1)} ${b.toFixed(1)}l2.6 ${(rnd()*1.6-.8).toFixed(1)}" stroke="${[CR,ML,CAR][k%3]}" stroke-width="1.5" stroke-linecap="round"/>`}
+ return `<svg width="${W}" height="44" style="position:absolute;left:0;top:0;z-index:31;pointer-events:none" aria-hidden="true">${SH(d,.14)}<path d="${d}" fill="${CHO}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/><path d="M0 7.5H${W}" stroke="${C}" stroke-width=".8" opacity=".9"/>${sp}</svg>`}
+
+let G={};
+const SLOT=[
+ {x:82,y:210,w:248,h:330,r:-3,hero:1,z:12},
+ {x:262,y:522,w:140,h:190,r:5,z:11,px:-18,py:-34},
+ {x:10,y:198,w:138,h:236,r:-7,z:9,sealL:1,px:22,py:-10},
+ {x:-52,y:150,w:122,h:162,r:-12,z:8,fade:1,px:40,py:-6}];
+function build(){ST.innerHTML='';uid=0;S.querySelectorAll('.lhead').forEach(x=>x.remove());document.querySelectorAll('body>.pnav,body>.navfade').forEach(x=>x.remove());
+ const vw=Math.min(app.clientWidth,412),k=vw/DW;G.k=k;
+ ST.style.height=H+'px';ST.style.transform=k===1?'':`scale(${k})`;S.style.height=Math.round((H+24)*k)+"px";
+ // L1 墙纹
+ el(`<div class="z4-field" style="height:640px"></div>`);
+ el(drip(DW));
+ // 页顶
+ S.insertBefore(MC.head({title:'渠道',back:'回到设置'}),ST);
+ // 小黑板（方案名）：居中，一颗钉子两根细绳
+ const bw=180,bh=74,bx=(DW-bw)/2,by=112;
+ const bd=rr(0,0,bw,bh,5),bin=rr(9,9,bw-18,bh-18,2.5);
+ const board=el(`<div class="z4-board" style="left:${bx}px;top:${by}px;width:${bw}px;height:${bh}px">
+  <svg width="${bw}" height="${bh}" aria-hidden="true">
+   <path d="M${bw*.18} 4L${bw/2} -14L${bw*.82} 4" fill="none" stroke="${C}" stroke-width="1"/><circle cx="${bw/2}" cy="-15" r="3" fill="${CAR}" stroke="${INK}" stroke-width="1"/>
+   ${SH(bd)}${mat(bd,'#9a6a50','pWd',{})}${mat(bin,'#42645a','pCh',{lw:1})}
+   <g fill="none" stroke="#f3f0e2" stroke-width="1" stroke-linecap="round" opacity=".55"><path d="M20 52Q40 56 60 52T100 52T140 52T160 52" opacity=".7"/>
+    <path d="M18 22h10l-1.2 13h-7.6Z M17 22h12 M24.5 22l2-5"/><path d="M${bw-30} 32c0-7 4-11 10-12-1 7-5 11-10 12Z M${bw-30} 32l6-7"/></g>
+   ${leaf(6,6,.9,-40)}${leaf(bw-6,bh-4,.8,150)}
+  </svg><span class="pl" style="top:${bh/2-14}px">日常聊天</span></div>`);
+ const ib=el(MC.info('方案说明'),board);ib.style.cssText=`right:-17px;top:-17px;position:absolute`;ib.setAttribute('aria-expanded','false');
+ const tip=el(`<div class="z4-tip" role="tooltip" id="tip1" style="left:${DW/2-93}px;top:${by+bh+10}px">方案 <b>日常聊天</b>：1 号先上，没回就轮到下一张。集章格是它会的本事，按一下铃，试跑一次。</div>`);
+ ib.setAttribute('aria-describedby','tip1');
+ ib.onclick=e=>{e.stopPropagation();const on=!tip.classList.contains('on');tip.classList.toggle('on',on);ib.setAttribute('aria-expanded',on)};
+ document.addEventListener('click',()=>{tip.classList.remove('on');ib.setAttribute('aria-expanded','false')});
+ // 地毯舞台
+ const rx=28,ry=556,rw=DW-56,rh=228;G.ry=ry;
+ const rug=rr(0,0,rw,rh,8),rIn=rr(14,14,rw-28,rh-28,4);
+ let fr='';for(let y=8;y<rh-6;y+=5)fr+=`M0 ${y}h-7M${rw} ${y}h7`;
+ el(`<svg class="z4-rug" style="left:${rx}px;top:${ry}px;rotate:1.6deg" width="${rw}" height="${rh}" aria-hidden="true">
+  <path d="${fr}" stroke="${C}" stroke-width="1.2" stroke-linecap="round"/>
+  ${SH(rug,.14)}${mat(rug,CAR,'pRb',{to:.8})}
+  <path d="${rr(6.5,6.5,rw-13,rh-13,5)}" fill="none" stroke="${CR}" stroke-width="1" stroke-dasharray="3 2.6"/>
+  ${mat(rIn,ML,'pRg',{lw:1.1})}
+  <path d="${rr(20,20,rw-40,rh-40,3)}" fill="none" stroke="${C}" stroke-width=".8" opacity=".55"/>
+  ${leaf(96,70,.9,20)}${leaf(110,122,.8,-50)}${leaf(250,200,.9,60)}${leaf(36,136,.75,110)}${leaf(132,40,.7,-10)}${leaf(222,128,.75,35)}
+  ${[[64,104],[156,180],[94,96],[230,150],[30,60]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.6" fill="${CHO}" stroke="${INK}" stroke-width=".7"/>`).join('')}
+ </svg>`);
+ // 渠道：站在地毯上的小糖罐（前后错落）
+ const JP=[[146,664],[178,592],[50,596],[200,708]];
+ const lb=el(`<div class="z4-a" role="listbox" aria-label="渠道" style="left:0;top:0;z-index:5"></div>`);
+ CH.forEach((c,i)=>{const [x,y]=JP[i],sel=i===0;
+  const lid=c[2]==='ok'?MT:c[2]==='warn'?CAR:'#cbb9a8',body=rr(3,16,44,48,8),lidP=rr(6,6,38,12,4),knob=rr(19,0,12,8,3.5);
+  const mk=c[2]==='fail'?`<g transform="translate(43 8)"><circle r="6.5" fill="${CR}" stroke="${INK}" stroke-width="1.1"/><path d="M-2.6-2.6 2.6 2.6M2.6-2.6-2.6 2.6" stroke="${CHO}" stroke-width="1.6" stroke-linecap="round"/></g>`:c[2]==='warn'?`<g transform="translate(43 8)"><circle r="6.5" fill="${CAR}" stroke="${INK}" stroke-width="1.1"/><path d="M0-3.2v3.4" stroke="${INK}" stroke-width="1.7" stroke-linecap="round"/><circle cy="3.2" r="1" fill="${INK}"/></g>`:'';
+  const svg=`<svg width="50" height="66" aria-hidden="true">${SH(body+lidP)}${mat(body,CR,'pP',{to:.85,extra:`<path d="M3 30H47V48H3Z" fill="${c[2]==='ok'?ML:'#efe3cc'}" opacity=".9"/><path d="M3 30H47M3 48H47" stroke="${C}" stroke-width=".8"/>`,lw:1.2})}
+   <path class="sel" d="${rr(1.5,14.5,47,51,9)}" fill="none" stroke="${MD}" stroke-width="1.6"/>
+   ${mat(lidP,lid,'pMd',{lw:1.2})}${mat(knob,lid,null,{lw:1.1})}${mk}
+   <g class="lf">${leaf(-1,12,.85,-35)}</g></svg>`;
+  const e=el(`<div class="z4-jar" role="option" tabindex="0" aria-selected="${sel}" aria-label="${c[0]}，钥匙尾号 ${c[1]}" style="left:${x}px;top:${y}px">${svg}<span class="nm">${c[0]}</span><span class="ky">··${c[1]}</span></div>`,lb);
+  const pick=()=>lb.querySelectorAll('.z4-jar').forEach(k=>k.setAttribute('aria-selected',k===e));
+  e.onclick=pick;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();pick()}}});
+ // 左下角：收据钉（最近调用）
+ const sx=20,sy=772;
+ const sb=rr(0,0,60,12,3);
+ el(`<svg class="z4-spike" style="left:${sx}px;top:${sy}px" width="60" height="12" aria-hidden="true">${SH(sb)}${mat(sb,'#9a6a50','pWd',{})}<path d="M4 3H56" stroke="${CR}" stroke-width=".8" opacity=".45"/></svg>`);
+ G.nx=sx+30;G.ny=sy-96;
+ const stk=el(`<button class="z4-stk" aria-label="最近调用" aria-expanded="false" style="left:${G.nx-24}px;top:${sy-62}px;width:134px;height:62px"></button>`);
+ G.stk=stk;drawSlips();
+ const nh=sy-G.ny,nd=`M-1.6 ${nh}V8L0 0L1.6 8V${nh}Z`;
+ el(`<svg class="z4-needle" style="left:${G.nx}px;top:${G.ny}px" width="4" height="${nh}" aria-hidden="true"><path d="${nd}" fill="#e3dbd0" stroke="${INK}" stroke-width="1"/></svg>`).style.clipPath=`inset(0 -4px ${sy-(sy-62+24)}px -4px)`;
+ stk.onclick=()=>{const on=stk.getAttribute('aria-expanded')!=='true';stk.setAttribute('aria-expanded',on);stk.style.zIndex=on?24:9;fan(on)};
+ // 右下角：取餐铃＝试跑
+ const bwid=88,bx2=DW-bwid-18,bt=sy-56;
+ const base=rr(0,52,bwid,14,3),dome=`M10 52C10 30 24 18 44 18C64 18 78 30 78 52Z`,ring=`M12 46H76`,stem=rr(41,10,6,10,1),kn=rr(34,4,20,8,4);
+ const bell=el(`<button class="z4-bell" aria-label="按铃试跑：日常聊天" style="left:${bx2-58}px;top:${bt}px;width:${bwid+58}px;height:80px">
+  <svg width="${bwid}" height="68" style="left:58px" aria-hidden="true">
+   <g class="kn">${mat(stem,CARD,'pHt',{lw:1})}${SH(kn,.12)}${mat(kn,CAR,'pHt',{lw:1.2})}</g>
+   <g class="dm">${SH(dome)}${mat(dome,CAR,'pHt',{to:.9})}<path d="${ring}" stroke="${C}" stroke-width=".9"/></g>
+   ${SH(base)}${mat(base,'#9a6a50','pWd',{})}<path d="M4 56H${bwid-4}" stroke="${CR}" stroke-width=".8" opacity=".45"/>
+   <g class="rg" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"><path d="M4 22l-6-4M2 32h-8M86 22l6-4M88 32h8M14 10l-4-6M76 10l4-6"/></g>
+  </svg>
+  <svg class="tg" width="76" height="28" style="left:0;top:44px" aria-hidden="true">${ribbon(0,2,72,24,MT)}</svg>
+  <span class="z4-try" style="left:11px;top:52px">试跑</span>
+ </button>`);
+ G.bell=bell;bell.onclick=()=>run();
+ layCards();
+ MC.nav('设置',{dots:[]});
+ if(G.io)G.io.disconnect();G.io=new IntersectionObserver(es=>es.forEach(en=>S.classList.toggle('off',!en.isIntersecting)),{threshold:0});G.io.observe(board);
+}
+function layCards(){ST.querySelectorAll('.z4-cd').forEach(e=>e.remove());
+ G.cd=CAND.map((c,i)=>card(c,i,SLOT[i]));G.stamp=G.cd[0].querySelector('.z4-stamp');G.pearl=G.cd[0].querySelector('.z4-pearl')}
+function drawSlips(){const s=G.stk;s.innerHTML=SLIPS.slice(0,4).map((x,i)=>slipHTML(x,i,i===0)).reverse().join('');s.setAttribute('aria-label',`最近调用 ${SLIPS.length} 条，最上面 ${SLIPS[0].tm} ${SLIPS[0].c} ${SLIPS[0].v} 秒，点开看`)}
+function fan(on){const sl=[...G.stk.querySelectorAll('.z4-slip')].reverse();sl.forEach((e,i)=>{e.style.transform=on?`translate(${i*2}px,${-i*2}px) rotate(${-i*17}deg)`:`rotate(${[-2,5,-6,4,-3][i%5]}deg)`})}
+
+/* ── 动 ── */
+const damp=(amp,n,dec)=>Array.from({length:n},(_,k)=>amp*Math.pow(dec,k)*(k%2?-1:1)).concat([0]);
+const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms*K));
+let busy=0,runs=0;
+function ding(){if(RM)return;const b=G.bell;
+ b.querySelector('.kn').animate([{transform:'translateY(0)'},{transform:'translateY(5px)'},{transform:'translateY(0)'}],{duration:K*260,easing:'cubic-bezier(.23,1,.32,1)'});
+ b.querySelector('.dm').animate(damp(4,6,.55).map(v=>({transform:`rotate(${v}deg)`})),{duration:K*700,easing:'ease-in-out'});
+ b.querySelector('.rg').animate([{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'scale(1)',offset:.25},{opacity:0,transform:'scale(1.15)'}],{duration:K*700})}
+async function run(){if(busy)return;busy=1;runs++;
+ const fb=Q.get('demo')==='fallback'&&runs===1||runs%2===0;
+ G.stamp.classList.remove('on');ding();await wait(420);
+ if(CAND[0].n!==1){CAND=BASE.map(c=>({...c}));layCards()}
+ if(fb)await fallback();else await success();busy=0}
+/* 珍珠小人跳进下一格，盖章；回原位；大章斜落 */
+async function success(){const c=CAND[0],t=G.cd[0],p=G.pearl;
+ let j=-1;for(let q=0;q<5;q++)if(c.cp[q]==='1'&&!stampedIdx(c).includes(q)){j=q;break}
+ if(j<0){j=c.cp.lastIndexOf('1')}
+ const slot=t.querySelector(`.slot[data-j="${j}"]`),dx=(34+j*36)-(34+5*36),dy=2;
+ if(!RM){
+  await p.animate([{transform:'translate(0,0)'},{transform:`translate(${dx*.5}px,-30px)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(1.12,.86)`,offset:.9},{transform:`translate(${dx}px,${dy}px)`}],{duration:K*420,easing:'cubic-bezier(.33,.0,.3,1)',fill:'forwards'}).finished;
+ }
+ c.done=Math.min(c.done+1,c.cp.split('').filter(x=>x==='1').length);slot.classList.add('on');
+ if(!RM)slot.querySelector('.st').animate([{opacity:0,transform:'scale(1.4)'},{opacity:1,transform:'scale(.95)',offset:.7},{opacity:1,transform:'scale(1)'}],{duration:K*220,easing:'cubic-bezier(.23,1,.32,1)'});
+ await wait(240);
+ if(!RM)await p.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:`translate(${dx*.5}px,-24px)`,offset:.5},{transform:'translate(0,0) scale(1.08,.9)',offset:.9},{transform:'translate(0,0)'}],{duration:K*400,easing:'cubic-bezier(.33,.0,.3,1)',fill:'forwards'}).finished;
+ p.getAnimations().forEach(a=>a.cancel());
+ G.stamp.innerHTML=stamp(c.run);
+ if(!RM){G.stamp.animate([{opacity:0,transform:'scale(1.35)'},{opacity:.95,transform:'scale(.97)',offset:.7},{opacity:.88,transform:'scale(1)'}],{duration:K*240,easing:'cubic-bezier(.23,1,.32,1)'});t.animate([{translate:'0 0'},{translate:'0 3px'},{translate:'0 0'}],{duration:K*260,delay:K*150})}
+ G.stamp.classList.add('on');
+ const lt=t.querySelector('.lat');if(lt)lt.textContent=c.run;
+ const ls=t.querySelector('.z4-last'),now=MC.now();if(ls)ls.textContent=now;
+ addSlip({tm:now,c:c.ch,v:c.run,st:'ok',relay:c.n!==1});say(`${c.n} 号回好了，${c.run} 秒`)}
+function addSlip(s){SLIPS.unshift(s);drawSlips();G.stk.setAttribute('aria-expanded','false');G.stk.style.zIndex=9;
+ const top=G.stk.lastElementChild;if(!RM)top.animate([{transform:'translateY(-60px) rotate(-2deg)',opacity:.2},{transform:'translateY(3px) rotate(-2deg)',opacity:1,offset:.8},{transform:'translateY(0) rotate(-2deg)'}],{duration:K*380,easing:'cubic-bezier(.23,1,.32,1)'})}
+/* 接力：1 号抖一下、卷角、滑到收据钉上；2 号上前，签条写 No.2 接力 */
+async function fallback(){const t=G.cd[0],c=CAND[0],b=SLOT[0];
+ if(!RM)await t.animate([0,-3,3,-3,2,0].map(v=>({translate:`${v}px 0`})),{duration:K*380}).finished;
+ const dog=t.querySelector('.dog');dog.style.opacity=1;dog.style.transformBox='view-box';dog.style.transformOrigin=`${b.w}px ${b.h-10}px`;
+ if(!RM)dog.animate([{transform:'scale(1)'},{transform:'scale(2.4)'}],{duration:K*240,fill:'forwards',easing:'cubic-bezier(.23,1,.32,1)'});
+ await wait(280);
+ const tx=G.nx-24-b.x,ty=G.stk.offsetTop-b.y,sc=128/b.w;
+ t.style.animation='none';
+ if(!RM)await t.animate([{transform:'none',opacity:1},{transform:`translate(${tx*.25}px,${ty*.4}px) rotate(-12deg) scale(${(1+sc)/2})`,opacity:1,offset:.5},{transform:`translate(${tx}px,${ty}px) rotate(-6deg) scale(${sc},${42/b.h})`,opacity:.25}],{duration:K*640,easing:'cubic-bezier(.45,.05,.55,.95)',fill:'forwards'}).finished;
+ addSlip({tm:MC.now(),c:c.ch,v:'30',st:'fail'});
+ const old=G.cd.slice(1).map(e=>e.getBoundingClientRect());
+ CAND=CAND.slice(1).concat([{...c,st:'fail',lat:null,last:null}]);
+ layCards();
+ G.cd.forEach((e,i)=>{const o=old[i];if(!o||RM)return;const n=e.getBoundingClientRect();
+  const dx=(o.left+o.width/2-n.left-n.width/2)/G.k,dy=(o.top+o.height/2-n.top-n.height/2)/G.k,s=o.width/n.width,sw=damp(i===0?6:3,5,.5);
+  e.animate([{transform:`translate(${dx}px,${dy}px) scale(${s})`},...sw.map((v,k)=>({transform:`translate(${dx*Math.pow(.25,k+1)}px,${dy*Math.pow(.25,k+1)}px) scale(${1+(s-1)*Math.pow(.25,k+1)}) rotate(${v}deg)`}))],{duration:K*(i===0?1100:800),easing:'ease-out'})});
+ await wait(1000);await success();say(`1 号没回，2 号接上了，${CAND[0].run} 秒`)}
+function say(t){document.getElementById('live').textContent=t}
+window.SY4={run,fan:o=>{G.stk.setAttribute('aria-expanded',o);G.stk.style.zIndex=o?24:9;fan(o)},peek:i=>G.cd[i].click()};
+let rt,lw=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.min(app.clientWidth,412)!==lw){lw=Math.min(app.clientWidth,412);build()}},200)});
+document.fonts.ready.then(()=>{lw=Math.min(app.clientWidth,412);build()});
+})();
+</script></body></html>
