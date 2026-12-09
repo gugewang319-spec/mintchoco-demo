@@ -41,8 +41,7 @@
 
 /* ── 卡 ── */
 .kc{position:relative;z-index:1;border-radius:24px;padding:24px 16px 0;background:var(--card);
- border:1.25px solid var(--cm);
- box-shadow:3px 4px 0 var(--sh),0 16px 30px -18px rgba(31,110,88,.16)}
+ box-shadow:0 16px 32px -20px rgba(31,110,88,.16)}
 .kc-tex{position:absolute;inset:0;border-radius:24px;overflow:hidden;pointer-events:none}
 .kc-tex::after{content:"";position:absolute;inset:0;background:url(kk2/grain.png) 0 0/128px;opacity:.45}
 .kc-tex img{position:absolute;right:-148px;bottom:-96px;width:420px;rotate:-22deg;opacity:.13}
@@ -54,7 +53,7 @@
 .kc-hd{position:relative;z-index:4;display:flex;align-items:baseline;padding-right:120px}
 .kc-hd h2{font:24px/1 var(--zk);letter-spacing:.08em;color:var(--ck);white-space:nowrap}
 .kc-no{position:relative;z-index:2;display:flex;align-items:center;gap:8px;margin-top:16px;font:15px/1 var(--wk);color:#16805f;white-space:nowrap}
-.kc-no b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--or);color:var(--cw);font:13px/1 var(--bx);box-shadow:1.5px 2px 0 var(--sh)}
+.kc-no b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--or);color:var(--cw);font:13px/1 var(--bx)}
 .kc-no em{font-style:normal;color:var(--cm)}
 .kc-key{position:relative;z-index:2;display:inline-block;margin-top:8px;font:32px/38px var(--bx);letter-spacing:-.01em;color:var(--ck);white-space:nowrap}
 
@@ -69,7 +68,7 @@
 .opt:nth-child(1) .pick{rotate:-2deg}.opt:nth-child(2) .pick{rotate:2deg}
 
 /* 原地小选单：一片奶盖糖霜，无描边，冷薄荷实心投影 */
-.menu{position:absolute;z-index:6;left:0;top:76px;min-width:116px;padding:4px;border-radius:12px;background:var(--cw);box-shadow:3px 4px 0 var(--ms);
+.menu{position:absolute;z-index:6;left:0;top:76px;min-width:116px;padding:4px;border-radius:12px;background:var(--cw);box-shadow:0 12px 24px -12px rgba(31,110,88,.22);
  opacity:0;translate:0 -4px;pointer-events:none;transition:opacity .16s,translate .16s}
 .menu.on{opacity:1;translate:0 0;pointer-events:auto}
 .menu button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 12px;font:15px/1 var(--wk);color:var(--ck);border-radius:8px;text-align:left;white-space:nowrap}
