@@ -43,12 +43,18 @@
 /* 头：标题 + 方案选单（薄荷排块） */
 .kc-hd{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding-right:64px}
 .kc-hd h2{font:24px/1 var(--zk);letter-spacing:.08em;color:var(--ck);white-space:nowrap}
-.blk{position:relative;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:7px;
- background:var(--m);border:0;color:var(--ck);
- box-shadow:inset 0 0 0 3px var(--m),inset 0 0 0 4.2px rgba(47,125,100,.38),0 3px 0 var(--md)}
-.blk:active{transform:translateY(2px);box-shadow:inset 0 0 0 3px var(--m),inset 0 0 0 4.2px rgba(47,125,100,.38),0 1px 0 var(--md)}
+.blk{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 24px;border-radius:8px;
+ background:linear-gradient(180deg,#bdeedd 0,var(--m) 60%,#94d6bf 100%);border:0;color:var(--ck);
+ box-shadow:inset 0 1px 0 rgba(255,253,244,.85),0 3px 0 #3f8f74,0 8px 12px -8px var(--sh)}
+/* 一头蘸了巧克力：颜色取页顶淋酱，边缘手抖的波浪 */
+.blk::before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:16px;background:#5a3324;
+ clip-path:polygon(0 0,70% 0,88% 12%,72% 28%,96% 46%,78% 62%,92% 80%,70% 100%,0 100%);
+ box-shadow:inset -2px 0 0 rgba(255,236,214,.18)}
+/* 同一张纸纹，压掉平涂感 */
+.blk::after{content:"";position:absolute;z-index:-1;inset:0;background:url(kk1/grain.png) 0 0/128px;opacity:.45;mix-blend-mode:multiply;pointer-events:none}
+.blk:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,253,244,.85),0 1px 0 #3f8f74,0 4px 8px -6px var(--sh)}
 .blk .cv{width:0;height:0;border:4px solid transparent;border-top:5px solid var(--ck);border-bottom:0;margin-top:2px}
-.kc-hd .blk{font:15px/1 var(--wk);white-space:nowrap;rotate:-2deg;min-height:44px;height:auto;padding:0 10px}
+.kc-hd .blk{font:15px/1 var(--wk);white-space:nowrap;rotate:-2deg;min-height:44px;height:auto}
 
 .kc-no{position:relative;z-index:2;display:flex;align-items:center;gap:8px;margin-top:18px;font:15px/1 var(--wk);color:var(--md)}
 .kc-no b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pk);color:var(--cr);font:13px/1 var(--bx);box-shadow:0 2px 0 rgba(160,50,72,.45)}
