@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>猫头奶冻卡 · 拆层</title>
+<link rel="stylesheet" href="../mc/mc.css?v=5">
+<style>
+body{margin:0;background:repeating-linear-gradient(90deg,var(--stripe-a) 0 22px,var(--stripe-b) 22px 44px);color:var(--choc);font-family:var(--f-title)}
+.wrap{width:min(100%,440px);margin:0 auto;padding:40px 16px 80px;box-sizing:border-box}
+h1{font:var(--t2)/1.3 var(--f-title);margin:0 0 4px;color:var(--choc)}
+.sub{font:var(--t5)/1.6 var(--f-title);color:var(--cocoa);margin:0 0 40px}
+h2{font:var(--t4)/1.4 var(--f-title);color:var(--choc);margin:56px 0 16px}
+h2 small{font-size:var(--t5);color:var(--cocoa);margin-left:6px}
+
+/* ===== 猫头奶冻卡 ===== */
+.cc{--w:100%;position:relative;display:block;width:var(--w);padding:24px 0 0;border:0;background:none;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cc .slab{position:relative;transform-origin:50% 100%}
+/* 1 影子和反光 */
+.cc .sh{position:absolute;left:8px;right:8px;bottom:-14px;height:28px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,110,88,.32),rgba(47,110,88,0));z-index:0}
+/* 2 外框和厚度 */
+.cc .edge{position:absolute;inset:8px 0 -8px;border-radius:32px 32px 26px 26px;background:linear-gradient(180deg,#e2cdb0,#cdb08e);box-shadow:0 0 0 2px #4a3027;z-index:1}
+.cc .face{position:absolute;inset:0;border-radius:32px 32px 24px 24px;overflow:hidden;z-index:2;
+ background:radial-gradient(60% 50% at 34% 58%,rgba(255,255,255,.8),rgba(255,255,255,0) 70%),linear-gradient(180deg,#fffbf5,#f5e9da)}
+/* 3 奶冻表面：香草籽 + 一道弯弯的亮光 */
+.cc .seeds{position:absolute;inset:0;z-index:3;border-radius:32px 32px 24px 24px;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='70'%3E%3Cg fill='%235b3a2c' fill-opacity='.22'%3E%3Cellipse cx='12' cy='14' rx='1.1' ry='.6' transform='rotate(30 12 14)'/%3E%3Cellipse cx='52' cy='8' rx='.9' ry='.5' transform='rotate(-20 52 8)'/%3E%3Cellipse cx='74' cy='40' rx='1.2' ry='.6' transform='rotate(60 74 40)'/%3E%3Cellipse cx='30' cy='52' rx='.9' ry='.5' transform='rotate(-40 30 52)'/%3E%3Cellipse cx='62' cy='62' rx='.8' ry='.45'/%3E%3Cellipse cx='8' cy='38' rx='.8' ry='.45' transform='rotate(80 8 38)'/%3E%3C/g%3E%3C/svg%3E") 0 0/90px 70px}
+.cc .gloss{position:absolute;z-index:7;left:22%;bottom:6px;width:56%;height:12px;border-radius:50%;border-bottom:4px solid rgba(255,255,255,.85);border-left:2px solid transparent;border-right:2px solid transparent;filter:blur(.6px);opacity:.9;pointer-events:none}
+/* 外框：深可可线 + 线内一圈奶白细光 + 底下厚度边 */
+.cc .frame{position:absolute;inset:0;z-index:6;border-radius:32px 32px 24px 24px;pointer-events:none;
+ box-shadow:0 0 0 2px #4a3027,inset 0 0 0 1.5px rgba(255,251,240,.9),inset 0 -10px 0 rgba(209,186,155,.55),inset 0 3px 0 #fff}
+/* 4 巧克力酱：后面一层牛奶巧克力、前面一层黑巧 */
+.cc .drip{position:absolute;left:0;top:0;width:100%;height:96px;z-index:4;pointer-events:none;clip-path:inset(0 round 32px 32px 0 0)}
+/* 5 字 */
+.cc .txt{position:relative;z-index:5;padding:16px 24px 18px}
+.cc .meta{display:flex;align-items:baseline;gap:8px;font:var(--t5)/1.4 var(--f-title);color:#f3e6d6}
+.cc .meta b{font:16px/1 var(--f-num);color:#fff3e2;letter-spacing:.02em}
+.cc .who{margin-top:24px}
+.cc .tag{display:inline-block;font:var(--t5)/1.6 var(--f-title);color:#fbf6ea;background:var(--mint-d);border-radius:8px;padding:0 4px}
+.cc .key{margin-top:8px;font:var(--t3)/1.4 var(--f-title);color:var(--choc);padding-right:12px}
+.cc .mouth{display:flex;align-items:flex-start;justify-content:center;gap:4px;margin-top:8px}
+.cc .qt{font:48px/1 var(--f-title);color:var(--ch);height:40px}
+.cc .mo{position:relative;flex:none;width:168px;height:64px;filter:drop-shadow(0 4px 4px rgba(47,110,88,.25))}
+.cc .mo svg{position:absolute;inset:0}
+.cc .mo p{position:absolute;left:0;right:0;top:22px;margin:0;display:flex;justify-content:center;align-items:center;gap:8px;font:var(--t4)/1.4 var(--f-title);color:#24443a}
+.cc .mo .tag{color:#24443a;background:rgba(36,68,58,.12)}
+/* 6 小装饰：耳朵、腮红、珍珠、薄荷叶和巧克力块 */
+.cc .ear{position:absolute;top:0;width:80px;height:48px;z-index:0;transform-origin:50% 100%;filter:url(#pc)}
+.cc .ear.l{left:0}.cc .ear.r{right:0;transform:scaleX(-1)}
+.cc .bl{position:absolute;z-index:3;bottom:40px;width:60px;height:24px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,150,165,.55),rgba(240,150,165,0))}
+.cc .pl{position:absolute;z-index:5;bottom:16px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a57658 0 14%,#4b2c1f 60%);box-shadow:0 0 0 2px #3b241b,0 2px 3px -1px rgba(47,110,88,.3);animation:bob var(--p,2.8s) ease-in-out infinite;animation-delay:var(--d,0s)}
+.cc .pl.out{bottom:-12px;left:-6px;width:14px;height:14px;z-index:7;animation:none}
+.cc .sprig{position:absolute;z-index:7;right:52px;top:-2px;width:64px;height:44px;filter:url(#pc);transform-origin:20% 90%}
+@keyframes bob{0%,100%{transform:translateY(0)}35%{transform:translateY(-7px)}55%{transform:translateY(-2px)}70%{transform:translateY(-4px)}}
+
+/* ===== 状态 ===== */
+/* 按下：整块奶冻往下一压、两边鼓一点，松手 Duang 弹回 */
+.cc:active .slab,.cc.press .slab{transform:scale(1.025,.95);transition:transform .08s ease-out}
+.cc .slab{transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+.cc:active .ear.l,.cc.press .ear.l{transform:rotate(-8deg) translateY(4px)}
+.cc:active .ear.r,.cc.press .ear.r{transform:scaleX(-1) rotate(-8deg) translateY(4px)}
+.cc .ear{transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+.cc.duang .slab{animation:duang .6s cubic-bezier(.3,1.4,.5,1)}
+@keyframes duang{0%{transform:scale(1.03,.94)}35%{transform:scale(.98,1.04)}65%{transform:scale(1.01,.985)}100%{transform:none}}
+/* 有新话：耳朵竖起抖两下，耳尖一颗薄荷小点 */
+.cc.new .ear{animation:perk 2.4s ease-in-out infinite}
+.cc.new .ear.r{animation-name:perkr}
+@keyframes perk{0%,70%,100%{transform:none}78%{transform:rotate(6deg)}86%{transform:rotate(-3deg)}}
+@keyframes perkr{0%,70%,100%{transform:scaleX(-1)}78%{transform:scaleX(-1) rotate(6deg)}86%{transform:scaleX(-1) rotate(-3deg)}}
+.cc .dot{display:none;position:absolute;z-index:8;top:6px;left:22px;width:12px;height:12px;border-radius:50%;background:#3f9a80;box-shadow:0 0 0 2.5px #fffbf5}
+.cc.new .dot{display:block}
+/* 今天还没聊：酱只淋一点点，奶冻淡一些，珍珠沉底不动 */
+.cc.quiet .face{background:linear-gradient(180deg,#faf5ee,#efe5d8)}
+.cc.quiet .drip .long{display:none}
+.cc.quiet .pl{animation:none;opacity:.55}
+.cc.quiet .key{color:var(--cocoa)}
+.cc.quiet .sprig{display:none}
+.cc.quiet .txt{padding-bottom:48px}
+
+/* ===== 拆层图 ===== */
+.ex{display:grid;grid-template-columns:1fr;gap:0}
+.lay{display:flex;align-items:center;gap:12px;height:64px}
+.lay .th{position:relative;flex:none;width:200px;height:64px;transform:perspective(600px) rotateX(55deg) rotateZ(-4deg);transform-origin:50% 50%}
+.lay .th>.only{position:absolute;left:0;top:-40px;width:384px;transform:scale(.52);transform-origin:0 0}
+.lay .lb{flex:1;font:var(--t5)/1.5 var(--f-title);color:var(--choc);display:flex;gap:6px;align-items:flex-start;position:relative;z-index:2}
+.lay .lb i{flex:none;margin-top:5px;width:6px;height:6px;border-radius:2px;background:var(--cocoa);transform:rotate(45deg)}
+.lay .lb small{display:block;color:var(--cocoa)}
+.ex{gap:18px;padding:30px 0 10px}
+/* 只显示某一层 */
+.only [data-l]{visibility:hidden;animation:none!important}
+.only.l1 [data-l~="1"],.only.l2 [data-l~="2"],.only.l3 [data-l~="3"],.only.l4 [data-l~="4"],.only.l5 [data-l~="5"],.only.l6 [data-l~="6"]{visibility:visible}
+.only .txt{visibility:hidden}.only.l5 .txt{visibility:visible}
+
+/* 状态行 */
+.sts{display:grid;grid-template-columns:1fr 1fr;gap:28px 12px}
+.st .cc{--w:100%}
+.st .mini{zoom:.5}
+.st p{margin:10px 0 0;text-align:center;font:var(--t5)/1.5 var(--f-title);color:var(--choc)}
+.st p small{display:block;color:var(--cocoa)}
+.note{font:var(--t5)/1.7 var(--f-title);color:var(--cocoa);margin:8px 0 0}
+@media (prefers-reduced-motion:reduce){.cc *{animation:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pc" x="-8%" y="-8%" width="116%" height="116%"><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="o0"/><feFlood flood-color="#3b241b" result="oc"/><feComposite in="oc" in2="o0" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
+<div class="wrap">
+<h1>猫头奶冻卡</h1>
+<p class="sub">聊天页顶上「今天」那张卡，按六层重新叠了一遍。点一下试试手感。</p>
+<div id="hero"></div>
+
+<h2>拆开看<small>从下往上六层</small></h2>
+<div class="ex" id="ex"></div>
+
+<h2>四种样子</h2>
+<div class="sts" id="sts"></div>
+<p class="note">按下：整块往下一压、耳朵往后贴；松手 Duang 弹回再进聊天室。<br>有新话：耳朵隔一会儿抖两下，左耳尖亮一颗薄荷点。<br>今天还没聊：酱只淋薄薄一层，珍珠沉着不动，写一句他最后说的话。</p>
+</div>
+<script>
+const EAR='<path d="M2 60L9 50L22 12Q27 0 38 5L98 30L100 60Z" fill="#5b3a2c"/><path d="M24 16L33 8L56 22L36 28Z" fill="rgba(240,150,165,.45)"/><path d="M27 14L36 9L70 26L40 30Z" fill="rgba(255,226,206,.14)"/>';
+const DARK='M0 0H380V104C380 112 371 113 369 104C367 94 369 70 364 58C360 49 352 45 340 44C320 42 300 40 290 41C276 43 272 46 270 54C268 64 266 70 260 70C254 70 252 62 251 54C250 46 244 42 232 42C210 42 190 40 176 43C166 45 164 50 163 56C162 62 160 66 155 66C150 66 148 60 147 55C146 48 140 42 128 41C100 39 80 41 60 40C40 39 24 42 18 50C12 58 13 76 9 84C6 90 0 89 0 82Z';
+const SHORT='M0 0H380V30C380 38 372 40 360 40C300 42 240 40 200 42C190 43 188 48 186 52C184 56 180 56 178 52C176 46 172 42 160 42C100 40 40 42 14 40C4 40 0 38 0 32Z';
+function card(o={}){
+ const q=o.quiet;
+ return `<button class="cc ${o.cls||''}" aria-label="进今天的聊天">
+ <svg class="ear l" data-l="6" viewBox="0 0 100 60" aria-hidden="true">${EAR}</svg><svg class="ear r" data-l="6" viewBox="0 0 100 60" aria-hidden="true">${EAR}</svg>
+ <i class="dot" data-l="6"></i>
+ <div class="slab">
+  <i class="sh" data-l="1"></i><i class="edge" data-l="2"></i><i class="face" data-l="3"></i><i class="seeds" data-l="3"></i><i class="gloss" data-l="1"></i>
+  <svg class="drip" data-l="4" viewBox="0 0 380 140" preserveAspectRatio="none" aria-hidden="true"><rect width="380" height="32" fill="#5b3a2c"/>
+   <g class="milk long" transform="translate(0,34)"><path fill="#8a5c46" d="M0 0H380V70C380 80 374 84 372 76C370 66 368 56 360 52C340 48 320 50 306 48C298 47 296 52 294 60C292 68 286 70 284 62C282 52 278 46 266 46C240 44 200 44 120 46C110 46 106 52 104 60C102 68 96 68 95 60C94 50 88 46 76 46C50 44 30 46 22 54C16 60 14 70 10 74C6 78 0 76 0 70Z"/></g>
+   <g class="long" transform="translate(0,28)"><path fill="#5b3a2c" d="${DARK}"/><ellipse cx="373" cy="102" rx="1.6" ry="3" fill="rgba(255,236,220,.35)"/><ellipse cx="4" cy="80" rx="1.6" ry="3" fill="rgba(255,236,220,.3)"/><ellipse cx="260" cy="62" rx="2.5" ry="4" fill="rgba(255,236,220,.4)"/><ellipse cx="155" cy="58" rx="2" ry="3.5" fill="rgba(255,236,220,.4)"/></g>
+   ${q?`<g transform="translate(0,28)"><path fill="#5b3a2c" d="${SHORT}"/></g>`:''}
+  </svg>
+  <i class="bl" data-l="6" style="left:24px"></i><i class="bl" data-l="6" style="right:24px"></i>
+  <i class="pl" data-l="6" style="left:32px"></i><i class="pl" data-l="6" style="left:48px;--d:-.24s"></i><i class="pl" data-l="6" style="left:64px;--d:-.48s"></i>
+  <i class="pl" data-l="6" style="right:32px"></i><i class="pl" data-l="6" style="right:48px;--d:-.24s"></i><i class="pl" data-l="6" style="right:64px;--d:-.48s"></i>
+  <div class="txt">
+   <div class="meta"><span>今天</span><b>${q?'--:--':'19:45'}</b><span>· ${q?'还没聊':'6 轮'}</span></div>
+   <div class="who"><span class="tag">他</span></div>
+   <div class="key">${q?'昨天：晚安，明天见':'那我先把奶煮上，你到家刚好能喝'}</div>
+   ${q?'':`<div class="mouth"><span class="qt">“</span><div class="mo"><svg viewBox="0 0 200 80" aria-hidden="true"><defs><clipPath id="mo${o.id}"><ellipse cx="56" cy="44" rx="56" ry="32"/><ellipse cx="144" cy="44" rx="56" ry="32"/></clipPath><linearGradient id="mg${o.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8ecdc"/><stop offset="1" stop-color="#9ad3bc"/></linearGradient></defs><g clip-path="url(#mo${o.id})"><rect width="200" height="80" fill="url(#mg${o.id})"/><ellipse cx="50" cy="30" rx="30" ry="12" fill="rgba(255,255,255,.55)"/><ellipse cx="140" cy="30" rx="26" ry="10" fill="rgba(255,255,255,.4)"/><rect y="69" width="200" height="11" fill="rgba(106,176,150,.4)"/></g><path d="M90 8Q100 4 110 8Q106 17 100 19Q94 17 90 8Z" fill="#5b3a2c"/></svg><p><span class="tag">我</span>要加棉花糖！</p></div><span class="qt">”</span></div>`}
+  </div>
+  <i class="frame" data-l="2"></i>
+  <i class="pl out" data-l="6"></i>
+ </div>
+ <svg class="sprig" data-l="6" viewBox="0 0 64 44" aria-hidden="true"><rect x="30" y="20" width="24" height="18" rx="3" fill="#5b3a2c" transform="rotate(12 42 29)"/><path d="M33 24h20M41 20v18" stroke="#3b241b" stroke-width="1.4" transform="rotate(12 42 29)"/><path d="M4 30C6 16 18 8 32 10C30 24 18 32 4 30Z" fill="#9fd6bf"/><path d="M8 28C16 22 22 18 28 13" stroke="#3f9a80" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M18 34C24 26 34 24 42 28C36 36 26 38 18 34Z" fill="#7fc4a8"/></svg>
+ </button>`;
+}
+document.getElementById('hero').innerHTML=card({id:'h'});
+const L=[['6','小装饰','猫耳朵（内耳一点粉）、腮红、珍珠；右耳根坐着薄荷叶和一块巧克力，一颗珍珠滚到框外'],['5','字','时间用圆数字写在酱上；他说的话最大；我回的话写在猫嘴里'],['4','巧克力酱','两层：后面牛奶巧克力短一截，前面黑巧长；滴头上一点反光'],['3','奶冻表面','香草籽小点，中间透一点亮'],['2','外框和厚度','深可可线，线里贴一圈奶白细光，底下露一截奶冻的厚度'],['1','影子和反光','影子是深薄荷色的，不用灰；底边一道细细的亮光']];
+document.getElementById('ex').innerHTML=L.map(([n,t,d])=>`<div class="lay"><div class="th"><div class="only l${n}">${card({id:'x'+n})}</div></div><div class="lb"><i></i><div>${t}<small>${d}</small></div></div></div>`).join('');
+const S=[['','默认',''],['press','按下','往下压、耳朵贴'],['new','有新话','耳朵抖、亮薄荷点'],['quiet','今天还没聊','酱淋一点、珍珠不动']];
+document.getElementById('sts').innerHTML=S.map(([c,t,d],i)=>`<div class="st"><div class="mini">${card({id:'s'+i,cls:c,quiet:c==='quiet'})}</div><p>${t}${d?`<small>${d}</small>`:''}</p></div>`).join('');
+document.querySelectorAll('#hero .cc').forEach(b=>b.addEventListener('click',()=>{b.classList.remove('duang');void b.offsetWidth;b.classList.add('duang')}));
+</script>
+</body></html>
