@@ -39,7 +39,7 @@
  /* 圆角：8 小签 / 16 小按钮 / 24 气泡 / 32 卡片 / 40 今天大卡；圆形用 50% */
  --r1:8px; --r2:16px; --r3:24px; --r4:32px; --r5:40px;
  /* 影子三档：颜色一律奶茶色，薄荷果冻用深薄荷；不用黑灰影、硬偏移影、深描边 */
- --e1:inset 0 -4px 0 rgba(218,192,160,.5),inset 0 4px 0 #fff,0 8px 16px -8px rgba(150,104,70,.35);          /* 贴着：气泡、小东西 */
+ --e1:inset 0 -4px 0 rgba(218,192,160,.5),inset 0 4px 0 #fff,0 8px 16px -8px rgba(150,104,70,.35);          /* 只给聊天气泡；按钮/输入框/小签一律平涂不带影（2026-12-10 定） */
  --e1-jelly:inset 0 -4px 0 rgba(63,154,128,.45),inset 0 4px 0 rgba(255,255,255,.9),0 8px 16px -8px rgba(47,110,88,.35);
  --e2:inset 0 -8px 0 rgba(218,192,160,.5),inset 0 4px 0 #fff,0 16px 24px -16px rgba(150,104,70,.45);        /* 浮起：普通卡片，配 --r4 */
  --e3:inset 0 -12px 0 rgba(218,192,160,.5),inset 0 4px 0 #fff,0 24px 32px -16px rgba(120,78,58,.5);         /* 最鼓：今天大卡，配 --r5，每页最多一个 */
@@ -93,39 +93,42 @@ body{overflow:hidden;color:var(--ink);font-family:var(--f-body)}
 .rw .k{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rw .k small{display:block;font-size:11px;color:var(--cocoa);opacity:.85}
 .rw .v{font:13px/1 BalooX;white-space:nowrap}.rw .v.bad{color:var(--fail)}.rw .v.ok{color:var(--ok)}
-.sep{height:10px;margin:2px 0;background:radial-gradient(circle,#c9b6a5 1.2px,transparent 1.6px) 0 50%/10px 10px repeat-x;opacity:.8}
+/* 不画分割线，只留一段空 */
+.sep{height:16px}
 
 /* 软纸底（文字不直接压条纹） */
 .soft{background:radial-gradient(closest-side,rgba(252,250,244,.86) 62%,rgba(252,250,244,0))}
 
 /* ── 模型小签 / 胶囊：.chips ── */
-.chips,.mods{display:flex;flex-wrap:wrap;gap:6px 8px;padding:6px 0 2px}
-.chips span,.mods span{font:12px/1 Baloo;font-weight:600;padding:6px 10px 6px 8px;border-radius:14px;background:rgba(196,232,218,.75);color:var(--mint-dd);display:inline-flex;align-items:center;gap:5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:default}
+.chips,.mods{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 4px}
+.chips span,.mods span{font:12px/1 Baloo;font-weight:600;padding:8px 12px 8px 8px;border-radius:16px;background:rgba(196,232,218,.75);color:var(--mint-dd);display:inline-flex;align-items:center;gap:4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:default}
 .chips span i,.mods span i{width:6px;height:6px;border-radius:3px;background:var(--mint-d);flex:none}
 .chips span.off,.mods span.off{background:rgba(233,220,205,.8);color:var(--cocoa)}.chips span.off i,.mods span.off i{background:var(--oat)}
 .chips span.nw::after,.mods span.nw::after{content:"新";font:10px/1 ZK;color:var(--P);background:var(--mint-d);border-radius:6px;padding:2px 4px;margin-left:2px}
 
 /* ── 按钮四级 ── */
 /* 二级：薄荷排块 */
-.go{font:15px/1 ZK;padding:11px 18px 10px;border-radius:12px;background:linear-gradient(#a6dcc6,#7cc4ad);border:var(--line) solid var(--ink);color:var(--ink);box-shadow:0 3px 0 rgba(91,58,44,.25)}
+.go{font:16px/1 ZK;padding:16px 24px;border-radius:16px;background:var(--mint);color:var(--choc);box-shadow:none}
+.go:active{translate:0 2px}
 .go b{font:14px BalooX}.go[disabled]{opacity:.45}
 /* 四级：文字按钮 */
-.tx{font:13px/1.2 RH,ZK;color:var(--cocoa);border-bottom:1.1px dashed var(--cocoa);padding:8px 0 2px;white-space:nowrap}
-.tx.danger{color:var(--berry-d);border-color:var(--berry-d)}
+/* 四级：文字按钮——不裸字、不下划线，托一颗小奶冻 */
+.tx{font:12px/1 ZK;color:var(--cocoa);padding:8px 16px;border-radius:16px;background:var(--custard);box-shadow:none;white-space:nowrap}
+.tx.danger{color:var(--berry-d)}
 .acts{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
 
 /* ── 表单 ── */
-.f{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:var(--dash)}
+.f{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;margin-bottom:8px;border-radius:16px;background:rgba(255,253,246,.8);box-shadow:none}
 .f label{flex:none;width:44px;font-size:13px;color:var(--cocoa)}
 .f input{flex:1;min-width:0;border:0;background:none;outline:0;font:15px/1.4 RH,ZK;color:var(--ink);padding:8px 0}
 .f input::placeholder{color:#b9a596}
 .f input.mono{font:600 14px/1.4 Baloo,RH,ZK}
-.seg-pick{display:flex;gap:6px;flex-wrap:wrap}
-.seg-pick button{font:12px/1 Baloo;font-weight:600;padding:7px 11px;border-radius:14px;background:rgba(233,220,205,.7);color:var(--cocoa)}
+.seg-pick{display:flex;gap:8px;flex-wrap:wrap}
+.seg-pick button{font:12px/1 Baloo;font-weight:600;padding:8px 12px;border-radius:16px;background:rgba(233,220,205,.7);color:var(--cocoa)}
 .seg-pick button.on{background:rgba(196,232,218,.9);color:var(--mint-dd)}
 .err{font-size:12px;color:var(--berry-d)}
 /* 搜索框 */
-.q{display:flex;align-items:center;gap:8px;border-bottom:var(--dash);min-height:40px}
+.q{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:16px;background:rgba(255,253,246,.8);box-shadow:none}
 .q input{flex:1;border:0;background:none;outline:0;font:14px/1.4 Baloo,RH,ZK;color:var(--ink)}
 .ld{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;color:var(--cocoa)}
 /* 勾选行 */
@@ -172,7 +175,7 @@ body{overflow:hidden;color:var(--ink);font-family:var(--f-body)}
 .tip.on{opacity:1;transform:none}
 
 /* 「更早的 / 看全部」 */
-.more{display:block;margin:6px auto 0;font:13px/1.2 RH,ZK;color:var(--cocoa);border-bottom:1.1px dashed var(--cocoa);padding:6px 0 2px}
+.more{display:block;margin:8px auto 0;font:12px/1 ZK;color:var(--cocoa);padding:8px 16px;border-radius:16px;background:var(--custard);box-shadow:none}
 
 /* ── 底栏：MC.nav() ── */
 .navfade{position:fixed;left:0;right:0;bottom:0;height:120px;z-index:38;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 45%,transparent);mask-image:linear-gradient(to top,#000 45%,transparent);background:linear-gradient(to top,rgba(228,243,237,.9),rgba(228,243,237,0))}

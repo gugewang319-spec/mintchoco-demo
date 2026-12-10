@@ -1,15 +1,22 @@
 <!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>组件库</title>
-<link rel="stylesheet" href="mc.css?v=3">
+<link rel="stylesheet" href="mc.css?v=4">
 <style>
-.wrap{padding:132px 22px 140px}
-.blk{margin-bottom:30px}
-.blk>h2{font:20px/1.2 ZK;font-weight:400;margin-bottom:10px;display:flex;align-items:baseline;gap:8px}
+.wrap{padding:132px 24px 140px}
+.blk{margin-bottom:48px}
+.blk>h2{font:20px/1.2 ZK;font-weight:400;margin-bottom:8px;display:flex;align-items:baseline;gap:8px}
 .blk>h2 em{font:15px/1 Script;color:var(--mint-d);font-style:normal}
-.row-tags{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 0}
+.row-tags{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 0}
 .sw{display:flex;gap:8px;flex-wrap:wrap}
 .sw span{width:44px;height:44px;border-radius:12px;border:1.3px solid var(--ink);display:grid;place-items:end center;font:10px/1 WK;padding-bottom:3px}
-.cards{padding:14px 16px}
-.btns{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.cards{padding:16px}
+#rows{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#chips{margin-top:32px}#chips .chips{padding:0}
+.btns+.btns{margin-top:32px}
+#stamps .sv.st{margin:0 auto}
+.fq{margin-top:32px;display:grid;gap:8px}
+.f.has-err{margin-bottom:4px}.err{margin:0 0 16px 16px}
+.ld{min-height:40px}
+.btns{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 #rollDemo{margin:0 auto}
 </style></head><body>
 <div class="vp"><div class="app" id="app"><div class="wrap">
@@ -18,26 +25,26 @@
 
 <section class="blk"><h2>签条<em>tag</em></h2><div class="row-tags" id="tags" role="listbox" aria-label="签条"></div></section>
 
-<section class="blk soft cards"><h2>普通行<em>row</em></h2><div id="rows"></div><div class="sep"></div><div id="chips"></div></section>
+<section class="blk soft cards"><h2>普通行<em>row</em></h2><div id="rows"></div><div id="chips"></div></section>
 
 <section class="blk"><h2>小票<em>receipt</em></h2><div id="rollDemo"></div></section>
 
 <section class="blk soft cards"><h2>按钮<em>button</em></h2>
  <div class="btns"><button class="go">加进来 <b>3</b> 个</button><button class="go" disabled>加进来 <b>0</b> 个</button><button class="tx">拉新的 ›</button><button class="tx danger">撕掉 ›</button></div>
  <div class="btns" id="stamps"></div>
- <div class="btns" style="margin-top:10px"><button class="tx" id="tB">响一下出餐铃</button><button class="tx danger" id="cB">弹警告</button></div>
+ <div class="btns"><button class="tx" id="tB">响一下出餐铃</button><button class="tx danger" id="cB">弹警告</button></div>
 </section>
 
 <section class="blk soft cards"><h2>表单<em>form</em></h2>
- <div class="f"><label for="a1">名字</label><input id="a1" placeholder="给它起个名字"></div>
+ <div class="f has-err"><label for="a1">名字</label><input id="a1" placeholder="给它起个名字" value="主渠道"></div>
+ <div class="err">已经有叫「主渠道」的了</div>
  <div class="f"><label for="a2">地址</label><input id="a2" class="mono" placeholder="api.example.com"></div>
  <div class="f"><label>格式</label><div class="seg-pick" id="fmt"><button class="on">OpenAI</button><button>Anthropic</button><button>Gemini</button></div></div>
- <div class="err">已经有叫「主渠道」的了</div>
- <label class="q" style="margin-top:8px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8a5c46" stroke-width="1.5" stroke-linecap="round"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.3 10.3l3.6 3.6"/></svg><input placeholder="在 10 个里找" aria-label="找"></label>
+ <div class="fq"><label class="q"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8a5c46" stroke-width="1.5" stroke-linecap="round"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.3 10.3l3.6 3.6"/></svg><input placeholder="在 10 个里找" aria-label="找"></label>
  <button class="pr on"><span class="bx"></span><span class="nmx">claude-sonnet-4-5-20250929</span></button>
  <button class="pr"><span class="bx"></span><span class="nmx">gemini-2.5-flash-lite</span></button>
  <button class="pr" disabled><span class="bx"></span><span class="nmx">gpt-4o-mini</span><span class="hv">已有</span></button>
- <div class="ld" id="ld"></div>
+ <div class="ld" id="ld"></div></div>
 </section>
 
 </div></div></div>
