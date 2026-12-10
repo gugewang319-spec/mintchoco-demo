@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>记忆 · 糖果店 灰稿</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#e9ecea;font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;color:#555}
+.app{position:relative;width:min(100%,412px);margin:0 auto;height:100%;overflow-y:auto;overflow-x:hidden;background:#f4f5f4;scrollbar-width:none;padding-bottom:120px}
+.app::-webkit-scrollbar{display:none}
+.g{position:fixed;inset:0;pointer-events:none;width:min(100%,412px);margin:0 auto;z-index:50;display:none;background:repeating-linear-gradient(0deg,rgba(255,0,80,.07) 0 1px,transparent 1px 8px)}
+.g::before,.g::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:rgba(255,0,80,.35)}.g::before{left:24px}.g::after{right:24px}
+body.grid .g{display:block}
+.tg{position:fixed;top:12px;right:max(24px,calc(50% - 182px));z-index:60;font-size:11px;color:#e0336a;background:#fff;border:1px solid #e0336a;border-radius:4px;padding:4px 8px}
+.lv{position:absolute;z-index:7;font:700 10px/16px system-ui;color:#fff;background:#e0336a;border-radius:3px;padding:0 4px}
+.ann{margin:8px 24px 0;font-size:11px;color:#e0336a;line-height:1.6}
+/* 第一屏：店面 */
+.shop{position:relative;height:520px}
+.wall{position:absolute;left:0;right:0;top:0;height:300px;background:repeating-linear-gradient(90deg,#eceeed 0 14px,#f4f5f4 14px 28px)}
+.srch{position:absolute;top:58px;right:18px;width:44px;height:44px;border-radius:50%;background:#dfe2e0;display:grid;place-items:center;font:700 13px system-ui;color:#777;z-index:6}
+.ttl{position:absolute;left:24px;top:96px;z-index:5;line-height:1}
+.ttl b{display:block;font-size:72px;font-weight:800;color:#333}
+.ttl span{display:block;font-size:28px;font-weight:800;color:#444;margin-top:4px}
+.jar{position:absolute;right:-64px;top:128px;width:270px;height:300px;background:#d3d6d4;border-radius:40px 40px 30px 30px;z-index:3}
+.jar::before{content:"";position:absolute;left:20%;right:20%;top:-24px;height:30px;background:#bfc3c0;border-radius:8px}
+.jar .cd{position:absolute;width:34px;height:24px;border-radius:5px;background:#b3b7b4}
+.tongs{position:absolute;right:64px;top:84px;width:6px;height:90px;background:#999;transform:rotate(18deg);z-index:4;border-radius:3px}
+.cand{position:absolute;right:60px;top:150px;width:112px;z-index:5;background:#c4c7c5;border-radius:6px;padding:8px;font-size:13px;line-height:1.4;color:#333;font-weight:700}
+.cand small{display:block;font-weight:400;font-size:11px;color:#777}
+.seal{position:absolute;z-index:5;width:44px;height:44px;border-radius:50%;background:#bdc1be;display:grid;place-items:center;font:700 13px system-ui;color:#333}
+.counter{position:absolute;left:0;right:0;top:428px;z-index:2}
+.counter .tp{height:22px;background:#cfd2d0}.counter .fr{height:40px;background:#b5b9b6}.counter .sh{height:10px;background:linear-gradient(#c8cbc9,transparent)}
+.scale{position:absolute;left:24px;top:330px;width:104px;height:98px;z-index:4}
+.scale .pan{height:14px;background:#b5b9b6;border-radius:0 0 40px 40px}
+.scale .bd{margin:8px 12px 0;height:76px;background:#c9ccca;border-radius:8px;display:grid;place-items:center;text-align:center;line-height:1.1}
+.scale .bd b{font-size:28px;color:#333}.scale .bd i{display:block;font-style:normal;font-size:11px;color:#777}
+.cal{position:absolute;left:144px;top:372px;width:48px;height:56px;background:#c6c9c7;border-radius:6px;display:grid;place-items:center;font:700 13px/1.1 system-ui;color:#444;text-align:center;z-index:4}
+/* 第二层：后墙小罐 = 按类型 */
+.shelf{position:relative;margin:24px 0 0;padding:0 24px}
+.shelf h2,.box h2{font-size:28px;font-weight:800;color:#444}
+.shelf .row{position:relative;display:flex;gap:8px;margin-top:16px;align-items:flex-end}
+.shelf .row::after{content:"";position:absolute;left:-24px;right:-24px;bottom:-14px;height:14px;background:#c3c6c4}
+.mj{flex:1;position:relative;background:#dcdfdd;border-radius:14px 14px 10px 10px;padding:16px 4px 8px;text-align:center}
+.mj::before{content:"";position:absolute;left:22%;right:22%;top:-10px;height:12px;background:#c3c6c4;border-radius:4px}
+.mj b{display:block;font-size:28px;color:#333;line-height:1}
+.mj span{display:block;font-size:13px;color:#555;margin-top:4px}
+.mj.on{background:#c9ccca;outline:2.5px solid #555}
+.mj:nth-child(1){height:112px}.mj:nth-child(2){height:84px}.mj:nth-child(3){height:98px}.mj:nth-child(4){height:72px}
+/* 第三层：头号糖 */
+.hero{position:relative;margin:40px 24px 0;padding:16px 16px 16px 72px;background:#d6d9d7;border-radius:8px;min-height:96px}
+.hero .cube{position:absolute;left:12px;top:16px;width:48px;height:48px;background:#b3b7b4;border-radius:6px}
+.hero .k{font-size:11px;color:#777}
+.hero p{font-size:20px;font-weight:800;color:#333;line-height:1.35;margin-top:4px}
+.hero .m{font-size:11px;color:#888;margin-top:8px}
+/* 第四层：糖盒里的方糖 */
+.box{margin:32px 24px 0}
+.sub{font-size:13px;color:#888;margin-top:4px}
+.cubes{margin-top:16px}
+.cb{display:flex;gap:12px;align-items:flex-start;padding:10px 0}
+.cb i{flex:none;width:22px;height:22px;border-radius:4px;background:#c6c9c7;margin-top:2px}
+.cb .t{flex:1;font-size:15px;line-height:1.5;color:#444}
+.cb .t em{font-style:normal;font-weight:800;color:#333}
+.cb .d{flex:none;font-size:11px;color:#999;margin-top:4px;text-align:right;line-height:1.3}
+.cb .pd{display:inline-block;width:7px;height:7px;border-radius:50%;background:#888;margin-left:4px;vertical-align:middle}
+.cb.lt .t{font-size:13px;color:#777}
+.pg{margin:16px 24px 0;display:flex;gap:16px;justify-content:center;font-size:13px;color:#888}.pg b{color:#333}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;width:calc(min(100%,412px) - 32px);height:62px;border-radius:31px;background:#d8dbd9;z-index:20;display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#777}
+.pearl{position:fixed;left:50%;bottom:8px;width:calc(min(100%,412px) - 48px);height:40px;transform:translateX(-50%);z-index:19;background:radial-gradient(circle at 10% 50%,#aaa 8px,transparent 9px),radial-gradient(circle at 30% 70%,#aaa 8px,transparent 9px),radial-gradient(circle at 55% 40%,#aaa 8px,transparent 9px),radial-gradient(circle at 78% 65%,#aaa 8px,transparent 9px),radial-gradient(circle at 92% 45%,#aaa 8px,transparent 9px)}
+</style>
+<body>
+<div class="g"></div>
+<button class="tg" onclick="document.body.classList.toggle('grid')">网格</button>
+<div class="app">
+ <section class="shop">
+  <div class="wall"></div>
+  <div class="srch">搜</div>
+  <div class="ttl"><b>128</b><span>颗记忆</span></div>
+  <i class="lv" style="left:24px;top:80px">1 总数</i>
+  <div class="jar"><div class="cd" style="left:30px;top:180px"></div><div class="cd" style="left:72px;top:212px"></div><div class="cd" style="left:118px;top:190px"></div><div class="cd" style="left:50px;top:244px"></div><div class="cd" style="left:100px;top:250px"></div><div class="cd" style="left:146px;top:232px"></div></div>
+  <div class="tongs"></div>
+  <div class="cand">他说下周想一起去看海<small>新候选 · 夹子夹着悬在罐口</small></div>
+  <i class="lv" style="right:60px;top:130px">2 要你决定</i>
+  <div class="seal" style="right:120px;top:236px">包好</div><div class="seal" style="right:68px;top:236px">化掉</div>
+  <div class="scale"><div class="pan"></div><div class="bd"><div><b>+12</b><i>本月称重</i></div></div></div>
+  <div class="cal">12<br>月</div>
+  <div class="counter"><div class="tp"></div><div class="fr"></div><div class="sh"></div></div>
+ </section>
+ <p class="ann">店面：后墙淡条纹，大罐站在柜台上靠右出屏；候选是一颗方糖被糖夹夹着悬在罐口，下面两枚圆章——包好就松夹掉进罐子。柜台左边一台秤写本月 +12，秤旁小台历。还有候选时，罐口永远是全页最显眼的地方。</p>
+
+ <section class="shelf">
+  <h2>按种类</h2>
+  <div class="row"><div class="mj on"><b>65</b><span>经历</span></div><div class="mj"><b>31</b><span>习惯</span></div><div class="mj"><b>23</b><span>喜好</span></div><div class="mj"><b>9</b><span>约定</span></div></div>
+  <i class="lv" style="right:24px;top:6px">3 分类和数量</i>
+ </section>
+ <p class="ann" style="margin-top:24px">后墙搁板上四只小罐＝四种记忆，罐子高矮跟颗数走，数字写在罐身；点一只就只看这种（选中加粗边）。这里按种类分，不按日子分，跟聊天页不一样。</p>
+
+ <div class="hero"><i class="cube"></i><div class="k">经历 · 最重要的一颗</div><p>第一次叫你的小名</p><div class="m">12/05 周五 · 来自那天的聊天</div></div>
+ <i class="lv" style="position:relative;left:24px;top:-104px">4 头号</i>
+ <p class="ann">这一种里最重要的一颗单独摆出来，大字，一颗大方糖压在左边。</p>
+
+ <section class="box">
+  <h2>糖盒</h2><div class="sub">经历 · 共 65 颗</div>
+  <div class="cubes" id="cs"></div>
+ </section>
+ <p class="ann">5 其余的一颗颗小纸包方糖排在糖盒里：糖纸上一句话，日期小字靠右；有关键词的字加粗，待复核后面小圆点；一个月以前的变浅变小（越旧越轻）。一页 8 颗。</p>
+ <div class="pg">‹　<b>1</b>　2　3　…　9　›</div>
+</div>
+<div class="pearl"></div>
+<div class="nav"><span>今天</span><span><b>记忆</b></span><span>聊天</span><span>人格</span><span>设置</span></div>
+<script>
+const D=[['他说下周想一起去看海，要带上那只<em>旧相机</em>。','12/09',1],['下雨夜他会多发几条消息，因为<em>怕打雷</em>。','12/07'],['加班到很晚那天，他陪着聊到两点。','11/20'],['冬天想学<em>滑雪</em>，但怕摔。','11/28',1],['一起看完了那部老电影，结尾他哭了。','11/14'],['养过一只叫团子的猫。','11/02',0,1],['第一次视频，背景是他的书架。','10/21',0,1],['说起小时候住在海边。','10/09',0,1]];
+document.getElementById('cs').innerHTML=D.map(d=>`<div class="cb${d[3]?' lt':''}"><i></i><div class="t">${d[0]}${d[2]?'<span class="pd"></span>':''}</div><div class="d">${d[1]}</div></div>`).join('');
+</script>
+</body></html>
