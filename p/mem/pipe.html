@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>挤奶油 · 画糖道</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#e9ecea;font-family:system-ui,"PingFang SC","Noto Sans SC",sans-serif;color:#444;overscroll-behavior:none}
+.app{position:relative;width:min(100%,412px);margin:0 auto;height:100%;background:#f4f5f4;overflow:hidden;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;left:16px;right:16px;top:14px;font-size:13px;color:#888;pointer-events:none}
+.tip b{display:block;font-size:22px;color:#333;margin-bottom:4px}
+.bar{position:absolute;left:12px;right:12px;bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#dfe2e0;border-radius:16px;padding:8px}
+.bar button{flex:1;min-width:64px;height:40px;border:0;border-radius:10px;background:#f4f5f4;font:600 14px system-ui;color:#444}
+.bar button.on{background:#666;color:#fff}
+.bar label{flex-basis:100%;display:flex;align-items:center;gap:8px;font-size:12px;color:#666;padding:0 4px}
+.bar input{flex:1}
+.out{position:absolute;left:12px;right:12px;bottom:130px;max-height:30%;overflow:auto;background:#fff;border-radius:10px;padding:8px;font:11px/1.4 monospace;display:none;word-break:break-all}
+</style>
+<body><div class="app" id="app">
+<canvas id="cv"></canvas>
+<div class="tip" id="tip"><b>挤奶油</b>手指按住往下拖，一笔挤出糖道；松手后记忆自动排上去</div>
+<pre class="out" id="out"></pre>
+<div class="bar">
+ <button id="mDraw" class="on">挤</button><button id="mMove">挪字</button><button id="undo">撤销</button><button id="clr">清空</button><button id="exp">发给Miso</button>
+ <label>粗细 <input id="bw" type="range" min="20" max="140" value="90"><span id="bwv">90</span></label>
+</div>
+</div>
+<script>
+const D=[['12/09 经历','一起看完了那部老电影，结尾他哭了',17],['12/07 习惯','下雨夜会多发几条消息，因为怕打雷',17],['12/05 经历','第一次叫你的小名',15],['11/28 喜好','冬天想学滑雪，但怕摔',15],['11/20 经历','加班到很晚，陪着聊到两点',15],['11/14 约定','说好明年春天一起去看樱花',13],['11/02 经历','养过一只叫团子的猫',13],['10/21 经历','第一次视频，背景是他的书架',13]];
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),app=document.getElementById('app');
+let strokes=[],cur=null,mode='draw',labels=[],drag=null,BW=90,dpr=devicePixelRatio||1;
+function size(){cv.width=app.clientWidth*dpr;cv.height=app.clientHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);render()}
+function smooth(p){if(p.length<3)return p;const o=[p[0]];for(let i=1;i<p.length-1;i++)o.push([(p[i-1][0]+p[i][0]*2+p[i+1][0])/4,(p[i-1][1]+p[i][1]*2+p[i+1][1])/4]);o.push(p[p.length-1]);return o}
+function path(p){ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length-1;i++){const mx=(p[i][0]+p[i+1][0])/2,my=(p[i][1]+p[i+1][1])/2;ctx.quadraticCurveTo(p[i][0],p[i][1],mx,my)}ctx.lineTo(p[p.length-1][0],p[p.length-1][1])}
+function cream(s){const p=smooth(smooth(s.p));if(p.length<2)return;ctx.lineCap=ctx.lineJoin='round';
+ ctx.save();ctx.translate(0,7);path(p);ctx.strokeStyle='#c4c7c5';ctx.lineWidth=s.w;ctx.stroke();ctx.restore();
+ path(p);ctx.strokeStyle='#dcdfdd';ctx.lineWidth=s.w;ctx.stroke();
+ ctx.save();ctx.translate(-s.w*.12,-s.w*.22);path(p);ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=s.w*.18;ctx.stroke();ctx.restore()}
+function place(){labels=[];const all=strokes.flatMap(s=>smooth(smooth(s.p)));if(all.length<2)return;
+ // 沿整条线等距取点，取「横着走」的地方放字
+ const L=[0];for(let i=1;i<all.length;i++)L.push(L[i-1]+Math.hypot(all[i][0]-all[i-1][0],all[i][1]-all[i-1][1]));
+ const tot=L[L.length-1],n=D.length;
+ for(let k=0;k<n;k++){const t=tot*(k+.5)/n;let i=L.findIndex(v=>v>=t);if(i<0)i=all.length-1;labels.push({x:all[i][0],y:all[i][1],d:D[k]})}}
+function render(){ctx.clearRect(0,0,cv.width,cv.height);strokes.forEach(cream);if(cur)cream(cur);
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ labels.forEach(l=>{const[dt,tx,fs]=l.d;ctx.font=`${fs>15?700:400} ${fs}px system-ui`;
+  const max=Math.max(110,BW*2.2);let line='',ly=l.y+fs*.35;const out=[];for(const ch of tx){if(ctx.measureText(line+ch).width>max){out.push(line);line=ch}else line+=ch}out.push(line);
+  const ww=Math.max(...out.map(t=>ctx.measureText(t).width))/2+10,W=app.clientWidth;l.x=Math.min(W-ww,Math.max(ww,l.x));
+  ctx.fillStyle='#888';ctx.font='11px system-ui';ctx.fillText(dt,l.x,l.y-fs*.9);ctx.fillStyle='#333';ctx.font=`${fs>15?700:400} ${fs}px system-ui`;out.forEach((s,i)=>ctx.fillText(s,l.x,ly+i*fs*1.3))})}
+function pos(e){const r=app.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+app.addEventListener('pointerdown',e=>{if(e.target.closest('.bar'))return;const p=pos(e);
+ if(mode=='move'){drag=labels.find(l=>Math.hypot(l.x-p[0],l.y-p[1])<40);return}
+ cur={w:BW,p:[p]};document.getElementById('tip').style.opacity=.35;app.setPointerCapture(e.pointerId)});
+app.addEventListener('pointermove',e=>{const p=pos(e);if(drag){drag.x=p[0];drag.y=p[1];render();return}
+ if(!cur)return;const q=cur.p[cur.p.length-1];if(Math.hypot(p[0]-q[0],p[1]-q[1])>4){cur.p.push(p);render()}});
+addEventListener('pointerup',()=>{if(drag){drag=null;return}if(!cur)return;if(cur.p.length>2)strokes.push(cur);cur=null;place();render()});
+const setMode=m=>{mode=m;mDraw.classList.toggle('on',m=='draw');mMove.classList.toggle('on',m=='move')};
+mDraw.onclick=()=>setMode('draw');mMove.onclick=()=>setMode('move');
+undo.onclick=()=>{strokes.pop();place();render()};clr.onclick=()=>{strokes=[];labels=[];render();tip.style.opacity=1};
+bw.oninput=()=>{BW=+bw.value;bwv.textContent=BW};
+exp.onclick=()=>{const w=app.clientWidth,h=app.clientHeight;const j=JSON.stringify({w,h,strokes:strokes.map(s=>({w:s.w,p:s.p.filter((_,i)=>i%3==0).map(q=>[Math.round(q[0]),Math.round(q[1])])})),labels:labels.map(l=>[Math.round(l.x),Math.round(l.y)])});
+ out.textContent=j;out.style.display='block';navigator.clipboard&&navigator.clipboard.writeText(j).then(()=>exp.textContent='已复制，贴给Miso').catch(()=>exp.textContent='长按下面复制')};
+addEventListener('resize',size);size();
+</script></body></html>
