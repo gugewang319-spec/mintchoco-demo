@@ -124,6 +124,9 @@ main{position:relative;padding:24px 16px 160px}
 .bub .tk{position:absolute;z-index:3;pointer-events:none}
 .bub .tk-a{right:62px;top:-13px;width:16px;height:12px;transform:rotate(-8deg)}
 .bub.mine .tk-a{right:60px;top:-16px;width:15px;height:13px}
+
+/* 爪爪描线：k酱原本用同色 #5b3a2c 外描，和爪子本体同色，线看不见、脚趾糊成一团；本体提亮一档（k酱自己的第二颗珍珠色），每块加 1.2px 淋酱描线 */
+.bub .paw path.f-ch,.bub .paw ellipse.f-ch{fill:#6b4434;stroke:var(--ch);stroke-width:1.2px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pc" x="-5%" y="-5%" width="110%" height="110%"><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="o0"/><feFlood class="fc-ch" result="oc"/><feComposite in="oc" in2="o0" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
 <div class="app">
