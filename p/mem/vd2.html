@@ -1,0 +1,137 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>记忆 · 草稿 vd2</title>
+<link rel="stylesheet" href="../mc/mc.css?v=5">
+<style>
+/* 草稿 vd1：版式照 vtb 直播套图（Cute Choco Pink lace）——顶上横幅+垂饰；格纹底带里大窗配小窗+一排胶囊；条目＝深色底板错位压浅色面板＋角上糖果徽章。元素全换本站的。 */
+.app>*:not(.drizzle):not(.lhead):not(.hang){position:relative;z-index:1}
+/* L2 远景：自己画的糖纸轮廓，深薄荷、淡、被屏幕边裁掉 */
+.far{position:fixed;z-index:0;pointer-events:none;opacity:.2}
+/* 垂饰：从淋酱下垂下来的糖 */
+.hang{position:absolute;z-index:8;transform-origin:50% 0;animation:sw 4.6s ease-in-out infinite alternate;pointer-events:none}
+.hang i{display:block;margin:0 auto;width:1.2px;background:var(--cocoa)}
+.hang img{display:block;margin-top:-4px}
+.hang:nth-of-type(2n){animation-duration:5.6s;animation-delay:-2s}
+@keyframes sw{from{rotate:-4deg}to{rotate:4deg}}
+/* 横幅 */
+.ban{display:block;position:relative;z-index:6;margin:88px auto 0;width:217px;height:37px}
+/* L3 格纹底带 */
+.band{margin-top:8px;padding:18px 14px 16px;background:
+ repeating-linear-gradient(90deg,rgba(124,196,173,.16) 0 6px,transparent 6px 22px),
+ repeating-linear-gradient(0deg,rgba(124,196,173,.16) 0 6px,transparent 6px 22px),
+ linear-gradient(90deg,rgba(255,255,255,.5) 0 1px,transparent 1px) 0 0/11px 11px,
+ rgba(227,243,236,.62);
+ border-block:5px solid var(--cream);box-shadow:0 -1.3px 0 var(--cocoa),0 1.3px 0 var(--cocoa)}
+.win-row{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.win.big{grid-column:span 4}.side{grid-column:span 2}
+/* 窗：奶白粗框 + 可可外线（双描边） */
+.win{position:relative;background:linear-gradient(var(--cream),var(--custard));border-radius:22px;box-shadow:inset 0 0 0 5px var(--cream),inset 0 0 0 6.3px var(--cocoa),0 0 0 1.3px var(--cocoa),0 10px 14px -10px rgba(150,104,70,.5)}
+.win.big{height:206px;overflow:visible}
+.win.big .jar{position:absolute;left:50%;bottom:10px;width:148px;translate:-50% 0;filter:drop-shadow(0 6px 4px rgba(150,104,70,.3))}
+.win.big .glass{display:none}
+.side{display:grid;grid-template-rows:98px 1fr;gap:10px}
+.win.cal{text-align:center;padding-top:12px}
+.win.cal i{display:block;font:var(--t4)/1 var(--f-title);font-style:normal;color:var(--mint-d)}
+.win.cal b{display:block;font:38px/1.05 var(--f-num);color:var(--choc)}
+.win.cal small{font:11px/1 var(--f-title);color:var(--cocoa)}
+.win.cnt{background:var(--ch);box-shadow:inset 0 0 0 5px var(--cream),inset 0 0 0 6.3px var(--cocoa),0 0 0 1.3px var(--cocoa),0 10px 14px -10px rgba(150,104,70,.5);color:var(--cream);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.win.cnt b{font:34px/1 var(--f-num)}
+.win.cnt span{font:13px/1 var(--f-title);opacity:.9}
+.win.cnt em{font:16px/1 var(--f-en);font-style:normal;color:var(--mint-l)}
+/* 角上徽章：贴纸白边的糖 */
+.bdg{position:absolute;z-index:3;filter:drop-shadow(0 0 0 #fff) drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(1px 3px 2px rgba(150,104,70,.3))}
+/* 胶囊一排 */
+.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.pills button{flex:1;height:32px;border-radius:999px;background:var(--ch);color:var(--cream);font:14px/1 var(--f-title);box-shadow:inset 0 0 0 3px var(--ch),inset 0 0 0 4.3px rgba(255,253,246,.55),0 0 0 1.3px var(--cocoa);display:flex;align-items:center;justify-content:center;gap:6px}
+.pills button.on{background:var(--mint);box-shadow:inset 0 0 0 3px var(--mint),inset 0 0 0 4.3px rgba(255,253,246,.7),0 0 0 1.3px var(--mint-d)}
+.pills button i{width:7px;height:7px;border-radius:50%;background:var(--pink)}
+/* 月份横幅 */
+.mon{display:flex;align-items:center;gap:8px;margin:30px 0 18px 14px}
+.mon svg{flex:none}
+/* 条目：深色底板 + 错位压上的浅色面板 */
+.list{padding:0 14px 130px}
+.it{position:relative;margin:0 0 24px;padding:0 0 0 47px}
+.it .back{position:absolute;left:0;top:0;bottom:12px;width:86%;border-radius:20px;background:var(--ch);box-shadow:0 0 0 1.3px var(--cocoa),0 10px 14px -10px rgba(150,104,70,.55)}
+.it.m .back{background:var(--mint-d)}
+.it .dt{position:absolute;left:0;top:18px;width:47px;text-align:center;color:var(--cream);font:22px/1 var(--f-num)}
+.it .dt small{display:block;font:11px/1.4 var(--f-title);opacity:.85;margin-bottom:2px}
+.it .front{position:relative;margin-top:12px;border-radius:18px;background:linear-gradient(var(--cream),var(--custard));box-shadow:inset 0 0 0 4px var(--cream),inset 0 0 0 5.3px var(--cocoa),0 0 0 1.3px var(--cocoa),0 8px 12px -8px rgba(150,104,70,.45);padding:22px 18px 16px}
+.it .kd{position:absolute;left:16px;top:-12px;background:var(--mint-l);color:var(--mint-d);font:12px/1 var(--f-title);padding:6px 12px 5px;border-radius:999px;box-shadow:0 0 0 1.3px var(--mint-d)}
+.it .kd b{font-weight:400;color:var(--cocoa);margin-left:6px}
+.it h3{font:var(--t4)/1.35 var(--f-title);color:var(--ch);margin-bottom:6px}
+.it p{font:13px/1.65 var(--f-body);color:var(--choc)}
+.it .bdg{right:2px;top:-4px;width:42px;rotate:16deg}.it:nth-child(3n+2) .bdg{right:auto;left:-10px;top:auto;bottom:4px;width:38px;rotate:-24deg}.it:nth-child(3n) .bdg{right:28%;top:-16px;width:34px;rotate:-6deg}
+.it.imp .front::after{content:"";position:absolute;right:16px;bottom:-8px;width:22px;height:22px;background:url(bit3.png) center/contain no-repeat}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;background:url(noise.png) 0 0/128px 128px}
+
+/* vd2：底子回到「在奶茶杯里」——薄荷到奶茶的渐变、上浮气泡、杯底珍珠、飘落糖粒、珍珠搜索钮 */
+.vp{background-color:#e7f4ee!important;background-image:radial-gradient(120% 40% at 20% 0%,rgba(255,255,255,.8),rgba(255,255,255,0) 60%),linear-gradient(180deg,#e8f6f0 0%,#e3f2ea 30%,#e9ecdf 52%,#eadfcf 70%,#ddc6ad 88%,#cfb193 100%)!important}
+.tea{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.tea .bb{position:absolute;left:0;top:0;border-radius:50%;border:1.3px solid rgba(255,255,255,.95);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9) 0 18%,rgba(255,255,255,.12) 32%)}
+.pearls{position:fixed;left:-4%;right:-4%;bottom:-6px;z-index:0;pointer-events:none;transform-origin:50% 100%}
+.pearls img{width:100%;display:block}
+.sugar{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%}
+.pearlbtn{width:44px!important;height:44px!important;border-radius:50%!important;background:radial-gradient(circle at 34% 28%,#b98a6c 0 9%,#6a4130 30%,#3b2219 78%)!important;border:1.3px solid #2e1a12!important;box-shadow:inset -3px -4px 6px rgba(0,0,0,.25),0 8px 14px -10px rgba(46,26,18,.7)!important;transform-origin:50% 80%}
+.pearlbtn svg{stroke:#fff3e2!important;color:#fff3e2}
+</style></head><body>
+<div class="grain" aria-hidden="true"></div>
+<div class="vp">
+<div class="tea" id="tea"></div>
+<div class="pearls" id="pearls"><img src="pearls.png" alt=""></div>
+<canvas class="sugar" id="sugar"></canvas>
+<svg class="far" style="right:-120px;top:300px;width:330px;rotate:-24deg" viewBox="0 0 330 140" aria-hidden="true"><g fill="none" stroke="#2f7d64" stroke-width="3" stroke-linejoin="round"><ellipse cx="165" cy="70" rx="78" ry="52"/><path d="M90 52 30 14l14 56-14 56 60-38M240 52l60-38-14 56 14 56-60-38"/><path d="M120 32c10 26 10 50 0 76M150 20c10 30 10 70 0 100M180 20c10 30 10 70 0 100M210 32c10 26 10 50 0 76"/></g></svg>
+<svg class="far" style="left:-90px;top:620px;width:240px;rotate:30deg" viewBox="0 0 330 140" aria-hidden="true"><g fill="none" stroke="#2f7d64" stroke-width="3" stroke-linejoin="round"><ellipse cx="165" cy="70" rx="78" ry="52"/><path d="M90 52 30 14l14 56-14 56 60-38M240 52l60-38-14 56 14 56-60-38"/></g></svg>
+<div class="app" id="app">
+<img class="drizzle" src="../mc/img/drizzle.png" alt="">
+<div class="hang" style="left:calc(50% - 100px);top:124px"><i style="height:30px"></i><img src="cy-mint.png" alt="" style="width:40px;rotate:84deg"></div>
+<div class="hang" style="left:calc(50% + 86px);top:124px"><i style="height:16px"></i><img src="bit3.png" alt="" style="width:22px"></div>
+<svg class="ban" viewBox="0 0 236 40" aria-hidden="true"><path d="M18 6H218L206 20 218 34H18L30 20Z" fill="#fffdf6" stroke="#8a5c46" stroke-width="1.3" stroke-linejoin="round"/><path d="M34 10H202M34 30H202" stroke="#c4e8da" stroke-width="2"/><text x="118" y="26" text-anchor="middle" font-family="Script,cursive" font-size="17" fill="#5b3a2c">sweet little memories</text></svg>
+<section class="band">
+ <div class="win-row">
+  <div class="win big"><img class="jar" src="jar.png" alt="糖罐"><img class="bdg" src="cy-cream.png" alt="" style="left:-14px;top:-12px;width:54px;rotate:-20deg"></div>
+  <div class="side">
+   <div class="win cal"><i>12月</i><b>10</b><small>星期四</small></div>
+   <div class="win cnt"><em>sweets</em><b>128</b><span>颗记忆</span><img class="bdg" src="bit1.png" alt="" style="right:-10px;top:-12px;width:30px;rotate:24deg"></div>
+  </div>
+ </div>
+ <div class="pills"><button class="on"><i></i>全部</button><button>11月</button><button>10月</button></div>
+</section>
+<div class="list" id="list"></div>
+</div></div>
+<script src="../ui.js?v=68"></script>
+<script src="../mc/mc.js?v=3"></script>
+<script>
+document.getElementById('app').prepend(MC.head({title:'记忆',en:'memory',right:[{label:'搜索',icon:'search'}]}));
+MC.nav('记忆');
+const MEMS=[
+['经历','关系','一起去了新开的甜品店','她点了薄荷巧克力芭菲，说比想象中好吃。走的时候还回头看了一眼橱窗，说下次要试那个开心果的。','11.08',0],
+['经历','茶茶','那本书的结局','看完了那本书，结局让她难过了好久。她问我，如果是我会怎么写。我说我会让他们在最后一页重新遇见。','11.05',0],
+['偏好','茶茶','冬天的热可可','冬天怕冷，最喜欢热热的可可配棉花糖。','11.02',0],
+['约定','关系','吵架了不隔夜','不管多生气，睡前一定要说晚安。','10.31',1],
+['经历','关系','万圣节的故事','给她讲了一个吓人的故事，她假装不怕，其实把被子拉到了下巴。','10.29',0],
+['自述','叶铎','第一次叫我名字','我说过，会一直记得她第一次叫我名字的那天。','10.20',1],
+['事实','茶茶','窗台上的薄荷','宿舍窗台上养了一盆薄荷，叶子长得很快。','10.12',0]];
+const MN={11:'November',10:'October'},CY=['cy-mint.png','cy-cocoa.png','cy-cream.png'];
+const ribbon=(mo)=>`<div class="mon"><svg width="170" height="38" viewBox="0 0 170 38"><path d="M2 4H160L150 19 160 34H2Z" fill="#7cc4ad" stroke="#3f9a80" stroke-width="1.3" stroke-linejoin="round"/><path d="M2 8.5H153M2 29.5H153" stroke="#fffdf6" stroke-width="1.4" opacity=".7"/><text x="14" y="26" font-family="BalooX,ZK" font-size="20" fill="#fffdf6">${mo}</text><text x="${mo>9?42:32}" y="25" font-family="ZK" font-size="15" fill="#fffdf6">月</text><text x="${mo>9?64:54}" y="25" font-family="Script,cursive" font-size="16" fill="#4a3027" opacity=".75">${MN[mo]}</text></svg></div>`;
+let cur=0,h='',k=0;
+MEMS.forEach(m=>{const [mo,d]=m[4].split('.').map(Number);if(mo!==cur){cur=mo;h+=ribbon(mo)}
+ h+=`<article class="it${k%2?' m':''}${m[5]?' imp':''}"><div class="back"></div><div class="dt"><small>${mo}月</small>${d}</div>
+ <div class="front"><span class="kd">${m[0]}<b>${m[1]}</b></span><h3>${m[2]}</h3><p>${m[3]}</p></div>
+ <img class="bdg" src="${CY[k%3]}" alt=""></article>`;k++});
+document.getElementById('list').innerHTML=h;
+/* 珍珠搜索钮 */
+{const b=[...document.querySelectorAll('.lhead button,header button')].find(x=>/搜索/.test(x.getAttribute('aria-label')||x.textContent));if(b){b.classList.add('pearlbtn');b.addEventListener('pointerdown',()=>b.animate([{transform:'scale(1)'},{transform:'scale(1.1,.86)'},{transform:'scale(.95,1.06)'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'}))}}
+/* 奶茶：上浮气泡、珍珠轻晃、糖粒飘落（照原记忆页） */
+const RM=matchMedia('(prefers-reduced-motion: reduce)'),tier=(navigator.deviceMemory&&navigator.deviceMemory<=4)?1:0;
+const TEA=document.getElementById('tea'),PE=document.getElementById('pearls'),cb=[];
+for(let i=0;i<(tier?6:14);i++){const b=document.createElement('i');b.className='bb';const z=5+Math.random()*7;b.style.width=b.style.height=z+'px';TEA.appendChild(b);cb.push({el:b,x:.04+Math.random()*.92,sp:.05+Math.random()*.05,ph:Math.random(),w:3+Math.random()*4,per:1.4+Math.random()*1.6})}
+const cv=document.getElementById('sugar'),cx=cv.getContext('2d');let W,H,dpr;
+const ims=['bit2.png','bit3.png','bit6.png'].map(x=>{const im=new Image();im.src=x;return im});
+const P=[];for(let i=0;i<(tier?4:8);i++)P.push({x:Math.random(),y:Math.random(),v:.012+Math.random()*.018,r:Math.random()*6.28,vr:(Math.random()-.5)*1.2,s:8+Math.random()*7,im:ims[i%ims.length],sw:Math.random()*6.28});
+function fit(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr}addEventListener('resize',fit);fit();
+let last=performance.now(),t0=last;
+(function f(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000,on=!RM.matches,ch=TEA.clientHeight,cw=TEA.clientWidth;
+ for(const b of cb){const y=on?((t*b.sp+b.ph)%.62):.3;b.el.style.transform=`translate(${(cw*b.x+(on?Math.sin(t*6.283/b.per)*b.w:0)).toFixed(1)}px,${(ch*(.98-y)).toFixed(1)}px)`;b.el.style.opacity=Math.min(1,(.62-y)*8).toFixed(2)}
+ if(on)PE.style.transform=`translateY(${(Math.sin(t*6.283/6.5)*2).toFixed(1)}px) scaleY(${(1+Math.sin(t*6.283/4.3+1)*.012).toFixed(3)})`;
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+ if(on)for(const p of P){p.y+=p.v*dt;p.r+=p.vr*dt;p.sw+=dt;if(p.y>1.05){p.y=-.05;p.x=Math.random()}if(!p.im.naturalWidth)continue;const r=p.im.naturalHeight/p.im.naturalWidth;cx.save();cx.translate(p.x*W+Math.sin(p.sw)*8,p.y*H);cx.rotate(p.r);cx.globalAlpha=.85;cx.drawImage(p.im,-p.s/2,-p.s*r/2,p.s,p.s*r);cx.restore()}
+ requestAnimationFrame(f)})(last);
+
+</script></body></html>
