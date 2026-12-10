@@ -41,7 +41,7 @@ h2 small{font-size:var(--t5);color:var(--cocoa);margin-left:6px}
 .cc .mo p{position:absolute;left:0;right:0;top:22px;margin:0;display:flex;justify-content:center;align-items:center;gap:8px;font:var(--t4)/1.4 var(--f-title);color:#24443a}
 .cc .mo .tag{color:#24443a;background:rgba(36,68,58,.12)}
 /* 6 小装饰：耳朵、腮红、珍珠、薄荷叶和巧克力块 */
-.cc .ear{position:absolute;top:0;width:80px;height:48px;z-index:0;transform-origin:50% 100%;filter:url(#pc)}
+.cc .ear{position:absolute;top:-24px;width:80px;height:32px;z-index:7;pointer-events:none;transform-origin:50% 100%}
 .cc .ear.l{left:0}.cc .ear.r{right:0;transform:scaleX(-1)}
 .cc .bl{position:absolute;z-index:3;bottom:40px;width:60px;height:24px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,150,165,.55),rgba(240,150,165,0))}
 .cc .pl{position:absolute;z-index:5;bottom:16px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a57658 0 14%,#4b2c1f 60%);box-shadow:0 0 0 2px #3b241b,0 2px 3px -1px rgba(47,110,88,.3);animation:bob var(--p,2.8s) ease-in-out infinite;animation-delay:var(--d,0s)}
@@ -110,16 +110,16 @@ h2 small{font-size:var(--t5);color:var(--cocoa);margin-left:6px}
 <p class="note">按下：整块往下一压、耳朵往后贴；松手 Duang 弹回再进聊天室。<br>有新话：耳朵隔一会儿抖两下，左耳尖亮一颗薄荷点。<br>今天还没聊：酱只淋薄薄一层，珍珠沉着不动，写一句他最后说的话。</p>
 </div>
 <script>
-const EAR='<path d="M2 60L9 50L22 12Q27 0 38 5L98 30L100 60Z" fill="#5b3a2c"/><path d="M24 16L33 8L56 22L36 28Z" fill="rgba(240,150,165,.45)"/><path d="M27 14L36 9L70 26L40 30Z" fill="rgba(255,226,206,.14)"/>';
+const EAR='<path d="M14 40Q9 32 13 24L22 8Q27 0 36 3L74 20Q88 26 100 28V40Z" fill="#5b3a2c"/><path d="M14 40Q9 32 13 24L22 8Q27 0 36 3L74 20Q88 26 100 28" fill="none" stroke="#4a3027" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 16L33 8L56 20L36 26Z" fill="rgba(240,150,165,.45)"/><path d="M27 14L36 9L66 24L40 28Z" fill="rgba(255,226,206,.14)"/>';
 const DARK='M0 0H380V104C380 112 371 113 369 104C367 94 369 70 364 58C360 49 352 45 340 44C320 42 300 40 290 41C276 43 272 46 270 54C268 64 266 70 260 70C254 70 252 62 251 54C250 46 244 42 232 42C210 42 190 40 176 43C166 45 164 50 163 56C162 62 160 66 155 66C150 66 148 60 147 55C146 48 140 42 128 41C100 39 80 41 60 40C40 39 24 42 18 50C12 58 13 76 9 84C6 90 0 89 0 82Z';
 const SHORT='M0 0H380V30C380 38 372 40 360 40C300 42 240 40 200 42C190 43 188 48 186 52C184 56 180 56 178 52C176 46 172 42 160 42C100 40 40 42 14 40C4 40 0 38 0 32Z';
 function card(o={}){
  const q=o.quiet;
  return `<button class="cc ${o.cls||''}" aria-label="进今天的聊天">
- <svg class="ear l" data-l="6" viewBox="0 0 100 60" aria-hidden="true">${EAR}</svg><svg class="ear r" data-l="6" viewBox="0 0 100 60" aria-hidden="true">${EAR}</svg>
- <i class="dot" data-l="6"></i>
+<i class="dot" data-l="6"></i>
  <div class="slab">
-  <i class="sh" data-l="1"></i><i class="edge" data-l="2"></i><i class="face" data-l="3"></i><i class="seeds" data-l="3"></i><i class="gloss" data-l="1"></i>
+ <svg class="ear l" data-l="6" viewBox="0 0 100 40" aria-hidden="true">${EAR}</svg><svg class="ear r" data-l="6" viewBox="0 0 100 40" aria-hidden="true">${EAR}</svg>
+   <i class="sh" data-l="1"></i><i class="edge" data-l="2"></i><i class="face" data-l="3"></i><i class="seeds" data-l="3"></i><i class="gloss" data-l="1"></i>
   <svg class="drip" data-l="4" viewBox="0 0 380 140" preserveAspectRatio="none" aria-hidden="true"><rect width="380" height="32" fill="#5b3a2c"/>
    <g class="milk long" transform="translate(0,34)"><path fill="#8a5c46" d="M0 0H380V70C380 80 374 84 372 76C370 66 368 56 360 52C340 48 320 50 306 48C298 47 296 52 294 60C292 68 286 70 284 62C282 52 278 46 266 46C240 44 200 44 120 46C110 46 106 52 104 60C102 68 96 68 95 60C94 50 88 46 76 46C50 44 30 46 22 54C16 60 14 70 10 74C6 78 0 76 0 70Z"/></g>
    <g class="long" transform="translate(0,28)"><path fill="#5b3a2c" d="${DARK}"/><ellipse cx="373" cy="102" rx="1.6" ry="3" fill="rgba(255,236,220,.35)"/><ellipse cx="4" cy="80" rx="1.6" ry="3" fill="rgba(255,236,220,.3)"/><ellipse cx="260" cy="62" rx="2.5" ry="4" fill="rgba(255,236,220,.4)"/><ellipse cx="155" cy="58" rx="2" ry="3.5" fill="rgba(255,236,220,.4)"/></g>
