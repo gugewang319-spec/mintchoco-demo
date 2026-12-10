@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>记忆 · 奶油糖道 灰稿</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>记忆 · 软冰淇淋糖道 灰稿</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#e9ecea;font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;color:#555}
@@ -37,7 +37,7 @@ svg.chute{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overfl
 .mon{position:absolute;z-index:3;font-size:28px;font-weight:800;color:#c7cac8;line-height:1}
 .c.big,.c.mid,.c.sm{border-radius:7px;background:#c3c6c4;box-shadow:0 4px 0 #a9adaa}
 .c.big{width:56px;height:48px}.c.mid{width:44px;height:38px}.c.sm{width:34px;height:30px}
-.nt{position:absolute;z-index:4;transform:translateY(-100%)}
+.nt{position:absolute;z-index:4}
 .nt i{display:block;font-style:normal;font-size:11px;color:#888}
 .nt p{font-size:15px;line-height:1.4;color:#444}
 .nt.big p{font-size:17px;font-weight:700;color:#333}.nt.sm p{font-size:13px;color:#777}
@@ -75,7 +75,7 @@ svg.chute{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overfl
 <script>
 const W=document.getElementById('w'),sv=document.getElementById('sv');
 const D=[
- ['big','12/09 经历','一起看完了那部老电影，结尾他哭了','12月'],
+ ['big','12/09 经历','一起看完了那部老电影，结尾他哭了',''],
  ['big','12/07 习惯','下雨夜会多发几条消息，因为怕打雷',''],
  ['mid','12/05 经历','第一次叫你的小名',''],
  ['mid','11/28 喜好','冬天想学滑雪，但怕摔','11月'],
@@ -84,32 +84,29 @@ const D=[
  ['sm','11/02 经历','养过一只叫团子的猫',''],
  ['sm','10/21 经历','第一次视频，背景是他的书架','10月'],
 ];
-// 奶油一圈圈：每层一条横向长线，两端圆转弯；越往下越宽（照茶茶手稿）
-const SP=[0.13,0.11,0.08,0.06,0.04,0.02,0,0]; // 每层左右留白占宽比例（上窄下宽）
-const GAP=[150,150,140,130,118,110,104,100];
-const ys=[];
+// 懒羊羊头那种软冰淇淋：一圈圈胖奶油条挨着叠，拐弯是圆鼓包，上窄下宽，顶上一个小尖卷；字写在奶油条上
+const IN=[0.10,0.07,0.05,0.03,0.015,0,0,0];
+const G=112,BW=100;const ys=[];
 function draw(){
- const w=W.clientWidth;let y=480,h='',p='';ys.length=0;
- const runs=D.map((d,i)=>{const m=w*SP[i];const r={y,xl:m+24,xr:w-m-24,dir:i%2?1:-1};y+=GAP[i];return r});
- // 起点：候选糖下方，先接到第一层右端
- const r0=runs[0];p=`M${w-66},400 C${w-66},${r0.y} ${r0.xr+30},${r0.y} ${r0.xr},${r0.y}`;
+ const w=W.clientWidth,M=BW/2-8,R=G/2;let y=500,h='',p='';ys.length=0;
+ const runs=D.map((d,i)=>{const ins=w*IN[i];const o={y,xl:M+ins+R,xr:w-M-ins-R,dir:i%2?1:-1};y+=G;return o});
+ const r0=runs[0],tx=r0.xr-6;
+ // 尖卷：从候选下方一个小钩落到第一圈
+ p=`M${tx+8},${r0.y-G*0.95} C${tx+40},${r0.y-G*0.8} ${tx+R*1.3},${r0.y} ${tx},${r0.y} L${r0.xr},${r0.y}`;
  runs.forEach((r,i)=>{
-  const from=r.dir<0?r.xr:r.xl, to=r.dir<0?r.xl:r.xr;
+  const to=r.dir<0?r.xl:r.xr;
   p+=` L${to},${r.y}`;
   const n=runs[i+1];
-  if(n){const k=(n.y-r.y)*0.62, nx=r.dir<0?n.xl:n.xr, ox=Math.max(18,Math.min(w-18,r.dir<0?Math.min(to,nx)-k:Math.max(to,nx)+k));
-   p+=` C${ox},${r.y} ${ox},${n.y} ${nx},${n.y}`;}
-  const d=D[i],cw=d[0]=='big'?56:d[0]=='mid'?44:34;
-  const cx=r.dir<0?r.xr-cw-4:r.xl+4;
-  h+=`<div class="c ${d[0]}" style="position:absolute;z-index:4;left:${cx}px;top:${r.y-cw*0.5}px"></div>`;
-  h+=`<div class="nt ${d[0]}" style="left:${r.xl}px;width:${(r.xr-r.xl)*0.78}px;top:${r.y-24}px;${r.dir<0?'transform:translate(calc('+((r.xr-r.xl)*0.22)+'px),-100%);padding-right:'+(cw+12)+'px;text-align:right':'padding-left:'+(cw+12)+'px'}"><i>${d[1]}</i><p>${d[2]}</p></div>`;
-  if(d[3]){const L=r.dir<0;h+=`<div class="mon" style="${L?'left':'right'}:${L?r.xl:w-r.xr}px;top:${r.y-58}px">${d[3]}</div>`;}
+  if(n){const nx=r.dir<0?n.xl:n.xr,bx=r.dir<0?Math.min(to,nx)-R*1.33:Math.max(to,nx)+R*1.33;p+=` C${bx},${r.y} ${bx},${n.y} ${nx},${n.y}`;}
+  const d=D[i];
+  const x0=Math.max(18,r.xl-R*0.55),x1=Math.min(w-18,r.xr+R*0.55);
+  h+=`<div class="nt ${d[0]}" style="left:${x0}px;width:${x1-x0}px;top:${r.y}px;transform:translateY(-50%);text-align:${r.dir<0?'right':'left'}"><i>${d[1]}</i><p>${d[2]}</p></div>`;
+  if(d[3]&&i>0){const pr=runs[i-1],L=pr.dir<0;h+=`<div class="mon" style="${L?'left':'right'}:8px;top:${pr.y+G/2-14}px">${d[3]}</div>`;}
   ys.push(r.y);
  });
  const last=runs[runs.length-1],lt=last.dir<0?last.xl:last.xr;
- const jy=y+40;
- p+=` C${w/2},${last.y} ${w/2},${last.y} ${w/2},${jy}`;
- // 罐子位置跟着最后一层
+ const jy=y+10;
+ p+=` C${lt+(last.dir<0?-R:R)},${last.y} ${w/2},${last.y+G*0.3} ${w/2},${jy}`;
  document.querySelector('.jar').style.top=jy+'px';
  document.querySelector('.stand').style.top=(jy+250)+'px';
  document.querySelector('.cal').style.top=(jy+194)+'px';
@@ -117,7 +114,7 @@ function draw(){
  W.style.height=(jy+420)+'px';
  document.getElementById('nodes').innerHTML=h;
  sv.setAttribute('viewBox',`0 0 ${w} ${jy+420}`);
- sv.innerHTML=`<path d="${p}" fill="none" stroke="#dcdfdd" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>`;
+ sv.innerHTML=`<path d="${p}" fill="none" stroke="#c4c7c5" stroke-width="${BW}" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,7)"/><path d="${p}" fill="none" stroke="#dcdfdd" stroke-width="${BW}" stroke-linecap="round" stroke-linejoin="round"/>`;
  document.querySelectorAll('.lv').forEach(e=>{if(e.textContent.startsWith('3'))e.style.top=jy+'px';if(e.textContent.startsWith('4'))e.style.top=(jy+310)+'px'});
 }
 draw();addEventListener('resize',draw);
