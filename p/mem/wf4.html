@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>记忆 · 冰淇淋轮廓 灰稿</title>
+<link rel="stylesheet" href="../mc/mc.css?v=3">
+<style>
+/* 灰稿：场景只用灰块；页顶、底栏、圆章、按钮、间距、字号、圆角全部来自 mc.css / mc.js */
+.vp{background:#eef0ef!important;background-image:none!important}
+.world{position:relative;height:1680px}
+svg.sc{position:absolute;left:0;top:0;width:100%;z-index:1;overflow:visible}
+.lb{position:absolute;z-index:9;font:700 10px/16px system-ui;color:#fff;background:#e0336a;border-radius:3px;padding:0 var(--s1);white-space:nowrap}
+.grid{position:fixed;top:0;bottom:0;left:50%;translate:-50% 0;width:min(100%,412px);pointer-events:none;z-index:50;display:none;background:repeating-linear-gradient(0deg,rgba(255,0,80,.07) 0 1px,transparent 1px var(--s2))}
+.grid::before,.grid::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:rgba(255,0,80,.35)}.grid::before{left:var(--s6)}.grid::after{right:var(--s6)}
+body.gon .grid{display:block}
+.gbtn{position:fixed;bottom:110px;left:max(var(--s6),calc(50% - 182px));z-index:60;font:11px system-ui;color:#e0336a;background:#fff;border:1px solid #e0336a;border-radius:4px;padding:4px 8px}
+/* 球：候选 */
+.cand{position:absolute;left:0;right:0;top:176px;z-index:3;text-align:center;padding:0 var(--s12)}
+.cand small{display:block;font:var(--t5)/1.4 var(--f-body);color:#888}
+.cand p{font:var(--t2)/1.35 var(--f-title);color:#333;margin-top:var(--s2)}
+.cand .acts{justify-content:center;gap:var(--s4);margin-top:var(--s4)}
+.wk{position:absolute;left:0;right:0;z-index:3;text-align:center;padding:0 var(--s12)}
+.wk i{display:block;font:var(--t5)/1.4 var(--f-num);font-style:normal;color:#888}
+.wk p{font:var(--t4)/1.45 var(--f-body);color:#444}
+/* 筒：越往下越窄越旧 */
+.rw2{position:absolute;z-index:3;text-align:center;left:50%;translate:-50% 0}
+.rw2 i{display:block;font:var(--t5)/1.3 var(--f-num);font-style:normal;color:#888}
+.rw2 p{font:var(--t4)/1.4 var(--f-body);color:#444;}
+.rw2.s p{font-size:var(--t5);color:#777}
+.mon{position:absolute;left:0;right:0;z-index:2;text-align:center;font:var(--t3)/1 var(--f-num);color:#aaa}
+/* 罐 */
+.jar{position:absolute;left:50%;translate:-50% 0;width:232px;height:236px;z-index:2;border-radius:var(--r5) var(--r5) var(--r4) var(--r4);background:#d3d6d4;display:grid;place-items:center;text-align:center}
+.jar::before{content:"";position:absolute;left:26%;right:26%;top:-20px;height:24px;border-radius:var(--r1);background:#bfc3c0}
+.jar b{display:block;font:72px/1 var(--f-num);color:#333}
+.jar span{font:var(--t5)/1.4 var(--f-body);color:#666}
+.desk{position:absolute;left:0;right:0;height:20px;background:#c9ccca;z-index:1}.desk::after{content:"";position:absolute;left:0;right:0;top:20px;height:32px;background:#b5b9b6}
+.cal{position:absolute;width:44px;height:56px;border-radius:var(--r1);background:#bfc3c0;z-index:3;display:grid;place-items:center;text-align:center;font:var(--t5)/1.2 var(--f-num);color:#444}
+.more{position:absolute;left:50%;translate:-50% 0;z-index:4;white-space:nowrap}
+</style></head><body>
+<div class="grid"></div><button class="gbtn" onclick="document.body.classList.toggle('gon')">网格</button>
+<div class="vp"><div class="app" id="app">
+<div class="world" id="w"><svg class="sc" id="sv" height="1800"></svg><div id="ly"></div></div>
+</div></div>
+<script src="../ui.js?v=68"></script>
+<script src="../mc/mc.js?v=3"></script>
+<script>
+document.getElementById('app').prepend(MC.head({title:'记忆',en:'memory',right:[{icon:'search',label:'搜索'}]}));
+MC.nav('记忆');
+const W=document.getElementById('w'),sv=document.getElementById('sv'),ly=document.getElementById('ly');
+const WEEK=[['12/09 经历','一起看完了那部老电影，结尾他哭了'],['12/07 习惯','下雨夜会多发几条消息，因为怕打雷']];
+const OLD=[['12','12/05 经历','第一次叫你的小名'],['','12/02 喜好','热可可要加一点盐'],['11','11/28 喜好','冬天想学滑雪，但怕摔'],['','11/20 经历','加班到很晚，陪着聊到两点'],['','11/14 约定','说好明年春天一起去看樱花'],['10','11/02 经历','养过一只叫团子的猫']];
+function draw(){
+ const w=W.clientWidth,cx=w/2;
+ const sTop=140,sBot=528,cTop=524,tip=1210,cHalf=(w-40)/2;
+ const half=y=>Math.max(0,cHalf*(tip-y)/(tip-cTop));
+ // 球：平顶意式冰淇淋，下沿一圈软波浪压在筒口
+ const L=16,R=w-16,lip=sBot;
+ let wave='';const n=7,st=(R-L)/n;for(let i=0;i<n;i++){const x0=R-i*st,x1=x0-st;wave+=` Q${x0-st/2},${lip+26} ${x1},${lip}`}
+ const scoop=`M${L},${lip} C${L-4},${sTop+30} ${L+24},${sTop} ${cx},${sTop} C${R-24},${sTop} ${R+4},${sTop+30} ${R},${lip}${wave} Z`;
+ const cone=`M${cx-cHalf},${cTop} L${cx+cHalf},${cTop} L${cx},${tip} Z`;
+ sv.setAttribute('viewBox',`0 0 ${w} 1800`);sv.setAttribute('width',w);
+ sv.innerHTML=`<path d="${cone}" fill="#c9ccca"/><path d="${cone}" fill="none" stroke="#b5b9b6" stroke-width="2"/>
+ <path d="${scoop}" fill="#dcdfdd"/><path d="${scoop}" fill="none" stroke="#c3c6c4" stroke-width="2"/>`;
+ let h='';
+ h+=`<div class="cand"><small>新来的一颗 · 还没包</small><p>他说下周想一起去看海</p><div class="acts">${MC.seal('化','MELT','berry','化掉')}${MC.seal('包','WRAP','mint big','包好')}</div></div>`;
+ h+=`<i class="lb" style="left:24px;top:150px">1 最显眼：待你决定</i>`;
+ WEEK.forEach((d,i)=>{h+=`<div class="wk" style="top:${380+i*64}px"><i>${d[0]}</i><p>${d[1]}</p></div>`});
+ h+=`<i class="lb" style="left:24px;top:360px">2 本周</i>`;
+ let rows='';
+ OLD.forEach(d=>{if(d[0])rows+=`<div class="mon" data-g="40">${d[0]}月</div>`;rows+=`<div class="rw2" data-g="20"><i>${d[1]}</i><p>${d[2]}</p></div>`});
+ h+=rows;
+ h+=`<i class="lb" style="left:24px;top:548px">3 越往下越旧越窄</i>`;
+ const jt=1250;
+ h+=`<div class="jar" style="top:${jt}px"><div><b>128</b><span>颗都掉进罐子里</span></div></div>`;
+ h+=`<i class="lb" style="left:24px;top:${jt}px">4 终点：总数</i>`;
+ h+=`<div class="desk" style="top:${jt+236}px"></div><div class="cal" style="left:${cx+100}px;top:${jt+180}px">12<br>月</div>`;
+ h+=`<button class="go more" style="top:${jt+272}px">翻罐子找更早的</button>`;
+ h+=`<i class="lb" style="left:24px;top:${jt+280}px">5 下一步</i>`;
+ ly.innerHTML=h;
+ let y=568;ly.querySelectorAll('.mon,.rw2').forEach(e=>{if(e.classList.contains('rw2')){const wd=Math.max(128,half(y+40)*2-24);e.style.width=wd+'px';if(y>900)e.classList.add('s')}e.style.top=y+'px';y+=e.offsetHeight+(+e.dataset.g)});
+}
+draw();addEventListener('resize',draw);
+</script></body></html>
