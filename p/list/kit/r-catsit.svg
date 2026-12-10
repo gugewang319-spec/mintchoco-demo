@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset=".2" stop-color="#fffdf6"/><stop offset="1" stop-color="#ead9c4"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a5040"/><stop offset="1" stop-color="#5b3a2c"/></linearGradient>
+<clipPath id="h"><path d="M18 36C16 26 18 18 20 8C24 10 28 13 32 16C37 15 43 15 48 16C52 13 56 10 60 8C62 18 64 26 62 36C60 48 50 52 40 52C30 52 20 48 18 36Z"/></clipPath>
+</defs>
+<g fill="#5b3a2c" opacity=".16" transform="translate(0 3)"><path d="M14 74C10 52 22 44 40 44C58 44 70 52 66 74Z"/><path d="M18 36C16 26 18 18 20 8C24 10 28 13 32 16C37 15 43 15 48 16C52 13 56 10 60 8C62 18 64 26 62 36C60 48 50 52 40 52C30 52 20 48 18 36Z"/></g>
+<path d="M62 68C74 68 76 56 70 52" fill="none" stroke="#5b3a2c" stroke-width="6.4" stroke-linecap="round"/>
+<path d="M62 68C74 68 76 56 70 52" fill="none" stroke="#ead9c4" stroke-width="3.6" stroke-linecap="round"/>
+<path d="M14 74C10 52 22 44 40 44C58 44 70 52 66 74Z" fill="url(#g)" stroke="#5b3a2c" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M19 70C17 56 26 49 40 49" fill="none" stroke="#8a5c46" stroke-width=".8" opacity=".35" stroke-linecap="round"/>
+<ellipse cx="32" cy="73" rx="6" ry="4" fill="#fffdf6" stroke="#5b3a2c" stroke-width="1.6"/>
+<ellipse cx="48" cy="73" rx="6" ry="4" fill="#fffdf6" stroke="#5b3a2c" stroke-width="1.6"/>
+<path d="M18 36C16 26 18 18 20 8C24 10 28 13 32 16C37 15 43 15 48 16C52 13 56 10 60 8C62 18 64 26 62 36C60 48 50 52 40 52C30 52 20 48 18 36Z" fill="url(#g)"/>
+<g clip-path="url(#h)"><path d="M0 0H80V20C76 20 75 26 72 26S68 21 64 21C60 21 60 30 56 30S52 22 48 22H34C30 22 30 28 26 28S22 21 18 21C14 21 14 25 10 25S4 20 0 20Z" fill="url(#c)"/><circle cx="25" cy="15" r="1.6" fill="#fffdf6" opacity=".8"/></g>
+<path d="M18 36C16 26 18 18 20 8C24 10 28 13 32 16C37 15 43 15 48 16C52 13 56 10 60 8C62 18 64 26 62 36C60 48 50 52 40 52C30 52 20 48 18 36Z" fill="none" stroke="#5b3a2c" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M30 37q3-3.4 6 0M44 37q3-3.4 6 0" fill="none" stroke="#5b3a2c" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M37 42q1.5 2 3 0q1.5 2 3 0" fill="none" stroke="#5b3a2c" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="27" cy="42" rx="3.4" ry="2.2" fill="#f096a5" opacity=".7"/><ellipse cx="53" cy="42" rx="3.4" ry="2.2" fill="#f096a5" opacity=".7"/>
+</svg>

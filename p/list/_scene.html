@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><style>
+@font-face{font-family:ZK;src:url(../../p/tok/zk.ttf)}
+@font-face{font-family:BalooX;src:url(../../p/hlt/baloo800.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:412px;background:repeating-linear-gradient(90deg,#d7eee5 0,#d7eee5 18px,#edf8f3 18px,#edf8f3 36px);font-family:ZK;color:#5b3a2c;padding:24px 16px 32px}
+h1{font-size:22px}h1 small{display:block;font-size:13px;color:#8a5c46;margin-top:4px}
+h2{font-size:17px;margin:24px 0 8px;display:flex;gap:8px;align-items:center}
+h2 b{font:13px/24px BalooX;width:24px;height:24px;border-radius:50%;background:#3f9a80;color:#fffdf6;text-align:center}
+.card{background:#fffdf6;border-radius:16px;padding:12px;box-shadow:0 0 0 1.6px #5b3a2c,0 3px 0 rgba(91,58,44,.16);font-size:13px;line-height:1.6}
+.scene{font-size:15px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:#c4e8da;border-radius:12px;padding:0 8px;color:#24443a}
+.chips span.c{background:#5b3a2c;color:#fffdf6}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td{padding:4px 4px;vertical-align:top}td:first-child{width:64px;color:#3f9a80}
+tr.sep td:first-child{color:#8a5c46}
+.k{font-size:13px;margin:8px 0 4px}
+img{width:100%;display:block;border-radius:12px}
+.pick{margin-top:8px}.pick div{margin-top:4px}
+.ok{color:#3f9a80}.bad{color:#b4504a}
+</style>
+<h1>从杯沿看下去的一杯奶茶<small>主题：薄荷巧克力奶茶 · 组件：聊天气泡</small></h1>
+<h2><b>1</b>场景和元素</h2>
+<div class="card"><div class="scene">猫猫趴在杯沿，往杯里看：上面淋着巧克力，中间奶冻和薄荷果冻一块块浮着，奶盖起泡，珍珠沉在杯底。</div>
+<div class="chips"><span class="c">巧克力淋酱</span><span>奶盖泡</span><span>奶冻块</span><span>薄荷果冻</span><span class="c">珍珠</span><span class="c">可可豆</span><span>薄荷叶</span><span>杯套签条</span></div></div>
+<h2><b>2</b>一致 / 拉开</h2>
+<div class="card"><div class="k">跟杯子一致（照抄不打折）</div><table>
+<tr><td>形状</td><td>圆钝无尖角；圆角 24，里圈 20</td></tr>
+<tr><td>线</td><td>#5b3a2c 1.6 圆头，全站一种粗细</td></tr>
+<tr><td>材质</td><td>平涂卡通：同色渐变+一个奶白点</td></tr>
+<tr><td>手作感</td><td>奶茶店做的：淋、挤、插签</td></tr>
+<tr><td>字</td><td>ZK 粗圆，和圆角同性格</td></tr>
+<tr><td>色相</td><td>薄荷+巧克力，奶盖做底，粉只点腮红</td></tr>
+</table><div class="k">跟背景拉开（狠拉两项）</div><table>
+<tr class="sep"><td>明度 ★</td><td>背景中亮；气泡要么更亮（奶白），要么更深（#7cc4ad）</td></tr>
+<tr class="sep"><td>边缘 ★</td><td>背景糊、带薄雾；气泡边永远清楚</td></tr>
+<tr class="sep"><td>饱和度</td><td>背景淡薄荷；深薄荷 #3f9a80 只给 UI</td></tr>
+<tr class="sep"><td>细节</td><td>背景有线稿和珍珠堆；气泡只留一小片底纹</td></tr>
+<tr class="sep"><td>动效</td><td>UI 160ms 干脆；背景慢慢呼吸</td></tr>
+</table></div>
+<h2><b>3</b>加了哪三样</h2>
+<div class="card"><img src="../../crop-c2.png"><div class="pick">
+<div>· 淋酱猫耳，他的右上角：他=奶冻，被淋上巧克力才是「他那块」，离字最远。</div>
+<div>· 奶盖泡，我的右上角：我=果冻，顶上冒奶泡，和他对角，不挡字。</div>
+<div>· 奶盖波浪底边：一块奶冻的底，给气泡重量。</div>
+<div>· 删了他左下的可可豆：没理由，还贴着字。</div>
+</div></div>
+<h2><b>4</b>自查（彩 / 去色 / 模糊）</h2>
+<div class="card"><img src="../../chk-3b.png">
+<div class="pick">
+<div class="ok">① 去色：我的气泡原来和背景一样灰，已把果冻调深一档，现在分得开。</div>
+<div class="bad">① 去色：「本周」签条还和背景一样灰，太融了。</div>
+<div class="bad">② 模糊：探头猫在底栏上成一团黑，像贴纸；358 宽还压住字。</div>
+<div class="bad">③ 裁开比形状：淋酱猫耳没线、没高光，和别的物件不是一套做法。</div>
+<div class="ok">④ 放大比材质：气泡里外两圈线、波浪底边，和杯套签条同一套。</div>
+<div>⑤ 动效：还没加，最后统一做。</div>
+</div></div>
+<img src="../../c358.png" style="margin-top:8px;box-shadow:0 0 0 1.6px #5b3a2c"><div style="font-size:12px;text-align:center;margin-top:4px">358 宽：探头猫压字</div>

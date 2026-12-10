@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><style>
+@font-face{font-family:ZK;src:url(../../p/tok/zk.ttf)}
+@font-face{font-family:Script;src:url(../../p/hlt/script.ttf)}
+@font-face{font-family:BalooX;src:url(../../p/hlt/baloo800.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:412px;background:repeating-linear-gradient(90deg,#d7eee5 0,#d7eee5 18px,#edf8f3 18px,#edf8f3 36px);font-family:ZK;color:#5b3a2c;padding:24px 16px 32px}
+h1{font-size:24px;margin-bottom:4px}
+.sub{font-size:14px;color:#8a5c46;margin-bottom:16px}
+.st{display:flex;align-items:center;gap:8px;font-size:16px;margin:20px 0 4px}
+.st b{font:14px/24px BalooX;width:24px;height:24px;border-radius:50%;background:#5b3a2c;color:#fffdf6;text-align:center;flex:none}
+.st span{font-size:13px;color:#8a5c46}
+svg{display:block;overflow:visible}
+.pal{display:flex;gap:8px;align-items:center;font-size:12px;margin-top:4px}
+.pal i{width:40px;height:24px;border-radius:8px;box-shadow:0 0 0 1.6px #5b3a2c;display:block}
+.pal div{text-align:center}
+</style>
+<h1>一个框怎么变精致</h1>
+<div class="sub">拆的是你选的杯套签条，一层一层往上叠</div>
+<div id="out"></div>
+<script>
+const INK='#5b3a2c',P='#fffdf6';
+const T=['光秃秃的框','底色：奶白往右渐变到薄荷','底纹：只铺右半边，往左淡出','底边：同色深一档的波浪','描边：外一圈粗，里一圈细淡','出框：名牌签斜插，一角露出去','小物件：叶子+吸管，只放一个角'];
+const N=['','同一个色相，三档就够','文字那边留干净','压住底，框就有重量','像杯套车线','框就活了','多了就乱'];
+function f(n){
+ const W=380,x0=4,x1=372,t=28,h=60,id='k'+n;
+ let s=`<svg width="${W}" height="104"><defs>
+ <linearGradient id="f${id}" x1="0" x2="1"><stop offset=".3" stop-color="${P}"/><stop offset="1" stop-color="#c4e8da"/></linearGradient>
+ <linearGradient id="m${id}" x1="0" x2="1"><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+ <mask id="q${id}"><rect width="${W}" height="104" fill="url(#m${id})"/></mask>
+ <pattern id="d${id}" width="20" height="16" patternUnits="userSpaceOnUse" patternTransform="translate(0 ${t+2})"><rect x="1.5" y="1.5" width="17" height="13" rx="3" fill="#9fd6c3" opacity=".6"/><path d="M4 12.5V4.5H16" fill="none" stroke="#fff" stroke-width="1" opacity=".6"/></pattern>
+ <linearGradient id="b${id}" y2="1" x2="0"><stop offset="0" stop-color="#7cc4ad"/><stop offset="1" stop-color="#3f9a80"/></linearGradient>
+ <linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9e6d4"/><stop offset="1" stop-color="#5aa98f"/></linearGradient>
+ <pattern id="s${id}" width="8" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><rect width="8" height="10" fill="${P}"/><rect width="8" height="5" fill="#7cc4ad"/></pattern>
+ <clipPath id="c${id}"><rect x="${x0}" y="${t}" width="${x1-x0}" height="${h}" rx="16"/></clipPath></defs>`;
+ if(n>=1) s+=`<rect x="${x0}" y="${t+3}" width="${x1-x0}" height="${h}" rx="16" fill="${INK}" opacity=".16"/>`;
+ s+=`<rect x="${x0}" y="${t}" width="${x1-x0}" height="${h}" rx="16" fill="${n>=1?`url(#f${id})`:'#fff'}"/>`;
+ s+=`<g clip-path="url(#c${id})">`;
+ if(n>=2) s+=`<rect x="0" y="${t}" width="${W}" height="${h}" fill="url(#d${id})" mask="url(#q${id})"/>`;
+ if(n>=3){let w=`M0 ${t+h}V${t+h-7}`;for(let x=0;x<W;x+=16)w+=`q4 -4 8 0t8 0`;s+=`<path d="${w}V${t+h}Z" fill="#3f9a80" opacity=".3"/>`}
+ s+=`</g>`;
+ s+=`<rect x="${x0}" y="${t}" width="${x1-x0}" height="${h}" rx="16" fill="none" stroke="${n>=4?INK:'#c9c9c9'}" stroke-width="${n>=4?1.6:1}"/>`;
+ if(n>=4) s+=`<rect x="${x0+5}" y="${t+5}" width="${x1-x0-10}" height="${h-10}" rx="12" fill="none" stroke="#8a5c46" stroke-width=".8" opacity=".35" stroke-dasharray="${n>=4?'0':''}"/>`;
+ if(n>=5){const tx=24,tw=112;s+=`<path d="M${tx} ${t-10}H${tx+tw}l-6 10 6 10H${tx}Z" fill="url(#b${id})" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><text x="${tx+12}" y="${t+5}" font-family="Script" font-size="15" fill="${P}">Mint Choco</text>`}
+ if(n>=6){s+=`<g transform="translate(${x1-40} ${t-2}) rotate(16)"><rect x="-4" y="-30" width="8" height="40" rx="2" fill="url(#s${id})" stroke="${INK}" stroke-width="1.6"/></g>`;
+  s+=`<g transform="translate(${x1-22} ${t-6}) scale(1)"><path d="M3 4C-8 4-13-4-12-12C-3-12 4-6 3 4Z" fill="url(#g${id})" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="M7-2C9-12 17-16 25-14C24-6 17 0 7-2Z" fill="url(#g${id})" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/></g>`}
+ s+=`<text x="28" y="${t+h/2+6}" font-family="ZK" font-size="16" fill="${INK}">要是真下雪，我去楼下给你堆小猫</text></svg>`;
+ return `<div class="st"><b>${n}</b>${T[n]} <span>${N[n]}</span></div>`+s;
+}
+let o='';for(let i=0;i<7;i++)o+=f(i);
+o+=`<div class="st"><b>★</b>颜色怎么变 <span>一个框只取一个色相的三档</span></div><div class="pal">
+<div><i style="background:#fffdf6"></i>底 奶白</div><div><i style="background:#c4e8da"></i>浅 渐变尾</div><div><i style="background:#9fd6c3"></i>中 底纹</div><div><i style="background:#3f9a80"></i>深 底边/名牌</div><div><i style="background:#5b3a2c"></i>线 黑巧</div></div>`;
+document.getElementById('out').innerHTML=o;
+</script>
