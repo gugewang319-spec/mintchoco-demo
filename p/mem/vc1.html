@@ -2,17 +2,17 @@
 <link rel="stylesheet" href="../mc/mc.css?v=5">
 <style>
 /* 草稿 vc1：罐子大、靠左；记忆卡大小错开压着罐子。卡＝奶冻底＋奶油裱花边＋淡薄荷格子＋巧克力吊牌写日期，粉只点小爱心 */
-.stage{position:relative;height:430px}
-.jar{position:absolute;left:-34px;top:92px;width:236px;z-index:1;filter:drop-shadow(0 14px 14px rgba(47,110,88,.24))}
+.stage{position:relative;height:346px}
+.jar{position:absolute;left:-14px;bottom:-2px;width:196px;z-index:1;filter:drop-shadow(0 14px 14px rgba(47,110,88,.24))}
 /* 罐颈吊牌：总颗数写在罐子上 */
-.jtag{position:absolute;left:30px;top:196px;z-index:2;transform-origin:50% -18px;rotate:-8deg;animation:sw 5s ease-in-out infinite}
+.jtag{position:absolute;left:34px;top:196px;z-index:2;transform-origin:50% -18px;rotate:-8deg;animation:sw 5s ease-in-out infinite}
 .jtag::before{content:"";position:absolute;left:50%;top:-20px;height:22px;border-left:1.2px solid var(--cocoa)}
 .jtag b{display:block;background:var(--ch);color:var(--cream);font:var(--t3)/1 var(--f-num);padding:8px 12px 6px;border-radius:10px 10px 12px 12px;text-align:center;border:var(--line) solid var(--ch)}
 .jtag b small{display:block;font:11px/1.2 var(--f-title);opacity:.85;margin-top:2px}
 .jtag b::after{content:"";position:absolute;left:50%;top:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--cream)}
 @keyframes sw{50%{rotate:-3deg}}
 /* 罐脚小台历 */
-.cal{position:absolute;left:18px;top:352px;z-index:3;width:54px;rotate:-6deg;background:var(--cream);border:var(--line) solid var(--cocoa);border-radius:8px;text-align:center;overflow:hidden}
+.cal{position:absolute;left:116px;bottom:-1px;z-index:3;width:46px;rotate:-4deg;background:var(--cream);border:var(--line) solid var(--cocoa);border-radius:8px;text-align:center;overflow:hidden}
 .cal i{display:block;background:var(--mint);color:var(--cream);font:11px/18px var(--f-title);font-style:normal;border-bottom:var(--line) solid var(--cocoa)}
 .cal b{display:block;font:22px/30px var(--f-num);color:var(--choc)}
 /* 页名下的花体小标 */
@@ -29,33 +29,47 @@
 /* 巧克力吊牌：挂在卡顶，写日期 */
 .mc .dt{position:absolute;top:-14px;left:12px;z-index:3;background:var(--cocoa);color:var(--cream);font:13px/1 var(--f-num);padding:7px 10px 6px 18px;border-radius:6px 10px 10px 6px;white-space:nowrap}
 .mc .dt::before{content:"";position:absolute;left:6px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--cream)}
-.mc .dt::after{content:"";position:absolute;left:8px;top:-14px;width:18px;height:18px;border:1.2px solid var(--cocoa);border-color:var(--cocoa) transparent transparent var(--cocoa);border-radius:50% 0 0 0;rotate:30deg}
 .mc .ht{position:absolute;z-index:3;width:22px;height:22px}
 .mc.big{width:224px}.mc.mid{width:198px}.mc.sm{width:168px}
 /* 顶部两张压着罐子 */
 .stage .mc{position:absolute;z-index:4}
-.stage .a{right:16px;top:140px;width:208px}
-.stage .b{right:16px;top:330px;width:208px}
+.stage .a{right:22px;bottom:-1px;width:min(168px,46%)}
 /* 往下：月份丝带 + 错落排 */
-.mon{position:relative;margin:24px 0 24px 16px;display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--cream);font:var(--t3)/1 var(--f-title);padding:8px 20px 8px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%)}
+.mon{position:relative;margin:28px 0 28px 16px;display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--cream);font:var(--t3)/1 var(--f-title);padding:8px 20px 8px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%)}
 .mon b{font:var(--t2)/1 var(--f-num)}
 .mon em{font:18px/1 var(--f-en);font-style:normal;color:var(--choc);opacity:.7;margin-left:4px}
-.flow{display:grid;grid-template-columns:1fr 1fr;gap:32px 24px;align-items:start;padding:8px 23px 8px}
-.flow .mc{width:auto}
+.flow .row+.shelf{margin-bottom:44px}
 .flow .mc .in{padding:28px 12px 14px}
 #list{padding-bottom:120px}
 .mc.imp .dt{background:var(--mint-d)}
+
+/* L2 远景线稿（固定，深薄荷 .2–.3） */
+.far{position:fixed;z-index:0;pointer-events:none}
+/* L3 展柜背板（固定，半透明奶白往下渐隐，顶上可可收边线） */
+.cab{position:absolute;left:0;right:0;top:112px;height:2000px;z-index:0;pointer-events:none;
+ background:repeating-linear-gradient(90deg,transparent 0 51px,rgba(138,92,70,.10) 51px 52px),linear-gradient(rgba(252,250,244,.32),rgba(252,250,244,.18));
+ -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.cab::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--ch);border-block:1.2px solid var(--cocoa);opacity:.85}
+.app>*:not(.drizzle):not(.cab):not(.lhead){position:relative;z-index:1}
+/* 隔板：物件都站在上面 */
+.shelf{position:relative;height:12px;margin:0 6px;background:linear-gradient(var(--cocoa) 0 3px,var(--ch) 3px);border:1.2px solid var(--ch);border-radius:3px;box-shadow:0 10px 12px -8px rgba(47,110,88,.45)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;align-items:end;padding:0 22px}
+.row .mc{width:auto;margin-bottom:-1px}
+/* L6 前景：预先模糊好的糖 */
+.fg{position:fixed;z-index:30;pointer-events:none;opacity:.9}
 .grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .23 0 0 0 0 .17 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 </style></head><body>
-<div class="grain" aria-hidden="true"></div><div class="vp"><div class="app" id="app">
-<img class="drizzle" src="../mc/img/drizzle.png" alt="">
+<div class="grain" aria-hidden="true"></div><div class="vp"><img class="far" src="../set/f-flourish.svg" style="left:-90px;top:150px;width:330px;rotate:-12deg;opacity:.22" alt=""><img class="far" src="../set/f-sprig.svg" style="right:-130px;top:460px;width:320px;rotate:-70deg;opacity:.24" alt=""><div class="app" id="app">
+<img class="drizzle" src="../mc/img/drizzle.png" alt=""><div class="cab" aria-hidden="true"></div>
 <div class="stage" id="stage">
  <img class="jar" src="jar.png" alt="糖罐">
  <div class="jtag"><b>128<small>颗</small></b></div>
  <div class="cal" aria-label="12月10日"><i>12月</i><b>10</b></div>
 </div>
+<div class="shelf"></div>
 <div id="list"></div>
 </div></div>
+<img class="fg" src="fb-mint.png" style="left:-38px;bottom:82px;width:96px;rotate:18deg;opacity:.75" alt="">
 <script src="../ui.js?v=68"></script>
 <script src="../mc/mc.js?v=3"></script>
 <script>
@@ -78,7 +92,7 @@ function frame(w,h,id){const W=w+14,H=h+14,r=6,m=7,R=18;let d='';
  return `<svg class="fr" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>
  <pattern id="g${id}" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="none"/><path d="M14 0V14M0 14H14" stroke="#c4e8da" stroke-width="1"/></pattern>
  <linearGradient id="c${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#f6ead8"/></linearGradient>
- <filter id="s${id}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#2f6e58" flood-opacity=".24"/></filter></defs>
+ <filter id="s${id}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#2f6e58" flood-opacity=".18"/></filter></defs>
  <g filter="url(#s${id})"><g fill="#fffdf6" stroke="#8a5c46" stroke-width="1.3">${dots}</g>
  <g fill="#fffdf6">${dots}</g>
  <rect x="${m}" y="${m}" width="${w}" height="${h}" rx="${R}" fill="url(#c${id})" stroke="#8a5c46" stroke-width="1.3"/></g>
@@ -96,8 +110,8 @@ function card(m,size){const e=document.createElement('article');e.className='mc 
 function dress(e){const id=e.dataset.id,w=e.offsetWidth,h=e.offsetHeight;e.insertAdjacentHTML('afterbegin',frame(w,h,id))}
 const st=document.getElementById('stage'),L=document.getElementById('list');
 const A=card(MEMS[0],'mid');A.classList.add('a');st.appendChild(A);
-const B=card(MEMS[1],'sm');B.classList.add('b');st.appendChild(B);
-const MN={11:'November',10:'October'};let cur=0,F;
-MEMS.slice(2).forEach(m=>{const mo=+m[4].split('.')[0];if(mo!==cur){cur=mo;L.insertAdjacentHTML('beforeend',`<div class="mon"><b>${mo}</b>月<em>${MN[mo]}</em></div>`);F=document.createElement('div');F.className='flow';L.appendChild(F)}F.appendChild(card(m,''))});
-requestAnimationFrame(()=>{B.style.top=(A.offsetTop+A.offsetHeight+32)+'px';st.style.height=(A.offsetTop+A.offsetHeight+32+B.offsetHeight+8)+'px';document.querySelectorAll('.mc').forEach(dress)});
+const MN={11:'November',10:'October'};let cur=0,F,R;
+MEMS.slice(1).forEach(m=>{const mo=+m[4].split('.')[0];if(mo!==cur){cur=mo;L.insertAdjacentHTML('beforeend',`<div class="mon"><b>${mo}</b>月<em>${MN[mo]}</em></div>`);F=document.createElement('div');F.className='flow';L.appendChild(F);R=null}
+ if(!R||R.children.length==2){R=document.createElement('div');R.className='row';F.appendChild(R);const sh=document.createElement('div');sh.className='shelf';F.appendChild(sh)}R.appendChild(card(m,''))});
+requestAnimationFrame(()=>{document.querySelectorAll('.mc').forEach(dress);const c=document.querySelector('.cab');c.style.height=(document.getElementById('app').scrollHeight-112)+'px'});
 </script></body></html>
