@@ -1,0 +1,129 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>记忆 · 奶油糖道 灰稿</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#e9ecea;font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;color:#555}
+.app{position:relative;width:min(100%,412px);margin:0 auto;height:100%;overflow-y:auto;overflow-x:hidden;background:#f4f5f4;scrollbar-width:none}
+.app::-webkit-scrollbar{display:none}
+.g{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);pointer-events:none;width:min(100%,412px);z-index:50;display:none;background:repeating-linear-gradient(0deg,rgba(255,0,80,.07) 0 1px,transparent 1px 8px)}
+.g::before,.g::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:rgba(255,0,80,.35)}.g::before{left:24px}.g::after{right:24px}
+body.grid .g{display:block}
+.tg{position:fixed;top:12px;right:max(24px,calc(50% - 182px));z-index:60;font-size:11px;color:#e0336a;background:#fff;border:1px solid #e0336a;border-radius:4px;padding:4px 8px}
+.lv{position:absolute;z-index:9;font:700 10px/16px system-ui;color:#fff;background:#e0336a;border-radius:3px;padding:0 4px;white-space:nowrap}
+.ann{position:absolute;z-index:9;font-size:11px;color:#e0336a;line-height:1.5}
+.world{position:relative;height:1720px}
+.srch{position:absolute;top:56px;right:24px;width:44px;height:44px;border-radius:50%;background:#dfe2e0;display:grid;place-items:center;font:700 13px system-ui;color:#777;z-index:6}
+.ttl{position:absolute;left:24px;top:56px;z-index:5}
+.ttl b{display:block;font-size:56px;line-height:1;font-weight:800;color:#333}
+.ttl span{display:block;font-size:13px;color:#888;margin-top:8px}
+svg.chute{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overflow:visible}
+/* 起点：候选 */
+.start{position:absolute;right:24px;top:150px;width:200px;z-index:5;text-align:right}
+.start .cube{margin-left:auto;width:84px;height:72px;border-radius:10px;background:#a9adaa;box-shadow:0 6px 0 #8f9390}
+.start p{margin-top:12px;font-size:20px;font-weight:800;color:#333;line-height:1.35}
+.start small{display:block;font-size:11px;color:#888;margin-top:4px}
+.start .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.seal{width:48px;height:48px;border-radius:50%;background:#bdc1be;display:grid;place-items:center;font:700 13px system-ui;color:#333}
+.seal.p{background:#8f9390;color:#fff}
+/* 节点 */
+.nd{position:absolute;z-index:4;display:flex;align-items:flex-end;gap:8px}
+.nd .c{flex:none;border-radius:7px;background:#c3c6c4;box-shadow:0 4px 0 #a9adaa}
+.nd .t{flex:1;min-width:0}
+.nd .t i{display:block;font-style:normal;font-size:11px;color:#888}
+.nd .t p{font-size:15px;line-height:1.45;color:#444}
+.nd .t{padding-bottom:2px}
+.nd.big .c{width:56px;height:48px}.nd.big .t p{font-size:17px;font-weight:700;color:#333}
+.nd.mid .c{width:44px;height:38px}
+.nd.sm .c{width:34px;height:30px}.nd.sm .t p{font-size:13px;color:#777}
+.mon{position:absolute;z-index:3;font-size:28px;font-weight:800;color:#c7cac8;line-height:1}
+.c.big,.c.mid,.c.sm{border-radius:7px;background:#c3c6c4;box-shadow:0 4px 0 #a9adaa}
+.c.big{width:56px;height:48px}.c.mid{width:44px;height:38px}.c.sm{width:34px;height:30px}
+.nt{position:absolute;z-index:4;transform:translateY(-100%)}
+.nt i{display:block;font-style:normal;font-size:11px;color:#888}
+.nt p{font-size:15px;line-height:1.4;color:#444}
+.nt.big p{font-size:17px;font-weight:700;color:#333}.nt.sm p{font-size:13px;color:#777}
+/* 终点 */
+.jar{position:absolute;left:50%;transform:translateX(-50%);top:1250px;width:240px;height:250px;background:#d3d6d4;border-radius:44px 44px 34px 34px;z-index:2;display:grid;place-items:center;text-align:center}
+.jar::before{content:"";position:absolute;left:28%;right:28%;top:-20px;height:26px;background:#bfc3c0;border-radius:8px}
+.jar b{display:block;font-size:72px;line-height:1;color:#333}
+.jar span{font-size:13px;color:#666}
+.stand{position:absolute;left:0;right:0;top:1500px;height:20px;background:#c9ccca;z-index:1}.stand::after{content:"";position:absolute;left:0;right:0;top:20px;height:30px;background:#b5b9b6}
+.cal{position:absolute;left:calc(50% + 96px);top:1444px;width:44px;height:56px;background:#bfc3c0;border-radius:6px;z-index:3;display:grid;place-items:center;font:700 13px/1.1 system-ui;color:#444;text-align:center}
+.go{position:absolute;left:50%;transform:translateX(-50%);top:1556px;z-index:5;background:#666;color:#fff;font:700 15px system-ui;border-radius:10px;padding:12px 24px;white-space:nowrap}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;width:calc(min(100%,412px) - 32px);height:62px;border-radius:31px;background:#d8dbd9;z-index:20;display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#777}
+.left{position:fixed;right:max(24px,calc(50% - 182px));bottom:92px;z-index:19;background:#cfd2d0;border-radius:14px;font-size:11px;color:#555;padding:4px 12px}
+</style>
+<body>
+<div class="g"></div>
+<button class="tg" onclick="document.body.classList.toggle('grid')">网格</button>
+<div class="app" id="app">
+<div class="world" id="w">
+ <svg class="chute" id="sv"></svg>
+ <div class="ttl"><b>记忆</b><span>新的在上，顺着奶油一圈圈往下</span></div>
+ <div class="srch">搜</div>
+ <div class="start"><div class="cube"></div><p>他说下周想一起去看海</p><small>新来的一颗 · 还没包</small><div class="acts"><div class="seal">化掉</div><div class="seal p">包好</div></div></div>
+ <i class="lv" style="right:24px;top:132px">1 起点：待你决定</i>
+ <div id="nodes"></div>
+ <div class="jar"><div><b>128</b><span>颗都在罐子里</span></div></div>
+ <i class="lv" style="left:24px;top:1250px">3 终点：罐子＝总数</i>
+ <div class="stand"></div><div class="cal">12<br>月</div>
+ <div class="go">翻罐子找更早的 →</div>
+ <i class="lv" style="left:24px;top:1560px">4 下一步</i>
+</div>
+</div>
+<div class="left" id="left">下面还有 8 颗</div>
+<div class="nav"><span>今天</span><span><b>记忆</b></span><span>聊天</span><span>人格</span><span>设置</span></div>
+<script>
+const W=document.getElementById('w'),sv=document.getElementById('sv');
+const D=[
+ ['big','12/09 经历','一起看完了那部老电影，结尾他哭了','12月'],
+ ['big','12/07 习惯','下雨夜会多发几条消息，因为怕打雷',''],
+ ['mid','12/05 经历','第一次叫你的小名',''],
+ ['mid','11/28 喜好','冬天想学滑雪，但怕摔','11月'],
+ ['mid','11/20 经历','加班到很晚，陪着聊到两点',''],
+ ['sm','11/14 约定','说好明年春天一起去看樱花',''],
+ ['sm','11/02 经历','养过一只叫团子的猫',''],
+ ['sm','10/21 经历','第一次视频，背景是他的书架','10月'],
+];
+// 奶油一圈圈：每层一条横向长线，两端圆转弯；越往下越宽（照茶茶手稿）
+const SP=[0.13,0.11,0.08,0.06,0.04,0.02,0,0]; // 每层左右留白占宽比例（上窄下宽）
+const GAP=[150,150,140,130,118,110,104,100];
+const ys=[];
+function draw(){
+ const w=W.clientWidth;let y=480,h='',p='';ys.length=0;
+ const runs=D.map((d,i)=>{const m=w*SP[i];const r={y,xl:m+24,xr:w-m-24,dir:i%2?1:-1};y+=GAP[i];return r});
+ // 起点：候选糖下方，先接到第一层右端
+ const r0=runs[0];p=`M${w-66},400 C${w-66},${r0.y} ${r0.xr+30},${r0.y} ${r0.xr},${r0.y}`;
+ runs.forEach((r,i)=>{
+  const from=r.dir<0?r.xr:r.xl, to=r.dir<0?r.xl:r.xr;
+  p+=` L${to},${r.y}`;
+  const n=runs[i+1];
+  if(n){const k=(n.y-r.y)*0.62, nx=r.dir<0?n.xl:n.xr, ox=Math.max(18,Math.min(w-18,r.dir<0?Math.min(to,nx)-k:Math.max(to,nx)+k));
+   p+=` C${ox},${r.y} ${ox},${n.y} ${nx},${n.y}`;}
+  const d=D[i],cw=d[0]=='big'?56:d[0]=='mid'?44:34;
+  const cx=r.dir<0?r.xr-cw-4:r.xl+4;
+  h+=`<div class="c ${d[0]}" style="position:absolute;z-index:4;left:${cx}px;top:${r.y-cw*0.5}px"></div>`;
+  h+=`<div class="nt ${d[0]}" style="left:${r.xl}px;width:${(r.xr-r.xl)*0.78}px;top:${r.y-24}px;${r.dir<0?'transform:translate(calc('+((r.xr-r.xl)*0.22)+'px),-100%);padding-right:'+(cw+12)+'px;text-align:right':'padding-left:'+(cw+12)+'px'}"><i>${d[1]}</i><p>${d[2]}</p></div>`;
+  if(d[3]){const L=r.dir<0;h+=`<div class="mon" style="${L?'left':'right'}:${L?r.xl:w-r.xr}px;top:${r.y-58}px">${d[3]}</div>`;}
+  ys.push(r.y);
+ });
+ const last=runs[runs.length-1],lt=last.dir<0?last.xl:last.xr;
+ const jy=y+40;
+ p+=` C${w/2},${last.y} ${w/2},${last.y} ${w/2},${jy}`;
+ // 罐子位置跟着最后一层
+ document.querySelector('.jar').style.top=jy+'px';
+ document.querySelector('.stand').style.top=(jy+250)+'px';
+ document.querySelector('.cal').style.top=(jy+194)+'px';
+ document.querySelector('.go').style.top=(jy+306)+'px';
+ W.style.height=(jy+420)+'px';
+ document.getElementById('nodes').innerHTML=h;
+ sv.setAttribute('viewBox',`0 0 ${w} ${jy+420}`);
+ sv.innerHTML=`<path d="${p}" fill="none" stroke="#dcdfdd" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>`;
+ document.querySelectorAll('.lv').forEach(e=>{if(e.textContent.startsWith('3'))e.style.top=jy+'px';if(e.textContent.startsWith('4'))e.style.top=(jy+310)+'px'});
+}
+draw();addEventListener('resize',draw);
+const app=document.getElementById('app'),left=document.getElementById('left');
+app.addEventListener('scroll',()=>{const vb=app.scrollTop+app.clientHeight;const n=ys.filter(y=>y>vb).length;left.textContent=n?`下面还有 ${n} 颗`:'到罐子了';left.style.opacity=app.scrollTop+app.clientHeight>parseInt(document.querySelector('.jar').style.top)+100?0:1});
+app.dispatchEvent(new Event('scroll'));
+</script>
+<div class="ann" style="display:none"></div>
+</body></html>
