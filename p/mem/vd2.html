@@ -116,8 +116,6 @@ MEMS.forEach(m=>{const [mo,d]=m[4].split('.').map(Number);if(mo!==cur){cur=mo;h+
  <div class="front"><span class="kd">${m[0]}<b>${m[1]}</b></span><h3>${m[2]}</h3><p>${m[3]}</p></div>
  <img class="bdg" src="${CY[k%3]}" alt=""></article>`;k++});
 document.getElementById('list').innerHTML=h;
-/* 珍珠搜索钮 */
-{const b=[...document.querySelectorAll('.lhead button,header button')].find(x=>/搜索/.test(x.getAttribute('aria-label')||x.textContent));if(b){b.classList.add('pearlbtn');b.addEventListener('pointerdown',()=>b.animate([{transform:'scale(1)'},{transform:'scale(1.1,.86)'},{transform:'scale(.95,1.06)'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'}))}}
 /* 奶茶：上浮气泡、珍珠轻晃、糖粒飘落（照原记忆页） */
 const RM=matchMedia('(prefers-reduced-motion: reduce)'),tier=(navigator.deviceMemory&&navigator.deviceMemory<=4)?1:0;
 const TEA=document.getElementById('tea'),PE=document.getElementById('pearls'),cb=[];
