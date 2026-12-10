@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>记忆页 · 候选区灰稿</title>
+<style>
+:root{--bg:#eeeeee;--f1:#e2e2e2;--f2:#cfcfcf;--f3:#b5b5b5;--ln:#8a8a8a;--tx:#444;--mk:#777}
+*{box-sizing:border-box;margin:0}
+body{background:#fafafa;font:13px/1.5 system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--tx);padding:14px 0 40px}
+h1{font-size:17px;text-align:center;margin:4px 0 2px}
+.lead{font-size:12px;color:#777;text-align:center;margin-bottom:12px}
+.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:12px;position:sticky;top:0;background:#fafafa;padding:6px 0;z-index:9}
+.tabs a{padding:4px 14px;border:1px solid #999;border-radius:14px;color:#444;text-decoration:none;font-size:13px}
+.ph{width:358px;height:622px;margin:0 auto;background:var(--bg);border:1px solid #bbb;border-radius:22px;position:relative;overflow:hidden;
+ background-image:repeating-linear-gradient(90deg,#e8e8e8 0 14px,#efefef 14px 28px)}
+.cap{width:358px;margin:10px auto 34px;font-size:12px;color:#555}
+.cap b{color:#222}
+.cap ol{padding-left:18px;margin-top:4px}
+/* 通用 */
+.lbl{position:absolute;font-size:9.5px;color:var(--mk);background:rgba(255,255,255,.75);padding:0 3px;border-radius:3px;white-space:nowrap;z-index:5}
+.slot{position:absolute;border:1.2px dashed var(--ln);border-radius:6px}
+.top{position:absolute;left:0;right:0;top:0;height:58px}
+.top .t{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:118px;height:30px;background:var(--f2);border-radius:8px}
+.top .b{position:absolute;top:14px;width:30px;height:30px;border-radius:50%;background:var(--f1);border:1px solid var(--f3)}
+.drip{position:absolute;left:0;right:0;top:0;height:16px;background:var(--f3);
+ -webkit-mask:radial-gradient(9px 9px at 50% 0,#000 98%,transparent) 0 0/26px 22px repeat-x;mask:radial-gradient(9px 9px at 50% 0,#000 98%,transparent) 0 0/26px 22px repeat-x}
+.jar{position:absolute;background:var(--f1);border:1.5px solid var(--ln);border-radius:26px 26px 34px 34px}
+.jar .lid{position:absolute;left:14%;right:14%;top:-16px;height:18px;background:var(--f2);border:1.5px solid var(--ln);border-radius:7px}
+.jar .neck{position:absolute;left:10%;right:10%;top:4px;height:10px;border-bottom:1.2px solid var(--ln)}
+.cal{position:absolute;width:46px;height:52px;background:var(--f2);border:1.2px solid var(--ln);border-radius:6px}
+.cal:before{content:"12";position:absolute;inset:14px 0 0;text-align:center;font-weight:700;font-size:16px;color:#666}
+.cal:after{content:"";position:absolute;left:0;right:0;top:0;height:11px;background:var(--f3);border-radius:5px 5px 0 0}
+.nav{position:absolute;left:12px;right:12px;bottom:10px;height:54px;background:var(--f1);border:1.5px solid var(--ln);border-radius:20px}
+.nav i{position:absolute;top:13px;width:26px;height:26px;border-radius:7px;background:var(--f3)}
+.card{position:absolute}
+.card svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.name{position:absolute;background:var(--f3);border:1.2px solid var(--ln);border-radius:6px;font-size:11px;text-align:center;color:#333}
+.line{position:absolute;height:7px;background:var(--f2);border-radius:4px}
+.seal{position:absolute;width:52px;height:52px;border-radius:50%;background:var(--f2);border:1.5px solid var(--ln);display:grid;place-items:center;font-weight:700;color:#444;font-size:15px}
+.seal.p{background:var(--f3)}
+.dots{position:absolute;display:flex;gap:5px;align-items:center}
+.dots i{display:block;border-radius:50%;background:var(--f3)}
+.candy{position:absolute;height:20px;background:var(--f2);border:1.2px solid var(--ln);border-radius:10px}
+.candy:before,.candy:after{content:"";position:absolute;top:2px;width:0;height:0;border:7px solid transparent}
+.candy:before{left:-12px;border-right-color:var(--ln)}
+.candy:after{right:-12px;border-left-color:var(--ln)}
+.sec{position:absolute;left:18px;right:18px;height:26px}
+.sec .n{position:absolute;left:50%;transform:translateX(-50%);top:0;width:110px;height:24px;background:var(--f2);border-radius:12px}
+.fold{position:absolute;left:0;right:0;font-size:10px;text-align:center;color:#999}
+</style></head><body>
+<h1>记忆页 · 候选区灰稿</h1>
+<p class="lead">只看结构和装饰层位置，颜色、画法后面再上 · 358×622</p>
+<div class="tabs"><a href="#A">A 奶冻大卡</a><a href="#B">B 罐身标签</a><a href="#C">C 罐口排队</a></div>
+
+<!-- ============ A ============ -->
+<div id="A" class="ph">
+ <div class="drip"></div>
+ <div class="top"><div class="b" style="left:14px"></div><div class="t"></div><div class="b" style="right:14px"></div></div>
+ <span class="lbl" style="left:146px;top:46px">页顶名字牌</span>
+
+ <div class="jar" style="left:117px;top:86px;width:124px;height:132px"><div class="lid"></div><div class="neck"></div></div>
+ <span class="lbl" style="left:146px;top:150px">糖罐（缩小）</span>
+ <div class="cal" style="left:256px;top:168px"></div>
+ <span class="lbl" style="left:250px;top:224px">台历</span>
+ <div class="slot" style="left:84px;top:200px;width:30px;height:22px;border-radius:50%"></div>
+ <span class="lbl" style="left:40px;top:206px">小糖散落</span>
+
+ <!-- 大卡：矩形 + 顶部鼓起 + 四角内切 -->
+ <div class="card" style="left:22px;top:250px;width:314px;height:250px">
+  <svg viewBox="0 0 314 250">
+   <path d="M18 22 Q157 -6 296 22 L296 228 Q296 250 274 250 L40 250 Q18 250 18 228 Z" fill="#dcdcdc" stroke="#8a8a8a" stroke-width="1.5"/>
+   <path d="M28 32 Q157 8 286 32 L286 222 Q286 240 268 240 L46 240 Q28 240 28 222 Z" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="3 3"/>
+   <path d="M18 22 Q157 -6 296 22 L296 40 Q270 34 262 48 Q252 36 238 46 Q226 34 210 44 Q196 30 176 42 Q160 32 146 44 Q130 32 114 44 Q98 34 84 46 Q70 34 56 46 Q42 36 18 42 Z" fill="#bdbdbd"/>
+   <path d="M18 120 L4 132 L18 144" fill="#cfcfcf" stroke="#8a8a8a"/>
+   <path d="M296 120 L310 132 L296 144" fill="#cfcfcf" stroke="#8a8a8a"/>
+  </svg>
+  <div class="name" style="left:117px;top:-10px;width:80px;height:24px;line-height:22px">类型铭牌</div>
+  <div class="slot" style="left:262px;top:30px;width:40px;height:40px;border-radius:50%"></div>
+  <span class="lbl" style="left:246px;top:72px">贴纸·计数</span>
+  <div class="slot" style="left:-4px;top:212px;width:38px;height:38px"></div>
+  <div class="slot" style="left:280px;top:212px;width:38px;height:38px"></div>
+  <span class="lbl" style="left:2px;top:196px">角花</span>
+  <span class="lbl" style="left:40px;top:44px">淋面滴酱（卡顶）</span>
+  <span class="lbl" style="left:206px;top:44px">框中框</span>
+  <div class="line" style="left:48px;top:82px;width:120px;height:9px;background:#b5b5b5"></div>
+  <span class="lbl" style="left:172px;top:80px">关于谁</span>
+  <div class="line" style="left:48px;top:106px;width:218px"></div>
+  <div class="line" style="left:48px;top:122px;width:200px"></div>
+  <div class="line" style="left:48px;top:138px;width:150px"></div>
+  <span class="lbl" style="left:120px;top:154px">候选内容（写在卡上）</span>
+  <div class="line" style="left:110px;top:176px;width:94px;height:6px;background:#e6e6e6"></div>
+  <span class="lbl" style="left:118px;top:186px">英文花体副标</span>
+  <span class="lbl" style="left:-2px;top:146px">‹ 滑</span><span class="lbl" style="left:296px;top:146px">滑 ›</span>
+ </div>
+ <div class="seal p" style="left:96px;top:478px">包</div>
+ <div class="seal" style="left:210px;top:478px">化</div>
+ <span class="lbl" style="left:150px;top:496px">压卡底</span>
+ <div class="dots" style="left:150px;top:540px"><i style="width:5px;height:5px"></i><i style="width:7px;height:7px"></i><i style="width:11px;height:11px;background:#888"></i><i style="width:7px;height:7px"></i><i style="width:5px;height:5px"></i></div>
+ <div class="nav"><i style="left:22px"></i><i style="left:88px"></i><i style="left:154px"></i><i style="left:220px"></i><i style="left:286px"></i></div>
+</div>
+<div class="cap"><b>A 奶冻大卡</b>：罐子退成配角，主角是一张和聊天列表同家族的大卡。
+<ol><li>外形用「矩形＋顶部鼓起＋左右小尖耳」，不是纯圆角方块。</li><li>四层：底面 → 框中框虚线 → 卡顶滴酱 → 铭牌/贴纸/角花。</li><li>字和计数都写在卡和贴纸身上，不放光底上。</li></ol></div>
+
+<!-- ============ B ============ -->
+<div id="B" class="ph">
+ <div class="drip"></div>
+ <div class="top"><div class="b" style="left:14px"></div><div class="t"></div><div class="b" style="right:14px"></div></div>
+
+ <div class="jar" style="left:59px;top:96px;width:240px;height:330px"><div class="lid" style="top:-20px;height:24px"></div><div class="neck" style="top:6px"></div></div>
+ <span class="lbl" style="left:150px;top:118px">大糖罐（主角）</span>
+ <div class="slot" style="left:80px;top:140px;width:198px;height:60px;border-radius:30px"></div>
+ <span class="lbl" style="left:120px;top:162px">罐里的糖·按数量堆</span>
+ <!-- 弧形标签 -->
+ <div class="card" style="left:50px;top:214px;width:258px;height:150px">
+  <svg viewBox="0 0 258 150">
+   <path d="M6 18 Q129 2 252 18 L252 132 Q129 148 6 132 Z" fill="#d2d2d2" stroke="#8a8a8a" stroke-width="1.5"/>
+   <path d="M16 26 Q129 12 242 26 L242 124 Q129 138 16 124 Z" fill="none" stroke="#9a9a9a" stroke-dasharray="3 3"/>
+   <path d="M6 60 L-8 75 L6 90" fill="#bdbdbd" stroke="#8a8a8a"/><path d="M252 60 L266 75 L252 90" fill="#bdbdbd" stroke="#8a8a8a"/>
+  </svg>
+  <div class="name" style="left:89px;top:-8px;width:80px;height:22px;line-height:20px">类型铭牌</div>
+  <div class="line" style="left:36px;top:40px;width:100px;height:9px;background:#b5b5b5"></div>
+  <div class="line" style="left:36px;top:62px;width:186px"></div>
+  <div class="line" style="left:36px;top:78px;width:170px"></div>
+  <div class="line" style="left:36px;top:94px;width:120px"></div>
+  <span class="lbl" style="left:60px;top:108px">标签顺着罐身弧度弯 · 点开放大</span>
+  <span class="lbl" style="left:-18px;top:94px">丝带尾</span>
+ </div>
+ <div class="slot" style="left:40px;top:208px;width:278px;height:12px;border-radius:6px"></div>
+ <span class="lbl" style="left:258px;top:196px">罐颈丝带</span>
+ <div class="seal p" style="left:22px;top:440px">包</div>
+ <div class="seal" style="left:284px;top:440px">化</div>
+ <span class="lbl" style="left:14px;top:494px">罐脚左</span><span class="lbl" style="left:286px;top:494px">罐脚右</span>
+ <div class="cal" style="left:236px;top:384px;width:40px;height:44px"></div>
+ <div class="dots" style="left:150px;top:448px"><i style="width:5px;height:5px"></i><i style="width:7px;height:7px"></i><i style="width:11px;height:11px;background:#888"></i><i style="width:7px;height:7px"></i><i style="width:5px;height:5px"></i></div>
+ <div class="sec" style="top:510px"><div class="n"></div></div>
+ <div class="fold" style="top:536px">↓ 记忆条目</div>
+ <div class="nav"><i style="left:22px"></i><i style="left:88px"></i><i style="left:154px"></i><i style="left:220px"></i><i style="left:286px"></i></div>
+</div>
+<div class="cap"><b>B 罐身标签</b>：罐子当主角，候选就是贴在罐身上的那张标签。
+<ol><li>标签顺罐身弧度弯，上沿压罐颈丝带，物理上「谁压着谁」说得通。</li><li>包/化站在罐脚两侧，台历挪到罐脚右后。</li><li>代价：罐子很大，首屏只看得到条目标题。</li></ol></div>
+
+<!-- ============ C ============ -->
+<div id="C" class="ph">
+ <div class="drip"></div>
+ <div class="top"><div class="b" style="left:14px"></div><div class="t"></div><div class="b" style="right:14px"></div></div>
+
+ <div class="jar" style="left:104px;top:120px;width:150px;height:150px"><div class="lid"></div><div class="neck"></div></div>
+ <div class="candy" style="left:52px;top:82px;width:40px"></div>
+ <div class="candy" style="left:156px;top:66px;width:50px;height:26px;background:#bdbdbd"></div>
+ <div class="candy" style="left:268px;top:82px;width:40px"></div>
+ <span class="lbl" style="left:46px;top:106px">候选糖</span><span class="lbl" style="left:150px;top:94px">选中·抬高放大</span><span class="lbl" style="left:262px;top:106px">候选糖</span>
+ <div class="slot" style="left:40px;top:60px;width:282px;height:52px;border-radius:26px;border-style:dotted"></div>
+ <span class="lbl" style="left:124px;top:180px">糖罐</span>
+ <div class="cal" style="left:266px;top:222px"></div>
+
+ <div class="card" style="left:22px;top:300px;width:314px;height:190px">
+  <svg viewBox="0 0 314 190">
+   <path d="M18 22 L140 22 L157 4 L174 22 L296 22 L296 172 Q296 190 278 190 L36 190 Q18 190 18 172 Z" fill="#dcdcdc" stroke="#8a8a8a" stroke-width="1.5"/>
+   <path d="M28 32 L286 32 L286 166 Q286 180 272 180 L42 180 Q28 180 28 166 Z" fill="none" stroke="#9a9a9a" stroke-dasharray="3 3"/>
+  </svg>
+  <span class="lbl" style="left:122px;top:-14px">小尖嘴指向选中的糖</span>
+  <div class="name" style="left:36px;top:12px;width:72px;height:22px;line-height:20px">类型铭牌</div>
+  <div class="line" style="left:48px;top:50px;width:120px;height:9px;background:#b5b5b5"></div>
+  <div class="line" style="left:48px;top:72px;width:218px"></div>
+  <div class="line" style="left:48px;top:88px;width:200px"></div>
+  <div class="line" style="left:48px;top:104px;width:150px"></div>
+  <div class="slot" style="left:262px;top:6px;width:42px;height:42px;border-radius:50%"></div>
+  <span class="lbl" style="left:248px;top:50px">贴纸</span>
+  <div class="slot" style="left:8px;top:150px;width:34px;height:34px"></div><div class="slot" style="left:272px;top:150px;width:34px;height:34px"></div>
+  <span class="lbl" style="left:12px;top:136px">角花</span>
+ </div>
+ <div class="seal p" style="left:96px;top:470px">包</div>
+ <div class="seal" style="left:210px;top:470px">化</div>
+ <span class="lbl" style="left:58px;top:528px">包 → 糖掉进罐子</span><span class="lbl" style="left:200px;top:528px">化 → 糖化开</span>
+ <div class="nav"><i style="left:22px"></i><i style="left:88px"></i><i style="left:154px"></i><i style="left:220px"></i><i style="left:286px"></i></div>
+</div>
+<div class="cap"><b>C 罐口排队</b>：候选是罐口上方排队的三颗糖，下面的卡是选中那颗的说明。
+<ol><li>卡的小尖嘴对准选中的糖，糖和卡的关系一眼看懂。</li><li>包下去，糖真的掉进罐子；化掉，糖化开。动作和结果连在一起。</li><li>糖多于三颗时左右滑。</li></ol></div>
+</body></html>
