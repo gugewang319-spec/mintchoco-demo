@@ -1,0 +1,134 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>记忆 · 糖罐倾倒 灰稿</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#e9ecea;font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;color:#555}
+.app{position:relative;width:min(100%,412px);margin:0 auto;height:100%;overflow-y:auto;overflow-x:hidden;background:#f4f5f4;scrollbar-width:none}
+.app::-webkit-scrollbar{display:none}
+.g{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);pointer-events:none;width:min(100%,412px);z-index:50;display:none;background:repeating-linear-gradient(0deg,rgba(255,0,80,.07) 0 1px,transparent 1px 8px)}
+.g::before,.g::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:rgba(255,0,80,.35)}.g::before{left:24px}.g::after{right:24px}
+body.grid .g{display:block}
+.tg{position:fixed;top:12px;right:max(24px,calc(50% - 182px));z-index:60;font-size:11px;color:#e0336a;background:#fff;border:1px solid #e0336a;border-radius:4px;padding:4px 8px}
+.lv{position:absolute;z-index:9;font:700 10px/16px system-ui;color:#fff;background:#e0336a;border-radius:3px;padding:0 4px;white-space:nowrap}
+.ann{position:absolute;z-index:9;font-size:11px;color:#e0336a;line-height:1.5}
+.world{position:relative;height:1720px}
+.srch{position:absolute;top:56px;right:24px;width:44px;height:44px;border-radius:50%;background:#dfe2e0;display:grid;place-items:center;font:700 13px system-ui;color:#777;z-index:6}
+.ttl{position:absolute;left:24px;top:56px;z-index:5}
+.ttl b{display:block;font-size:56px;line-height:1;font-weight:800;color:#333}
+.ttl span{display:block;font-size:13px;color:#888;margin-top:8px}
+svg.chute{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overflow:visible}
+/* 起点：候选 */
+.start{position:absolute;right:24px;top:150px;width:200px;z-index:5;text-align:right}
+.start .cube{margin-left:auto;width:84px;height:72px;border-radius:10px;background:#a9adaa;box-shadow:0 6px 0 #8f9390}
+.start p{margin-top:12px;font-size:20px;font-weight:800;color:#333;line-height:1.35}
+.start small{display:block;font-size:11px;color:#888;margin-top:4px}
+.start .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.seal{width:48px;height:48px;border-radius:50%;background:#bdc1be;display:grid;place-items:center;font:700 13px system-ui;color:#333}
+.seal.p{background:#8f9390;color:#fff}
+/* 节点 */
+.nd{position:absolute;z-index:4;display:flex;align-items:flex-end;gap:8px}
+.nd .c{flex:none;border-radius:7px;background:#c3c6c4;box-shadow:0 4px 0 #a9adaa}
+.nd .t{flex:1;min-width:0}
+.nd .t i{display:block;font-style:normal;font-size:11px;color:#888}
+.nd .t p{font-size:15px;line-height:1.45;color:#444}
+.nd .t{padding-bottom:2px}
+.nd.big .c{width:56px;height:48px}.nd.big .t p{font-size:17px;font-weight:700;color:#333}
+.nd.mid .c{width:44px;height:38px}
+.nd.sm .c{width:34px;height:30px}.nd.sm .t p{font-size:13px;color:#777}
+.mon{position:absolute;z-index:3;font-size:28px;font-weight:800;color:#c7cac8;line-height:1}
+.c.big,.c.mid,.c.sm{border-radius:7px;background:#c3c6c4;box-shadow:0 4px 0 #a9adaa}
+.c.big{width:56px;height:48px}.c.mid{width:44px;height:38px}.c.sm{width:34px;height:30px}
+.nt{position:absolute;z-index:4}
+.nt i{display:block;font-style:normal;font-size:11px;color:#888}
+.nt p{font-size:15px;line-height:1.4;color:#444}
+.nt.big p{font-size:17px;font-weight:700;color:#333}.nt.sm p{font-size:13px;color:#777}
+.tjar{position:absolute;z-index:6;right:-70px;top:124px;width:250px;height:200px;transform:rotate(-32deg);transform-origin:70% 50%}
+.tjar .body{position:absolute;inset:0;border-radius:40px 40px 34px 34px;background:#d3d6d4;box-shadow:0 10px 0 #b9bdba}
+.tjar .label{position:absolute;left:62px;top:56px;width:130px;height:88px;background:#c3c6c4;border-radius:8px;display:grid;place-items:center;text-align:center}
+.tjar .label b{display:block;font-size:44px;line-height:1;color:#333}.tjar .label span{font-size:11px;color:#666}
+.tjar .cloth{position:absolute;left:-46px;top:-10px;width:70px;height:220px;background:#bfc3c0;border-radius:30px 14px 14px 30px}
+.tjar .cloth::after{content:"";position:absolute;right:-6px;top:0;bottom:0;width:10px;background:#9ea29f;border-radius:5px}
+.cand{position:absolute;z-index:7;display:flex;align-items:center;gap:10px}
+.cand .cube{width:64px;height:56px;border-radius:10px;background:#a9adaa;box-shadow:0 6px 0 #8f9390;flex:none}
+.cand p{font-size:18px;font-weight:800;color:#333;line-height:1.3}.cand small{display:block;font-size:11px;color:#888}
+.cand .acts{display:flex;gap:8px;margin-top:6px}
+.endgo{position:absolute;left:50%;transform:translateX(-50%);z-index:5;background:#666;color:#fff;font:700 15px system-ui;border-radius:10px;padding:12px 24px;white-space:nowrap}
+/* 终点 */
+.jar{position:absolute;left:50%;transform:translateX(-50%);top:1250px;width:240px;height:250px;background:#d3d6d4;border-radius:44px 44px 34px 34px;z-index:2;display:grid;place-items:center;text-align:center}
+.jar::before{content:"";position:absolute;left:28%;right:28%;top:-20px;height:26px;background:#bfc3c0;border-radius:8px}
+.jar b{display:block;font-size:72px;line-height:1;color:#333}
+.jar span{font-size:13px;color:#666}
+.stand{position:absolute;left:0;right:0;top:1500px;height:20px;background:#c9ccca;z-index:1}.stand::after{content:"";position:absolute;left:0;right:0;top:20px;height:30px;background:#b5b9b6}
+.cal{position:absolute;left:calc(50% + 96px);top:1444px;width:44px;height:56px;background:#bfc3c0;border-radius:6px;z-index:3;display:grid;place-items:center;font:700 13px/1.1 system-ui;color:#444;text-align:center}
+.go{position:absolute;left:50%;transform:translateX(-50%);top:1556px;z-index:5;background:#666;color:#fff;font:700 15px system-ui;border-radius:10px;padding:12px 24px;white-space:nowrap}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;width:calc(min(100%,412px) - 32px);height:62px;border-radius:31px;background:#d8dbd9;z-index:20;display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#777}
+.left{position:fixed;right:max(24px,calc(50% - 182px));bottom:92px;z-index:19;background:#cfd2d0;border-radius:14px;font-size:11px;color:#555;padding:4px 12px}
+</style>
+<body>
+<div class="g"></div>
+<button class="tg" onclick="document.body.classList.toggle('grid')">网格</button>
+<div class="app" id="app">
+<div class="world" id="w">
+ <svg class="chute" id="sv"></svg>
+ <div class="ttl"><b>记忆</b><span>罐子倒了，记忆糖一颗颗滚出来</span></div>
+ <div class="srch">搜</div>
+ 
+ <div class="tjar"><div class="body"></div><div class="cloth"></div><div class="label"><div><b>128</b><span>颗记忆</span></div></div></div>
+ <i class="lv" style="right:24px;top:84px">1 源头：倒下的糖罐</i>
+ <div class="cand" id="cand"><div class="cube"></div><div><small>刚滚出罐口 · 还没收</small><p>他说下周想一起去看海</p><div class="acts"><div class="seal">化掉</div><div class="seal p">收好</div></div></div></div>
+ <i class="lv" id="lv2">2 待你决定</i>
+ <div id="nodes"></div>
+ <div class="endgo" id="endgo">翻罐子找更早的 →</div>
+</div>
+</div>
+<div class="left" id="left">下面还有 8 颗</div>
+<div class="nav"><span>今天</span><span><b>记忆</b></span><span>聊天</span><span>人格</span><span>设置</span></div>
+<script>
+const W=document.getElementById('w'),sv=document.getElementById('sv');
+const D=[
+ ['big','12/09 经历','一起看完了那部老电影，结尾他哭了',''],
+ ['big','12/07 习惯','下雨夜会多发几条消息，因为怕打雷',''],
+ ['mid','12/05 经历','第一次叫你的小名',''],
+ ['mid','11/28 喜好','冬天想学滑雪，但怕摔','11月'],
+ ['mid','11/20 经历','加班到很晚，陪着聊到两点',''],
+ ['sm','11/14 约定','说好明年春天一起去看樱花',''],
+ ['sm','11/02 经历','养过一只叫团子的猫',''],
+ ['sm','10/21 经历','第一次视频，背景是他的书架','10月'],
+];
+// 懒羊羊头那种软冰淇淋：一圈圈胖奶油条挨着叠，拐弯是圆鼓包，上窄下宽，顶上一个小尖卷；字写在奶油条上
+const IN=[0.10,0.07,0.05,0.03,0.015,0,0,0];
+const G=112,BW=100;const ys=[];
+function draw(){
+ const w=W.clientWidth,M=BW/2-8,R=G/2;let y=600,h='',p='';ys.length=0;
+ const runs=D.map((d,i)=>{const ins=w*IN[i];const o={y,xl:M+ins+R,xr:w-M-ins-R,dir:i%2?1:-1};y+=G;return o});
+ const r0=runs[0];
+ // 罐口在左下（罐子右上斜倒），奶油从罐口卷出来
+ const mx=w-190,my=286;
+ p=`M${mx},${my} C${mx+10},${my+120} ${r0.xr+R*1.3},${r0.y-R*1.6} ${r0.xr},${r0.y}`;
+ const cd=document.getElementById('cand');cd.style.left='20px';cd.style.top=(my+30)+'px';cd.style.maxWidth=(w-40-110)+'px';
+ const l2=document.getElementById('lv2');l2.style.cssText='left:20px;top:'+(my+14)+'px';
+ runs.forEach((r,i)=>{
+  const to=r.dir<0?r.xl:r.xr;
+  p+=` L${to},${r.y}`;
+  const n=runs[i+1];
+  if(n){const nx=r.dir<0?n.xl:n.xr,bx=r.dir<0?Math.min(to,nx)-R*1.33:Math.max(to,nx)+R*1.33;p+=` C${bx},${r.y} ${bx},${n.y} ${nx},${n.y}`;}
+  const d=D[i];
+  const x0=Math.max(18,r.xl-R*0.55),x1=Math.min(w-18,r.xr+R*0.55);
+  h+=`<div class="nt ${d[0]}" style="left:${x0}px;width:${x1-x0}px;top:${r.y}px;transform:translateY(-50%);display:flex;align-items:center;gap:10px;flex-direction:${r.dir<0?'row-reverse':'row'};text-align:${r.dir<0?'right':'left'}"><b class="c ${d[0]}" style="flex:none"></b><span style="flex:1;min-width:0"><i>${d[1]}</i><p>${d[2]}</p></span></div>`;
+  if(d[3]&&i>0){const pr=runs[i-1],L=pr.dir<0;h+=`<div class="mon" style="${L?'left':'right'}:8px;top:${pr.y+G/2-14}px">${d[3]}</div>`;}
+  ys.push(r.y);
+ });
+ const last=runs[runs.length-1];
+ const jy=y-20;
+ document.getElementById('endgo').style.top=jy+'px';
+ W.style.height=(jy+180)+'px';
+ document.getElementById('nodes').innerHTML=h;
+ sv.setAttribute('viewBox',`0 0 ${w} ${jy+180}`);
+ sv.innerHTML=`<path d="${p}" fill="none" stroke="#c4c7c5" stroke-width="${BW}" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,7)"/><path d="${p}" fill="none" stroke="#dcdfdd" stroke-width="${BW}" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+draw();addEventListener('resize',draw);
+const app=document.getElementById('app'),left=document.getElementById('left');
+app.addEventListener('scroll',()=>{const vb=app.scrollTop+app.clientHeight;const n=ys.filter(y=>y>vb).length;left.textContent=n?`下面还有 ${n} 颗`:'到罐子了';left.style.opacity=app.scrollTop+app.clientHeight>parseInt(document.getElementById('endgo').style.top)?0:1});
+app.dispatchEvent(new Event('scroll'));
+</script>
+<div class="ann" style="display:none"></div>
+</body></html>
