@@ -25,11 +25,12 @@
  --ch:#5b3a2c;      /* 淋酱：页顶淋面、巧克力装饰 */
  --cocoa:#8a5c46;   /* 可可：小字、线 */
  --pink:#f096a5;    /* 粉：猫猫红晕、内耳、棉花糖，只做小点 */
- /* 旧名先指向新颜色，页面逐步换成上面的名字；焦糖、燕麦、莓红、#2f6e58 已弃用 */
+ /* 旧名先指向新颜色，页面逐步换成上面的名字；#2f6e58 已弃用 */
  --ink:var(--choc); --P:var(--cream); --paper:var(--cream); --mint-dd:var(--mint-d);
+ /* 状态色（2026-12-10 茶茶定：保留原色，五个状态一眼分得开）。只给签条、小票、普通行的状态用，别拿去做卡片、背景、装饰。
+    能用=薄荷  连接中=可可  坏掉=莓红  快用完=焦糖  空的=燕麦；具体色阶在 mc.js 的 MC.STATES */
  --berry:#c9786a; --berry-d:#b0604f; --caramel:#c99a48; --oat:#bfae9e;
- /* 状态色（签条/小票/普通行共用，见 STATES） */
- --ok:var(--mint-d); --making:var(--cocoa); --fail:#c9786a; --warn:#c99a48; --empty:#bfae9e;
+ --ok:var(--mint-d); --making:var(--cocoa); --fail:var(--berry); --warn:var(--caramel); --empty:var(--oat);
  /* 线 */
  --line:1.3px; --dash:1.1px dashed rgba(138,92,70,.45);
  /* 间距：8 的倍数；4 只给贴得很近的细调（标签到字） */
