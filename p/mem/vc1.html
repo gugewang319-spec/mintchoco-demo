@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>记忆 · 草稿 vc1</title>
+<link rel="stylesheet" href="../mc/mc.css?v=5">
+<style>
+/* 草稿 vc1：罐子大、靠左；记忆卡大小错开压着罐子。卡＝奶冻底＋奶油裱花边＋淡薄荷格子＋巧克力吊牌写日期，粉只点小爱心 */
+.stage{position:relative;height:430px}
+.jar{position:absolute;left:-34px;top:92px;width:236px;z-index:1;filter:drop-shadow(0 14px 14px rgba(47,110,88,.24))}
+/* 罐颈吊牌：总颗数写在罐子上 */
+.jtag{position:absolute;left:30px;top:196px;z-index:2;transform-origin:50% -18px;rotate:-8deg;animation:sw 5s ease-in-out infinite}
+.jtag::before{content:"";position:absolute;left:50%;top:-20px;height:22px;border-left:1.2px solid var(--cocoa)}
+.jtag b{display:block;background:var(--ch);color:var(--cream);font:var(--t3)/1 var(--f-num);padding:8px 12px 6px;border-radius:10px 10px 12px 12px;text-align:center;border:var(--line) solid var(--ch)}
+.jtag b small{display:block;font:11px/1.2 var(--f-title);opacity:.85;margin-top:2px}
+.jtag b::after{content:"";position:absolute;left:50%;top:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--cream)}
+@keyframes sw{50%{rotate:-3deg}}
+/* 罐脚小台历 */
+.cal{position:absolute;left:18px;top:352px;z-index:3;width:54px;rotate:-6deg;background:var(--cream);border:var(--line) solid var(--cocoa);border-radius:8px;text-align:center;overflow:hidden}
+.cal i{display:block;background:var(--mint);color:var(--cream);font:11px/18px var(--f-title);font-style:normal;border-bottom:var(--line) solid var(--cocoa)}
+.cal b{display:block;font:22px/30px var(--f-num);color:var(--choc)}
+/* 页名下的花体小标 */
+.hero-en{position:absolute;right:18px;top:84px;font:22px/1 var(--f-en);color:var(--mint-d);opacity:.8;rotate:-6deg}
+
+/* —— 记忆卡 —— */
+.mc{position:relative;color:var(--choc);cursor:pointer}
+.mc>svg.fr{position:absolute;inset:-7px;width:calc(100% + 14px);height:calc(100% + 14px);overflow:visible;z-index:0}
+.mc .in{position:relative;z-index:1;padding:28px 16px 16px}
+.mc h3{font:var(--t4)/1.35 var(--f-title);color:var(--ch);margin-bottom:6px}
+.mc p{font:13px/1.65 var(--f-body);color:var(--choc)}
+.mc .ty{display:inline-block;font:11px/1 var(--f-title);color:var(--mint-d);background:var(--mint-l);padding:4px 8px;border-radius:999px;margin-bottom:8px}
+.mc .who{font:11px/1 var(--f-title);color:var(--cocoa);margin-left:6px}
+/* 巧克力吊牌：挂在卡顶，写日期 */
+.mc .dt{position:absolute;top:-16px;z-index:3;background:var(--ch);color:var(--cream);font:13px/1 var(--f-num);padding:7px 10px 6px 18px;border-radius:6px 10px 10px 6px;rotate:-5deg;white-space:nowrap}
+.mc .dt::before{content:"";position:absolute;left:6px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--cream)}
+.mc .dt::after{content:"";position:absolute;left:8px;top:-14px;width:18px;height:18px;border:1.2px solid var(--cocoa);border-color:var(--cocoa) transparent transparent var(--cocoa);border-radius:50% 0 0 0;rotate:30deg}
+.mc .ht{position:absolute;z-index:3;width:22px;height:22px}
+.mc.big{width:224px}.mc.mid{width:198px}.mc.sm{width:168px}
+/* 顶部两张压着罐子 */
+.stage .mc{position:absolute;z-index:4}
+.stage .a{right:14px;top:142px;rotate:1.5deg}
+.stage .b{right:30px;top:322px;rotate:-2.5deg}
+/* 往下：月份丝带 + 错落排 */
+.mon{position:relative;margin:26px 0 18px 14px;display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--cream);font:var(--t3)/1 var(--f-title);padding:8px 20px 8px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%)}
+.mon b{font:var(--t2)/1 var(--f-num)}
+.mon em{font:18px/1 var(--f-en);font-style:normal;color:var(--choc);opacity:.7;margin-left:4px}
+.flow{display:flex;flex-direction:column;padding:0 14px 140px}
+.flow .mc{margin-bottom:34px}
+.flow .mc:nth-child(odd){align-self:flex-start;rotate:-1.2deg}
+.flow .mc:nth-child(even){align-self:flex-end;rotate:1.4deg;margin-top:-26px}
+.mc.imp .dt{background:var(--mint-d)}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .23 0 0 0 0 .17 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style></head><body>
+<div class="grain" aria-hidden="true"></div><div class="vp"><div class="app" id="app">
+<img class="drizzle" src="../mc/img/drizzle.png" alt="">
+<div class="stage" id="stage">
+ <img class="jar" src="jar.png" alt="糖罐">
+ <div class="jtag"><b>128<small>颗</small></b></div>
+ <div class="cal" aria-label="12月10日"><i>12月</i><b>10</b></div>
+</div>
+<div id="list"></div>
+</div></div>
+<script src="../ui.js?v=68"></script>
+<script src="../mc/mc.js?v=3"></script>
+<script>
+document.getElementById('app').prepend(MC.head({title:'记忆',en:'memory',right:[{label:'搜索',icon:'search'}]}));
+MC.nav('记忆');
+const MEMS=[
+['经历','关系','一起去了新开的甜品店','她点了薄荷巧克力芭菲，说比想象中好吃。走的时候还回头看了一眼橱窗，说下次要试那个开心果的。','11.08',0],
+['偏好','茶茶','冬天的热可可','冬天怕冷，最喜欢热热的可可配棉花糖。','11.02',0],
+['经历','茶茶','那本书的结局','看完了那本书，结局让她难过了好久。她问我，如果是我会怎么写。我说我会让他们在最后一页重新遇见。','11.05',0],
+['约定','关系','吵架了不隔夜','不管多生气，睡前一定要说晚安。','10.31',1],
+['经历','关系','万圣节的故事','给她讲了一个吓人的故事，她假装不怕，其实把被子拉到了下巴。','10.29',0],
+['自述','叶铎','第一次叫我名字','我说过，会一直记得她第一次叫我名字的那天。','10.20',1],
+['事实','茶茶','窗台上的薄荷','宿舍窗台上养了一盆薄荷，叶子长得很快。','10.12',0]];
+/* 奶油裱花边：沿圆角矩形一圈小圆鼓包 */
+function frame(w,h,id){const W=w+14,H=h+14,r=6,m=7,R=18;let d='';
+ // 外圈：用一圈圆点叠成裱花
+ const pts=[];const per=2*(w+h);const n=Math.round(per/11);
+ for(let i=0;i<n;i++){let t=i/n*per,x,y;if(t<w){x=t;y=0}else if(t<w+h){x=w;y=t-w}else if(t<2*w+h){x=w-(t-w-h);y=h}else{x=0;y=h-(t-2*w-h)}pts.push([x+m,y+m])}
+ const dots=pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}"/>`).join('');
+ return `<svg class="fr" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>
+ <pattern id="g${id}" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="none"/><path d="M14 0V14M0 14H14" stroke="#c4e8da" stroke-width="1"/></pattern>
+ <linearGradient id="c${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#f6ead8"/></linearGradient>
+ <filter id="s${id}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#2f6e58" flood-opacity=".24"/></filter></defs>
+ <g filter="url(#s${id})"><g fill="#fffdf6" stroke="#8a5c46" stroke-width="1.3">${dots}</g>
+ <g fill="#fffdf6">${dots}</g>
+ <rect x="${m}" y="${m}" width="${w}" height="${h}" rx="${R}" fill="url(#c${id})" stroke="#8a5c46" stroke-width="1.3"/></g>
+ <rect x="${m}" y="${m}" width="${w}" height="${h}" rx="${R}" fill="url(#g${id})" opacity=".55"/>
+ <rect x="${m+1.5}" y="${m+1.5}" width="${w-3}" height="${h-3}" rx="${R-1}" fill="none" stroke="#c4e8da" stroke-width="2" opacity=".8"/>
+ <rect x="${m+6}" y="${m+6}" width="${w-12}" height="${h-12}" rx="${R-5}" fill="none" stroke="rgba(138,92,70,.45)" stroke-width="1.1" stroke-dasharray="4 4"/>
+ </svg>`}
+const HEART='<svg viewBox="-11 -11 22 22"><path d="M0 7C-6 3-8.5 0-8.5-3a4.2 4.2 0 0 1 8.5-1.6A4.2 4.2 0 0 1 8.5-3C8.5 0 6 3 0 7Z" fill="#f096a5" stroke="#8a5c46" stroke-width="1.2"/><circle cx="-3.6" cy="-3.4" r="1.3" fill="#fffdf6"/></svg>';
+const CHERRY='<svg viewBox="-11 -11 22 22"><path d="M-1-9C0-4-3 0-4 3M-1-9C2-5 4-2 4 4" fill="none" stroke="#3f9a80" stroke-width="1.3" stroke-linecap="round"/><circle cx="-4" cy="5" r="4.2" fill="#f096a5" stroke="#8a5c46" stroke-width="1.2"/><circle cx="4" cy="5.5" r="4.2" fill="#f096a5" stroke="#8a5c46" stroke-width="1.2"/><circle cx="-5.3" cy="3.6" r="1" fill="#fffdf6"/></svg>';
+let uid=0;
+function card(m,size){const e=document.createElement('article');e.className='mc '+size+(m[5]?' imp':'');
+ e.innerHTML=`<span class="dt" style="left:${14+(uid%3)*10}px">${m[4]}</span><div class="in"><span class="ty">${m[0]}</span><span class="who">${m[1]}</span><h3>${m[2]}</h3><p>${m[3]}</p></div>
+ <span class="ht" style="${uid%2?'right:-6px;bottom:-8px':'right:-8px;top:-10px'}">${uid%2?CHERRY:HEART}</span>`;
+ e.dataset.id=uid++;return e}
+function dress(e){const id=e.dataset.id,w=e.offsetWidth,h=e.offsetHeight;e.insertAdjacentHTML('afterbegin',frame(w,h,id))}
+const st=document.getElementById('stage'),L=document.getElementById('list');
+const A=card(MEMS[0],'mid');A.classList.add('a');st.appendChild(A);
+const B=card(MEMS[1],'sm');B.classList.add('b');st.appendChild(B);
+L.insertAdjacentHTML('beforeend','<div class="mon"><b>11</b>月<em>November</em></div>');
+const F=document.createElement('div');F.className='flow';L.appendChild(F);
+const sizes=['big','sm','mid','big','sm'];
+MEMS.slice(2).forEach((m,i)=>{if(m[4].startsWith('10')&&!L.dataset.oct){L.dataset.oct=1;const mo=document.createElement('div');mo.className='mon';mo.innerHTML='<b>10</b>月<em>October</em>';F.appendChild(mo)}F.appendChild(card(m,sizes[i%sizes.length]))});
+requestAnimationFrame(()=>document.querySelectorAll('.mc').forEach(dress));
+</script></body></html>
