@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>记忆 · 只有糖 灰稿</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#e9ecea;font-family:system-ui,"PingFang SC","Noto Sans SC",sans-serif;color:#555}
+.app{position:relative;width:min(100%,412px);margin:0 auto;height:100%;overflow-y:auto;overflow-x:hidden;background:#f4f5f4;scrollbar-width:none}
+.app::-webkit-scrollbar{display:none}
+.lv{position:absolute;z-index:9;font:700 10px/16px system-ui;color:#fff;background:#e0336a;border-radius:3px;padding:0 4px;white-space:nowrap}
+.world{position:relative}
+.srch{position:absolute;top:56px;right:24px;width:44px;height:44px;border-radius:50%;background:#dfe2e0;display:grid;place-items:center;font:700 13px system-ui;color:#777;z-index:6}
+.ttl{position:absolute;left:24px;top:56px;z-index:5}
+.ttl b{display:block;font-size:56px;line-height:1;font-weight:800;color:#333}
+.ttl span{display:block;font-size:13px;color:#888;margin-top:8px}
+.tjar{position:absolute;z-index:6;right:-70px;top:120px;width:240px;height:190px;transform:rotate(-32deg);transform-origin:70% 50%}
+.tjar .body{position:absolute;inset:0;border-radius:40px 40px 34px 34px;background:#d3d6d4;box-shadow:0 10px 0 #b9bdba}
+.tjar .label{position:absolute;left:62px;top:52px;width:124px;height:84px;background:#c3c6c4;border-radius:8px;display:grid;place-items:center;text-align:center}
+.tjar .label b{display:block;font-size:42px;line-height:1;color:#333}.tjar .label span{font-size:11px;color:#666}
+.tjar .mouth{position:absolute;left:-22px;top:20px;width:30px;height:150px;background:#b5b9b6;border-radius:50%}
+/* 糖：两头拧的糖纸 + 中间写字 */
+.cy{position:absolute;z-index:4;display:flex;align-items:center}
+.cy .e{width:22px;height:70%;background:#c9ccca;clip-path:polygon(0 0,100% 30%,100% 70%,0 100%)}
+.cy .e.r{clip-path:polygon(0 30%,100% 0,100% 100%,0 70%)}
+.cy .b{background:#d6d9d7;border-radius:16px;box-shadow:0 6px 0 #babdbb;padding:10px 14px;text-align:center}
+.cy i{display:block;font-style:normal;font-size:11px;color:#888}
+.cy p{font-size:15px;line-height:1.35;color:#444;font-weight:600}
+.cy.big .b{padding:14px 16px}.cy.big p{font-size:17px;color:#333;font-weight:800}
+.cy.sm .b{padding:8px 12px}.cy.sm p{font-size:13px;color:#777;font-weight:500}
+.cy.cand .b{background:#b9bdba;box-shadow:0 6px 0 #9fa3a0}
+.acts{position:absolute;z-index:5;display:flex;gap:10px}
+.seal{width:48px;height:48px;border-radius:50%;background:#bdc1be;display:grid;place-items:center;font:700 13px system-ui;color:#333}.seal.p{background:#8f9390;color:#fff}
+.mon{position:absolute;z-index:3;font-size:28px;font-weight:800;color:#d0d3d1}
+.go{position:absolute;left:50%;transform:translateX(-50%);z-index:5;background:#666;color:#fff;font:700 15px system-ui;border-radius:10px;padding:12px 24px;white-space:nowrap}
+.trail{position:absolute;left:0;top:0;width:100%;z-index:1}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;width:calc(min(100%,412px) - 32px);height:62px;border-radius:31px;background:#d8dbd9;z-index:20;display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#777}
+</style>
+<body>
+<div class="app"><div class="world" id="w">
+ <svg class="trail" id="sv"></svg>
+ <div class="ttl"><b>记忆</b><span>罐子倒了，记忆糖一颗颗滚出来</span></div>
+ <div class="srch">搜</div>
+ <div class="tjar"><div class="body"></div><div class="mouth"></div><div class="label"><div><b>128</b><span>颗记忆</span></div></div></div>
+ <i class="lv" style="right:24px;top:104px">1 倒下的糖罐（写总数）</i>
+ <div id="cs"></div>
+</div></div>
+<div class="nav"><span>今天</span><span><b>记忆</b></span><span>聊天</span><span>人格</span><span>设置</span></div>
+<script>
+const W=document.getElementById('w');
+const D=[
+ ['cand','刚滚出来 · 还没收','他说下周想一起去看海',-6],
+ ['big','12/09 经历','一起看完那部老电影，结尾他哭了',5],
+ ['big','12/07 习惯','下雨夜会多发几条消息，怕打雷',-4],
+ ['mid','12/05 经历','第一次叫你的小名',7],
+ ['mid','11/28 喜好','冬天想学滑雪，但怕摔',-6,'11月'],
+ ['mid','11/20 经历','加班到很晚，陪着聊到两点',4],
+ ['sm','11/14 约定','说好明年春天一起去看樱花',-8],
+ ['sm','11/02 经历','养过一只叫团子的猫',6],
+ ['sm','10/21 经历','第一次视频，背景是他的书架',-5,'10月'],
+];
+const MW={cand:210,big:220,mid:190,sm:170},GAP={cand:150,big:132,mid:112,sm:96};
+function draw(){
+ const w=W.clientWidth;let y=300,h='',pts=[];
+ D.forEach((d,i)=>{
+  const cw=Math.min(MW[d[0]],w-90);
+  const x=i==0?24:(i%2? w-24-cw-44 : 24+(i%4==2?10:0));
+  h+=`<div class="cy ${d[0]}" style="left:${x}px;top:${y}px;transform:rotate(${d[3]}deg)"><b class="e"></b><div class="b" style="width:${cw}px"><i>${d[1]}</i><p>${d[2]}</p></div><b class="e r"></b></div>`;
+  if(i==0){h+=`<i class="lv" style="left:24px;top:${y-20}px">2 待你决定（化掉/收好）</i><div class="acts" style="left:${24+cw+52-110}px;top:${y+96}px"><div class="seal">化掉</div><div class="seal p">收好</div></div>`;y+=GAP.cand+40}
+  else{if(i==1)h+=`<i class="lv" style="right:24px;top:${y-20}px">3 记忆糖：越新越大，Z 字往下滚</i>`;y+=GAP[d[0]]}
+  if(d[4])h+=`<div class="mon" style="${i%2?'left':'right'}:20px;top:${y-GAP[d[0]]-8}px">${d[4]}</div>`;
+  pts.push([x+cw/2+22,y-GAP[d[0]]/2]);
+ });
+ h+=`<div class="go" style="top:${y+10}px">翻罐子找更早的 →</div><i class="lv" style="left:24px;top:${y+16}px">4</i>`;
+ document.getElementById('cs').innerHTML=h;W.style.height=(y+170)+'px';
+ const sv=document.getElementById('sv');sv.setAttribute('viewBox',`0 0 ${w} ${y+170}`);sv.style.height=(y+170)+'px';
+ // 滚过的痕迹：一串淡淡的糖粉点，从罐口到每颗糖
+ const p=[[w-150,250],...pts];
+ sv.innerHTML=`<path d="M${p.map(q=>q.join(',')).join(' L')}" fill="none" stroke="#d9dcda" stroke-width="4" stroke-dasharray="1 12" stroke-linecap="round"/>`;
+}
+draw();addEventListener('resize',draw);
+</script>
+</body></html>
