@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>记忆 · 草稿 vd1</title>
+<link rel="stylesheet" href="../mc/mc.css?v=5">
+<style>
+/* 草稿 vd1：版式照 vtb 直播套图（Cute Choco Pink lace）——顶上横幅+垂饰；格纹底带里大窗配小窗+一排胶囊；条目＝深色底板错位压浅色面板＋角上糖果徽章。元素全换本站的。 */
+.app>*:not(.drizzle):not(.lhead):not(.hang){position:relative;z-index:1}
+/* L2 远景：自己画的糖纸轮廓，深薄荷、淡、被屏幕边裁掉 */
+.far{position:fixed;z-index:0;pointer-events:none;opacity:.2}
+/* 垂饰：从淋酱下垂下来的糖 */
+.hang{position:absolute;z-index:5;transform-origin:50% 0;animation:sw 4.6s ease-in-out infinite alternate;pointer-events:none}
+.hang i{display:block;margin:0 auto;width:1.2px;background:var(--cocoa)}
+.hang img{display:block;margin-top:-4px}
+.hang:nth-of-type(2n){animation-duration:5.6s;animation-delay:-2s}
+@keyframes sw{from{rotate:-4deg}to{rotate:4deg}}
+/* 横幅 */
+.ban{display:block;position:relative;z-index:6;margin:92px auto 0;width:236px;height:40px}
+/* L3 格纹底带 */
+.band{margin-top:10px;padding:22px 14px 20px;background:
+ repeating-linear-gradient(90deg,rgba(124,196,173,.16) 0 6px,transparent 6px 22px),
+ repeating-linear-gradient(0deg,rgba(124,196,173,.16) 0 6px,transparent 6px 22px),
+ linear-gradient(90deg,rgba(255,255,255,.5) 0 1px,transparent 1px) 0 0/11px 11px,
+ #e3f3ec;
+ border-block:5px solid var(--cream);box-shadow:0 -1.3px 0 var(--cocoa),0 1.3px 0 var(--cocoa)}
+.win-row{display:grid;grid-template-columns:1fr 104px;gap:12px}
+/* 窗：奶白粗框 + 可可外线（双描边） */
+.win{position:relative;background:linear-gradient(var(--cream),var(--custard));border-radius:22px;box-shadow:inset 0 0 0 5px var(--cream),inset 0 0 0 6.3px var(--cocoa),0 0 0 1.3px var(--cocoa),0 10px 14px -10px rgba(150,104,70,.5)}
+.win.big{height:262px;overflow:visible}
+.win.big .jar{position:absolute;left:50%;bottom:10px;width:172px;translate:-50% 0;filter:drop-shadow(0 6px 4px rgba(150,104,70,.3))}
+.win.big .glass{display:none}
+.side{display:grid;grid-template-rows:112px 1fr;gap:12px}
+.win.cal{text-align:center;padding-top:14px}
+.win.cal i{display:block;font:var(--t4)/1 var(--f-title);font-style:normal;color:var(--mint-d)}
+.win.cal b{display:block;font:44px/1.05 var(--f-num);color:var(--choc)}
+.win.cal small{font:11px/1 var(--f-title);color:var(--cocoa)}
+.win.cnt{background:var(--ch);box-shadow:inset 0 0 0 5px var(--cream),inset 0 0 0 6.3px var(--cocoa),0 0 0 1.3px var(--cocoa),0 10px 14px -10px rgba(150,104,70,.5);color:var(--cream);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.win.cnt b{font:40px/1 var(--f-num)}
+.win.cnt span{font:13px/1 var(--f-title);opacity:.9}
+.win.cnt em{font:16px/1 var(--f-en);font-style:normal;color:var(--mint-l)}
+/* 角上徽章：贴纸白边的糖 */
+.bdg{position:absolute;z-index:3;filter:drop-shadow(0 0 0 #fff) drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(1px 3px 2px rgba(150,104,70,.3))}
+/* 胶囊一排 */
+.pills{display:flex;gap:10px;margin-top:16px}
+.pills button{flex:1;height:36px;border-radius:999px;background:var(--ch);color:var(--cream);font:14px/1 var(--f-title);box-shadow:inset 0 0 0 3px var(--ch),inset 0 0 0 4.3px rgba(255,253,246,.55),0 0 0 1.3px var(--cocoa);display:flex;align-items:center;justify-content:center;gap:6px}
+.pills button.on{background:var(--mint);box-shadow:inset 0 0 0 3px var(--mint),inset 0 0 0 4.3px rgba(255,253,246,.7),0 0 0 1.3px var(--mint-d)}
+.pills button i{width:7px;height:7px;border-radius:50%;background:var(--pink)}
+/* 月份横幅 */
+.mon{display:flex;align-items:center;gap:8px;margin:30px 0 18px 14px}
+.mon svg{flex:none}
+/* 条目：深色底板 + 错位压上的浅色面板 */
+.list{padding:0 14px 130px}
+.it{position:relative;margin:0 0 26px;padding:0 0 0 46px}
+.it .back{position:absolute;left:0;top:0;bottom:12px;width:86%;border-radius:20px;background:var(--ch);box-shadow:0 0 0 1.3px var(--cocoa),0 10px 14px -10px rgba(150,104,70,.55)}
+.it.m .back{background:var(--mint-d)}
+.it .dt{position:absolute;left:0;top:18px;width:46px;text-align:center;color:var(--cream);font:22px/1 var(--f-num)}
+.it .dt small{display:block;font:11px/1.4 var(--f-title);opacity:.85;margin-bottom:2px}
+.it .front{position:relative;margin-top:12px;border-radius:18px;background:linear-gradient(var(--cream),var(--custard));box-shadow:inset 0 0 0 4px var(--cream),inset 0 0 0 5.3px var(--cocoa),0 0 0 1.3px var(--cocoa),0 8px 12px -8px rgba(150,104,70,.45);padding:22px 18px 16px}
+.it .kd{position:absolute;left:16px;top:-12px;background:var(--mint-l);color:var(--mint-d);font:12px/1 var(--f-title);padding:6px 12px 5px;border-radius:999px;box-shadow:0 0 0 1.3px var(--mint-d)}
+.it .kd b{font-weight:400;color:var(--cocoa);margin-left:6px}
+.it h3{font:var(--t4)/1.35 var(--f-title);color:var(--ch);margin-bottom:6px}
+.it p{font:13px/1.65 var(--f-body);color:var(--choc)}
+.it .bdg{right:-6px;top:-2px;width:46px;rotate:16deg}
+.it.imp .front::after{content:"";position:absolute;right:16px;bottom:-8px;width:22px;height:22px;background:url(bit3.png) center/contain no-repeat}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;background:url(noise.png) 0 0/128px 128px}
+</style></head><body>
+<div class="grain" aria-hidden="true"></div>
+<div class="vp">
+<svg class="far" style="right:-120px;top:300px;width:330px;rotate:-24deg" viewBox="0 0 330 140" aria-hidden="true"><g fill="none" stroke="#2f7d64" stroke-width="3" stroke-linejoin="round"><ellipse cx="165" cy="70" rx="78" ry="52"/><path d="M90 52 30 14l14 56-14 56 60-38M240 52l60-38-14 56 14 56-60-38"/><path d="M120 32c10 26 10 50 0 76M150 20c10 30 10 70 0 100M180 20c10 30 10 70 0 100M210 32c10 26 10 50 0 76"/></g></svg>
+<svg class="far" style="left:-90px;top:620px;width:240px;rotate:30deg" viewBox="0 0 330 140" aria-hidden="true"><g fill="none" stroke="#2f7d64" stroke-width="3" stroke-linejoin="round"><ellipse cx="165" cy="70" rx="78" ry="52"/><path d="M90 52 30 14l14 56-14 56 60-38M240 52l60-38-14 56 14 56-60-38"/></g></svg>
+<div class="app" id="app">
+<img class="drizzle" src="../mc/img/drizzle.png" alt="">
+<div class="hang" style="left:calc(50% - 108px);top:128px"><i style="height:26px"></i><img src="cy-mint.png" alt="" style="width:40px;rotate:84deg"></div>
+<div class="hang" style="left:calc(50% - 80px);top:128px"><i style="height:12px"></i><img src="bit3.png" alt="" style="width:22px"></div>
+<div class="hang" style="left:calc(50% + 70px);top:128px"><i style="height:14px"></i><img src="bit3.png" alt="" style="width:20px"></div>
+<div class="hang" style="left:calc(50% + 92px);top:128px"><i style="height:30px"></i><img src="cy-cocoa.png" alt="" style="width:36px;rotate:-80deg"></div>
+<svg class="ban" viewBox="0 0 236 40" aria-hidden="true"><path d="M18 6H218L206 20 218 34H18L30 20Z" fill="#fffdf6" stroke="#8a5c46" stroke-width="1.3" stroke-linejoin="round"/><path d="M34 10H202M34 30H202" stroke="#c4e8da" stroke-width="2"/><text x="118" y="26" text-anchor="middle" font-family="Script,cursive" font-size="17" fill="#5b3a2c">sweet little memories</text></svg>
+<section class="band">
+ <div class="win-row">
+  <div class="win big"><img class="jar" src="jar.png" alt="糖罐"><img class="bdg" src="cy-cream.png" alt="" style="left:-14px;top:-12px;width:54px;rotate:-20deg"><img class="bdg" src="bit6.png" alt="" style="left:-8px;bottom:-10px;width:30px;rotate:-8deg"></div>
+  <div class="side">
+   <div class="win cal"><i>12月</i><b>10</b><small>星期四</small></div>
+   <div class="win cnt"><em>sweets</em><b>128</b><span>颗记忆</span><img class="bdg" src="bit1.png" alt="" style="right:-10px;top:-12px;width:30px;rotate:24deg"></div>
+  </div>
+ </div>
+ <div class="pills"><button class="on"><i></i>全部</button><button>11月</button><button>10月</button></div>
+</section>
+<div class="list" id="list"></div>
+</div></div>
+<script src="../ui.js?v=68"></script>
+<script src="../mc/mc.js?v=3"></script>
+<script>
+document.getElementById('app').prepend(MC.head({title:'记忆',en:'memory',right:[{label:'搜索',icon:'search'}]}));
+MC.nav('记忆');
+const MEMS=[
+['经历','关系','一起去了新开的甜品店','她点了薄荷巧克力芭菲，说比想象中好吃。走的时候还回头看了一眼橱窗，说下次要试那个开心果的。','11.08',0],
+['经历','茶茶','那本书的结局','看完了那本书，结局让她难过了好久。她问我，如果是我会怎么写。我说我会让他们在最后一页重新遇见。','11.05',0],
+['偏好','茶茶','冬天的热可可','冬天怕冷，最喜欢热热的可可配棉花糖。','11.02',0],
+['约定','关系','吵架了不隔夜','不管多生气，睡前一定要说晚安。','10.31',1],
+['经历','关系','万圣节的故事','给她讲了一个吓人的故事，她假装不怕，其实把被子拉到了下巴。','10.29',0],
+['自述','叶铎','第一次叫我名字','我说过，会一直记得她第一次叫我名字的那天。','10.20',1],
+['事实','茶茶','窗台上的薄荷','宿舍窗台上养了一盆薄荷，叶子长得很快。','10.12',0]];
+const MN={11:'November',10:'October'},CY=['cy-mint.png','cy-cocoa.png','cy-cream.png'];
+const ribbon=(mo)=>`<div class="mon"><svg width="170" height="38" viewBox="0 0 170 38"><path d="M2 4H160L150 19 160 34H2Z" fill="#7cc4ad" stroke="#3f9a80" stroke-width="1.3" stroke-linejoin="round"/><path d="M2 8.5H153M2 29.5H153" stroke="#fffdf6" stroke-width="1.4" opacity=".7"/><text x="14" y="26" font-family="BalooX,ZK" font-size="20" fill="#fffdf6">${mo}</text><text x="${mo>9?42:32}" y="25" font-family="ZK" font-size="15" fill="#fffdf6">月</text><text x="${mo>9?64:54}" y="25" font-family="Script,cursive" font-size="16" fill="#4a3027" opacity=".75">${MN[mo]}</text></svg></div>`;
+let cur=0,h='',k=0;
+MEMS.forEach(m=>{const [mo,d]=m[4].split('.').map(Number);if(mo!==cur){cur=mo;h+=ribbon(mo)}
+ h+=`<article class="it${k%2?' m':''}${m[5]?' imp':''}"><div class="back"></div><div class="dt"><small>${mo}月</small>${d}</div>
+ <div class="front"><span class="kd">${m[0]}<b>${m[1]}</b></span><h3>${m[2]}</h3><p>${m[3]}</p></div>
+ <img class="bdg" src="${CY[k%3]}" alt=""></article>`;k++});
+document.getElementById('list').innerHTML=h;
+</script></body></html>
