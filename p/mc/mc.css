@@ -124,6 +124,7 @@ body{overflow:hidden;color:var(--ink);font-family:var(--f-body)}
 .f input::placeholder{color:#b9a596}
 .f input.mono{font:600 14px/1.4 Baloo,RH,ZK}
 .seg-pick{display:flex;gap:8px;flex-wrap:wrap}
+.f:has(.seg-pick){padding:8px 16px}/* 格式胶囊折行时上下留 8，不贴边 */
 .seg-pick button{font:12px/1 Baloo;font-weight:600;padding:8px 12px;border-radius:16px;background:rgba(233,220,205,.7);color:var(--cocoa)}
 .seg-pick button.on{background:rgba(196,232,218,.9);color:var(--mint-dd)}
 .err{font-size:12px;color:var(--berry-d)}
