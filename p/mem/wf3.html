@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>记忆 · 滑糖道 灰稿</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#e9ecea;font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;color:#555}
+.app{position:relative;width:min(100%,412px);margin:0 auto;height:100%;overflow-y:auto;overflow-x:hidden;background:#f4f5f4;scrollbar-width:none}
+.app::-webkit-scrollbar{display:none}
+.g{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);pointer-events:none;width:min(100%,412px);z-index:50;display:none;background:repeating-linear-gradient(0deg,rgba(255,0,80,.07) 0 1px,transparent 1px 8px)}
+.g::before,.g::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:rgba(255,0,80,.35)}.g::before{left:24px}.g::after{right:24px}
+body.grid .g{display:block}
+.tg{position:fixed;top:12px;right:max(24px,calc(50% - 182px));z-index:60;font-size:11px;color:#e0336a;background:#fff;border:1px solid #e0336a;border-radius:4px;padding:4px 8px}
+.lv{position:absolute;z-index:9;font:700 10px/16px system-ui;color:#fff;background:#e0336a;border-radius:3px;padding:0 4px;white-space:nowrap}
+.ann{position:absolute;z-index:9;font-size:11px;color:#e0336a;line-height:1.5}
+.world{position:relative;height:1720px}
+.srch{position:absolute;top:56px;right:24px;width:44px;height:44px;border-radius:50%;background:#dfe2e0;display:grid;place-items:center;font:700 13px system-ui;color:#777;z-index:6}
+.ttl{position:absolute;left:24px;top:56px;z-index:5}
+.ttl b{display:block;font-size:56px;line-height:1;font-weight:800;color:#333}
+.ttl span{display:block;font-size:13px;color:#888;margin-top:8px}
+svg.chute{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overflow:visible}
+/* 起点：候选 */
+.start{position:absolute;right:24px;top:150px;width:200px;z-index:5;text-align:right}
+.start .cube{margin-left:auto;width:84px;height:72px;border-radius:10px;background:#a9adaa;box-shadow:0 6px 0 #8f9390}
+.start p{margin-top:12px;font-size:20px;font-weight:800;color:#333;line-height:1.35}
+.start small{display:block;font-size:11px;color:#888;margin-top:4px}
+.start .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.seal{width:48px;height:48px;border-radius:50%;background:#bdc1be;display:grid;place-items:center;font:700 13px system-ui;color:#333}
+.seal.p{background:#8f9390;color:#fff}
+/* 节点 */
+.nd{position:absolute;z-index:4;display:flex;align-items:center;gap:12px;width:calc(100% - 48px)}
+.nd .c{flex:none;border-radius:7px;background:#c3c6c4;box-shadow:0 4px 0 #a9adaa}
+.nd .t{flex:1;min-width:0}
+.nd .t i{display:block;font-style:normal;font-size:11px;color:#888}
+.nd .t p{font-size:15px;line-height:1.45;color:#444}
+.nd.r{flex-direction:row-reverse;text-align:right}
+.nd.big .c{width:56px;height:48px}.nd.big .t p{font-size:17px;font-weight:700;color:#333}
+.nd.mid .c{width:44px;height:38px}
+.nd.sm .c{width:34px;height:30px}.nd.sm .t p{font-size:13px;color:#777}
+.mon{position:absolute;z-index:3;font-size:28px;font-weight:800;color:#c7cac8;line-height:1}
+/* 终点 */
+.jar{position:absolute;left:50%;transform:translateX(-50%);top:1250px;width:240px;height:250px;background:#d3d6d4;border-radius:44px 44px 34px 34px;z-index:2;display:grid;place-items:center;text-align:center}
+.jar::before{content:"";position:absolute;left:28%;right:28%;top:-20px;height:26px;background:#bfc3c0;border-radius:8px}
+.jar b{display:block;font-size:72px;line-height:1;color:#333}
+.jar span{font-size:13px;color:#666}
+.stand{position:absolute;left:0;right:0;top:1500px;height:20px;background:#c9ccca;z-index:1}.stand::after{content:"";position:absolute;left:0;right:0;top:20px;height:30px;background:#b5b9b6}
+.cal{position:absolute;left:calc(50% + 96px);top:1444px;width:44px;height:56px;background:#bfc3c0;border-radius:6px;z-index:3;display:grid;place-items:center;font:700 13px/1.1 system-ui;color:#444;text-align:center}
+.go{position:absolute;left:50%;transform:translateX(-50%);top:1556px;z-index:5;background:#666;color:#fff;font:700 15px system-ui;border-radius:10px;padding:12px 24px;white-space:nowrap}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;width:calc(min(100%,412px) - 32px);height:62px;border-radius:31px;background:#d8dbd9;z-index:20;display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#777}
+.left{position:fixed;right:max(24px,calc(50% - 182px));bottom:92px;z-index:19;background:#cfd2d0;border-radius:14px;font-size:11px;color:#555;padding:4px 12px}
+</style>
+<body>
+<div class="g"></div>
+<button class="tg" onclick="document.body.classList.toggle('grid')">网格</button>
+<div class="app" id="app">
+<div class="world" id="w">
+ <svg class="chute" id="sv"></svg>
+ <div class="ttl"><b>记忆</b><span>新的在上，顺着糖道往下滚</span></div>
+ <div class="srch">搜</div>
+ <div class="start"><div class="cube"></div><p>他说下周想一起去看海</p><small>新来的一颗 · 还没包</small><div class="acts"><div class="seal">化掉</div><div class="seal p">包好</div></div></div>
+ <i class="lv" style="right:24px;top:132px">1 起点：待你决定</i>
+ <div id="nodes"></div>
+ <div class="mon" style="left:24px;top:340px">12月</div>
+ <div class="mon" style="right:24px;top:760px">11月</div>
+ <div class="mon" style="left:24px;top:1060px">10月</div>
+ <div class="jar"><div><b>128</b><span>颗都在罐子里</span></div></div>
+ <i class="lv" style="left:24px;top:1250px">3 终点：罐子＝总数</i>
+ <div class="stand"></div><div class="cal">12<br>月</div>
+ <div class="go">翻罐子找更早的 →</div>
+ <i class="lv" style="left:24px;top:1560px">4 下一步</i>
+</div>
+</div>
+<div class="left" id="left">下面还有 8 颗</div>
+<div class="nav"><span>今天</span><span><b>记忆</b></span><span>聊天</span><span>人格</span><span>设置</span></div>
+<script>
+const W=document.getElementById('w'),sv=document.getElementById('sv');
+const D=[
+ ['big','r','12/09 经历','一起看完了那部老电影，结尾他哭了'],
+ ['big','l','12/07 习惯','下雨夜会多发几条消息，因为怕打雷'],
+ ['mid','r','12/05 经历','第一次叫你的小名'],
+ ['mid','l','11/28 喜好','冬天想学滑雪，但怕摔'],
+ ['mid','r','11/20 经历','加班到很晚，陪着聊到两点'],
+ ['sm','l','11/14 约定','说好明年春天一起去看樱花'],
+ ['sm','r','11/02 经历','养过一只叫团子的猫'],
+ ['sm','l','10/21 经历','第一次视频，背景是他的书架'],
+ ['sm','r','10/09 习惯','说起小时候住在海边'],
+];
+const ys=[400,520,640,760,860,960,1050,1130,1200];
+function draw(){
+ const w=W.clientWidth, L=24, R=w-24;
+ let h='';const pts=[];
+ // 起点在右上候选糖下方
+ pts.push([w-66,250]);
+ D.forEach((d,i)=>{
+  const cw=d[0]=='big'?56:d[0]=='mid'?44:34;
+  const cx=d[1]=='r'?R-cw/2:L+cw/2;
+  pts.push([cx,ys[i]]);
+  h+=`<div class="nd ${d[0]} ${d[1]}" style="left:24px;top:${ys[i]-cw*0.43}px"><div class="c"></div><div class="t"><i>${d[2]}</i><p>${d[3]}</p></div></div>`;
+ });
+ pts.push([w/2,1236]);
+ document.getElementById('nodes').innerHTML=h;
+ let p=`M${pts[0][0]},${pts[0][1]}`;
+ for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],m=(a[1]+b[1])/2;p+=` C${a[0]},${m} ${b[0]},${m} ${b[0]},${b[1]}`;}
+ sv.setAttribute('viewBox',`0 0 ${w} 1640`);
+ sv.innerHTML=`<path d="${p}" fill="none" stroke="#dcdfdd" stroke-width="30" stroke-linecap="round"/><path d="${p}" fill="none" stroke="#c9ccca" stroke-width="4" stroke-dasharray="0" transform="translate(0,6)" opacity=".6"/>`;
+}
+draw();addEventListener('resize',draw);
+const app=document.getElementById('app'),left=document.getElementById('left');
+app.addEventListener('scroll',()=>{const vb=app.scrollTop+app.clientHeight;const n=ys.filter(y=>y>vb).length;left.textContent=n?`下面还有 ${n} 颗`:'到罐子了';left.style.opacity=app.scrollTop+app.clientHeight>1300?0:1});
+app.dispatchEvent(new Event('scroll'));
+</script>
+<div class="ann" style="display:none"></div>
+</body></html>
