@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>薄巧组件展厅 · v01 vs v02 并排视觉对照</title>
+<style>
+:root{
+  --bg:#ECF8F3;--ink:#59463F;--muted:#527E6E;--line:#B5D6C8;--paper:#FFFDF5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;padding:20px 18px 36px;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+}
+.bar{
+  max-width:920px;margin:0 auto 18px;display:flex;flex-wrap:wrap;
+  align-items:center;justify-content:space-between;gap:12px;
+  padding-bottom:12px;border-bottom:1px solid var(--line);
+}
+.bar h1{margin:0;font-size:17px;letter-spacing:.06em}
+.bar p{margin:3px 0 0;font-size:12px;color:var(--muted)}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.sizes button{
+  height:36px;padding:0 12px;border:1px solid var(--line);background:var(--paper);
+  color:var(--ink);font:inherit;font-size:12px;font-weight:600;cursor:pointer;
+  border-radius:8px;
+}
+.sizes button[aria-pressed="true"]{
+  background:#D9F0E5;border-color:#527E6E;color:#527E6E;
+}
+.grid{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:24px;align-items:flex-start;
+}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.label{
+  width:100%;display:flex;justify-content:space-between;align-items:baseline;
+  font-size:13px;font-weight:700;color:var(--ink);
+}
+.label span{font-size:11px;font-weight:500;color:var(--muted)}
+iframe{
+  display:block;border:1px solid #A4CBB9;border-radius:14px;background:#ECF8F3;
+  box-shadow:0 0 0 3px #FFFDF5;
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div>
+    <h1>薄巧组件展厅 · v01 / v02 同尺寸并排对照</h1>
+    <p>本地离线打开即可逐像素对比 358×622、390×844、412×715 三个目标视口与交互细节</p>
+  </div>
+  <div class="sizes" role="group" aria-label="切换预览视口尺寸">
+    <button type="button" data-w="358" data-h="622" aria-pressed="false">358 × 622</button>
+    <button type="button" data-w="390" data-h="844" aria-pressed="true">390 × 844（默认）</button>
+    <button type="button" data-w="412" data-h="715" aria-pressed="false">412 × 715</button>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="col">
+    <div class="label">v01 基线稿 <span>showcase/components-v01/index.html</span></div>
+    <iframe id="f-v01" src="../components-v01/index.html" width="390" height="844" title="v01 基线稿"></iframe>
+  </section>
+  <section class="col">
+    <div class="label">v02 美术精修稿 <span>showcase/components-v02/index.html</span></div>
+    <iframe id="f-v02" src="./index.html" width="390" height="844" title="v02 美术精修稿"></iframe>
+  </section>
+</main>
+
+<script>
+const buttons = Array.from(document.querySelectorAll('[data-w]'));
+const frames = [document.getElementById('f-v01'), document.getElementById('f-v02')];
+buttons.forEach(btn => btn.addEventListener('click', () => {
+  const w = btn.dataset.w;
+  const h = btn.dataset.h;
+  buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  frames.forEach(f => { f.width = w; f.height = h; });
+}));
+</script>
+</body>
+</html>
