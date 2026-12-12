@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>薄巧组件展厅 · 02</title>
+<style>
+:root {
+  /* Candidate theme tokens. Preserved from v01 as the single editable source for shared UI values. */
+  --mint-50:#ECF8F3; --mint-100:#D9F0E5; --mint-300:#B3E0D0; --mint-500:#91C8BB; --mint-700:#527E6E;
+  --cream-50:#FFFEF8; --cream-100:#FFFDF5; --cream-200:#F6EEE1; --cream-300:#F1E4D4;
+  --cocoa-300:#B68C78; --cocoa-500:#B49888; --cocoa-700:#79554F; --cocoa-800:#725951; --cocoa-900:#59463F;
+  --bg:var(--mint-50); --paper:var(--cream-100); --text:var(--cocoa-900); --secondary:var(--mint-700); --accent:var(--mint-700);
+  --stroke:var(--cocoa-700); --divider:var(--mint-500); --focus:var(--mint-700);
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px;
+  --hit:44px; --font-small:12px; --font-body:14px; --font-title:30px; --font-label:13px;
+  --ease:cubic-bezier(.23,1,.32,1); --motion:180ms; --nav-width:390px; --nav-active-scale:.91; --nav-idle-scale:.76;
+  --font: "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0;color:var(--text);font-family:var(--font);font-size:var(--font-body);
+  -webkit-tap-highlight-color:transparent;
+  background:
+    radial-gradient(circle at 18% 8%, rgba(255,254,248,.92) 0, transparent 48%),
+    radial-gradient(circle at 86% 14%, rgba(217,240,229,.55) 0, transparent 44%),
+    radial-gradient(circle, rgba(145,200,187,.22) .7px, transparent .8px) 0 0 / 16px 16px,
+    var(--bg);
+}
+button,input{font:inherit;color:inherit}
+button{
+  border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation;
+  min-width:var(--hit);min-height:var(--hit);
+}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+button:disabled{opacity:.42;cursor:default}
+.art-definitions{position:absolute;width:0;height:0;pointer-events:none;overflow:hidden}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+.gallery{width:min(100%,430px);margin:0 auto;padding:20px 18px 26px}
+.masthead{
+  display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  margin-bottom:13px;padding-bottom:8px;
+  border-bottom:1px dashed rgba(145,200,187,.65);
+}
+.masthead h1{
+  margin:0;font-size:18px;letter-spacing:.08em;font-weight:800;color:var(--cocoa-800);
+  display:flex;align-items:baseline;gap:6px;
+}
+.masthead h1 b{
+  font-size:12px;color:var(--secondary);font-weight:700;letter-spacing:.12em;
+  border-bottom:1.5px solid var(--mint-300);padding:0 2px;
+}
+.masthead small{font-size:11px;color:var(--secondary);letter-spacing:.08em;white-space:nowrap}
+
+.stage{
+  overflow:hidden;position:relative;
+  border:1px solid #A9D0C0;
+  border-radius:18px 18px 11px 11px;
+  box-shadow:0 6px 20px rgba(82,126,110,.08), inset 0 0 0 1px rgba(255,253,245,.85);
+  background:#F5FBF6;
+}
+.stage-head{
+  position:relative;isolation:isolate;height:107px;overflow:hidden;
+  background:linear-gradient(180deg,#D6EEE4 0,#F5FBF6 100%);
+}
+.head-bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.head-controls{
+  position:absolute;inset:8px 12px auto;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.head-controls button{display:grid;place-items:center}
+.head-controls button svg{width:38px;height:38px;transition:transform var(--motion) var(--ease)}
+.head-controls button:active svg,.icon-sample:active svg{transform:scale(.9)}
+.head-title{
+  flex:1;position:relative;display:flex;align-items:center;justify-content:center;
+  min-width:0;padding:3px 0;
+}
+.head-title svg{width:100%;max-width:206px;height:66px;overflow:visible}
+.head-title .title-drop{fill:#83B5A4;stroke:#83B5A4;stroke-width:208;stroke-linejoin:round;opacity:.55}
+.head-title .title-shadow{fill:var(--mint-700);stroke:#7EB09F;stroke-width:196;stroke-linejoin:round}
+.head-title .title-white{fill:var(--paper);stroke:var(--paper);stroke-width:138;stroke-linejoin:round}
+.head-title .title-fill{fill:url(#titleCocoa)}
+.head-divider{position:absolute;bottom:0;left:0;width:100%;height:24px;pointer-events:none}
+
+.stage-content{
+  height:125px;display:grid;place-items:center;position:relative;
+  background:linear-gradient(180deg,#F5FBF6 0%,#FCFBF3 100%);
+  isolation:isolate;
+}
+.stage-content:before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle,#9FC9BA .72px,transparent .82px);
+  background-size:11px 11px;opacity:.26;z-index:-1;
+  mask-image:linear-gradient(90deg,#000,transparent 38%,transparent 62%,#000);
+}
+.stage-frame{
+  position:absolute;inset:8px 12px;pointer-events:none;z-index:-1;
+  width:calc(100% - 24px);height:calc(100% - 16px);
+}
+.sample-main{display:flex;align-items:center;justify-content:center;gap:11px;padding:0 16px;min-width:0}
+.sample-badge{position:relative;display:grid;place-items:center;width:62px;height:62px;flex:none}
+.sample-badge-bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.sample-main .sample-art{width:54px;height:54px}
+.sample-copy{min-width:0}
+.sample-main strong{
+  display:block;font-size:20px;font-weight:800;line-height:1.2;
+  letter-spacing:.03em;color:var(--cocoa-900);
+}
+.sample-rule{
+  display:block;width:28px;height:2px;margin:4px 0 4px;
+  background:linear-gradient(90deg,var(--mint-500),var(--cocoa-300));
+  border-radius:1px;opacity:.75;
+}
+.sample-main small{display:block;color:var(--secondary);font-size:12px;letter-spacing:.04em}
+
+.stage-search{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  gap:6px;background:linear-gradient(180deg,#FFFEF8,#F8F4EA);padding:12px 18px;
+}
+.stage-search[hidden],.sample-main[hidden]{display:none}
+.stage-search input{
+  width:100%;min-width:0;height:44px;border:0;
+  border-bottom:1.5px dashed var(--divider);
+  background:transparent;font-size:14px;padding:0 4px;color:var(--cocoa-900);
+}
+.stage-search input::placeholder{color:#9AAEA6}
+.stage-search button svg{width:29px;height:29px}
+
+.nav{position:relative;background:#F5FBF6}
+.nav-art{width:100%;display:block;overflow:visible}
+.nav-hitbox{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.nav-hit{width:100%;height:100%;border-radius:0!important}
+.nav-hit:focus-visible{outline-offset:-3px;border-radius:8px!important}
+.active-halo{opacity:0;transform:translateY(49px) scale(.86);transition:opacity var(--motion) var(--ease),transform var(--motion) var(--ease);transform-box:view-box;transform-origin:0 0}
+.nav-item-art.active .active-halo{opacity:1;transform:translateY(48px) scale(1)}
+.nav-picture{transform:translateY(58px) scale(var(--nav-idle-scale));transition:transform var(--motion) var(--ease);transform-box:view-box;transform-origin:0 0}
+.nav-item-art.active .nav-picture{transform:translateY(47.5px) scale(var(--nav-active-scale))}
+.nav-word{transform:translate(-11.5px,94px) scale(.0115,-.0115);transition:transform var(--motion) var(--ease);transform-box:view-box;transform-origin:0 0}
+.word-edge{fill:var(--mint-700);stroke:#73A897;stroke-width:305;stroke-linejoin:round;opacity:0}
+.word-white{fill:var(--cocoa-800);stroke:var(--paper);stroke-width:155;stroke-linejoin:round}
+.word-fill{fill:var(--cocoa-800)}
+.nav-item-art.active .nav-word{transform:translate(-13.8px,93.2px) scale(.0138,-.0138)}
+.nav-item-art.active .word-edge{opacity:1}
+.nav-item-art.active .word-white{stroke-width:205}
+.nav-item-art.active .word-fill{fill:var(--mint-700)}
+.ribbon{opacity:0;transform:translateY(90px) scale(.92);transition:opacity var(--motion) var(--ease),transform var(--motion) var(--ease);transform-box:view-box;transform-origin:0 0}
+.nav-item-art.active .ribbon{opacity:1;transform:translateY(89px) scale(1)}
+.nav-item-art.pressing .nav-picture{transform:translateY(58px) scale(.70)}
+.nav-item-art.active.pressing .nav-picture{transform:translateY(47.5px) scale(.85)}
+
+.stage-caption{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:8px 2px 17px;font-size:11px;color:var(--secondary);letter-spacing:.02em;
+}
+.stage-caption span:last-child{color:#846C60}
+
+.section-title{
+  display:flex;align-items:center;gap:8px;margin:17px 0 8px;
+  font-weight:800;font-size:15px;letter-spacing:.05em;color:var(--cocoa-800);
+}
+.section-title:before{
+  content:"";display:block;width:9px;height:9px;transform:rotate(45deg);
+  background:var(--mint-300);border:1.2px solid var(--mint-700);
+  box-shadow:inset 0 0 0 1.4px var(--paper);border-radius:1.5px;flex:none;
+}
+.section-title:after{
+  content:"";flex:1;height:1px;margin:0 2px;
+  background:repeating-linear-gradient(90deg,rgba(145,200,187,.75) 0 2px,transparent 2px 5px);
+}
+.section-title span{
+  font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--secondary);
+  order:2;white-space:nowrap;
+}
+
+.icon-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px 6px;
+  background:
+    radial-gradient(circle,rgba(145,200,187,.22) .65px,transparent .75px) 0 0 / 12px 12px,
+    linear-gradient(180deg,#FAFDF6,#EEF7F1);
+  border-top:1px dashed #A9CFC0;border-bottom:1px dashed #A9CFC0;
+  padding:8px 2px 9px;
+}
+.icon-sample{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;min-height:72px;isolation:isolate;
+}
+.icon-sample svg{width:40px;height:40px;transition:transform var(--motion) var(--ease)}
+.icon-sample span{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--cocoa-800)}
+.icon-sample[aria-pressed=true]:before{
+  content:"";position:absolute;width:48px;height:46px;top:3px;z-index:-1;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(255,253,245,.95) 0,rgba(179,224,208,.55) 58%,transparent 76%);
+  border:1px dashed rgba(121,175,157,.55);
+}
+.icon-sample[aria-pressed=true] svg{transform:translateY(-1.5px) scale(1.04)}
+.icon-sample[aria-pressed=true] span{
+  color:var(--mint-700);text-decoration:underline dotted var(--mint-500);text-underline-offset:3px;
+}
+.feedback{min-height:22px;margin:7px 0 2px;text-align:center;font-size:11px;color:var(--secondary);letter-spacing:.02em}
+
+.divider-list{display:grid;gap:6px}
+.divider-row{position:relative;height:35px;display:grid;grid-template-columns:1fr 62px;gap:10px;align-items:center}
+.divider-row svg{display:block;width:100%;height:28px;overflow:visible}
+.divider-row span{font-size:11px;color:var(--cocoa-800);white-space:nowrap;text-align:right;letter-spacing:.03em}
+
+.palette{
+  display:flex;align-items:center;gap:4px;margin-top:20px;padding-top:10px;
+  border-top:1px dashed rgba(180,214,199,.7);font-size:11px;color:var(--secondary);letter-spacing:.04em;
+}
+.swatches{display:flex;gap:4px;margin-left:auto}
+.swatches i{
+  width:15px;height:15px;border-radius:50%;
+  border:1px solid rgba(121,85,79,.28);
+  box-shadow:inset 0 0 0 1.5px rgba(255,253,245,.7);
+}
+.footnote{font-size:11px;line-height:1.55;color:#846C60;margin:8px 0 0}
+.no-select{user-select:none}
+
+@media (max-width:359px){
+  .gallery{padding:12px 10px 18px}
+  .stage-head{height:98px}
+  .head-controls{inset:4px 8px auto}
+  .stage-content{height:112px}
+  .stage-caption{font-size:10px}
+  .icon-grid{gap:2px}
+  .nav-item-art.active .nav-picture{transform:translateY(48.5px) scale(.88)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="art-definitions" aria-hidden="true">
+<defs>
+  <!-- Shared color & texture definitions -->
+  <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#EDF9F4"/>
+    <stop offset=".55" stop-color="#DCF1E8"/>
+    <stop offset="1" stop-color="#C7E6DA"/>
+  </linearGradient>
+  <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#DFF4EB"/>
+    <stop offset=".52" stop-color="#B3E0D0"/>
+    <stop offset="1" stop-color="#8BC4B5"/>
+  </linearGradient>
+  <linearGradient id="mintSoft" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#E8F7F0"/>
+    <stop offset="1" stop-color="#BBE2D3"/>
+  </linearGradient>
+  <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#FFFEF8"/>
+    <stop offset=".68" stop-color="#F9F3E7"/>
+    <stop offset="1" stop-color="#EFE2D1"/>
+  </linearGradient>
+  <linearGradient id="paperShade" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#FFFDF6"/>
+    <stop offset=".55" stop-color="#F6EEE1"/>
+    <stop offset="1" stop-color="#E7D8C9"/>
+  </linearGradient>
+  <linearGradient id="choco" x1="0" y1="0" x2=".85" y2="1">
+    <stop stop-color="#BF947F"/>
+    <stop offset=".52" stop-color="#9A7263"/>
+    <stop offset="1" stop-color="#76534C"/>
+  </linearGradient>
+  <linearGradient id="titleCocoa" x1="0" y1="1" x2="0" y2="0">
+    <stop stop-color="#5B443E"/>
+    <stop offset=".55" stop-color="#72574F"/>
+    <stop offset="1" stop-color="#8B695E"/>
+  </linearGradient>
+  <linearGradient id="icing" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#FAFFF9"/>
+    <stop offset="1" stop-color="#C3E5D7"/>
+  </linearGradient>
+  <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#8B736D"/>
+    <stop offset=".52" stop-color="#695654"/>
+    <stop offset="1" stop-color="#514246"/>
+  </linearGradient>
+  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#C8EBC2"/>
+    <stop offset=".55" stop-color="#9BD1B3"/>
+    <stop offset="1" stop-color="#77B196"/>
+  </linearGradient>
+
+  <!-- Textile & stationery surface patterns -->
+  <pattern id="check" width="12" height="12" patternUnits="userSpaceOnUse">
+    <rect width="12" height="12" fill="#F8FCF5"/>
+    <rect width="6" height="12" fill="#B5DED0" opacity=".42"/>
+    <rect width="12" height="6" fill="#B5DED0" opacity=".42"/>
+    <path d="M0 6H12M6 0V12" stroke="#FFFFFF" stroke-width=".45" opacity=".55"/>
+  </pattern>
+  <pattern id="smallcheck" width="5" height="5" patternUnits="userSpaceOnUse">
+    <rect width="5" height="5" fill="#F3FAF0"/>
+    <rect width="2.5" height="5" fill="#8DCBB9" opacity=".48"/>
+    <rect width="5" height="2.5" fill="#8DCBB9" opacity=".48"/>
+    <path d="M0 2.5H5M2.5 0V5" stroke="#FFFFFF" stroke-width=".25" opacity=".45"/>
+  </pattern>
+  <pattern id="stripe" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+    <rect width="7" height="7" fill="#AAD9CA"/>
+    <rect width="2.2" height="7" fill="#EDF9F1" opacity=".88"/>
+    <rect x="3.1" width=".55" height="7" fill="#FFFDF5" opacity=".65"/>
+  </pattern>
+  <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
+    <circle cx="1.8" cy="1.8" r=".68" fill="#97BFB0" opacity=".58"/>
+  </pattern>
+  <pattern id="crumble" width="15" height="12" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="4" r=".78" fill="#B28C7E" opacity=".5"/>
+    <path d="M11 8l2 -1 1 1.8-2 1Z" fill="#866057" opacity=".38"/>
+    <circle cx="8" cy="2.2" r=".42" fill="#9E796C" opacity=".42"/>
+  </pattern>
+  <pattern id="microLinen" width="4" height="4" patternUnits="userSpaceOnUse">
+    <path d="M0 .7H4M.7 0V4" stroke="#B79E8D" stroke-width=".16" opacity=".32"/>
+  </pattern>
+  <pattern id="sugarDots" width="5.5" height="5.5" patternUnits="userSpaceOnUse">
+    <circle cx="1.2" cy="1.2" r=".36" fill="#FFFFFF" opacity=".85"/>
+    <circle cx="3.8" cy="3.8" r=".26" fill="#88BFAE" opacity=".55"/>
+  </pattern>
+
+  <clipPath id="stripclip">
+    <path d="M0 32 Q18 29 34 33 T70 33 T106 33 T142 33 T178 33 T214 33 T250 33 T286 33 T322 33 T358 33 T390 32V116H0Z"/>
+  </clipPath>
+
+  <!-- Vector glyph paths preserved verbatim from v01 -->
+  <g id="word-home"><path d="M438 836V61C438 41 430 34 408 34C386 33 312 33 246 36C265 3 287 -54 294 -88C391 -89 460 -85 507 -66C552 -46 569 -13 569 61V836ZM678 573C758 426 834 237 854 115L986 167C960 293 878 475 796 617ZM176 606C155 475 103 300 22 198C55 184 110 156 140 135C224 246 278 433 312 583Z" transform="translate(0,0)"/><path d="M251 706H779V646H251ZM303 225C328 235 362 240 521 252V193H285V98H521V29H217V-66H950V29H638V98H879V193H638V260L779 269C801 248 820 227 833 210L930 268C895 309 830 364 771 409H928V504H251V513V549H900V803H130V513C130 353 122 127 24 -28C56 -40 109 -70 133 -89C216 46 242 245 249 409H386C360 385 337 366 326 358C305 342 286 331 268 328C280 299 297 247 303 225ZM644 385 684 354 459 342C486 363 512 386 536 409H685Z" transform="translate(1000,0)"/></g>
+  <g id="word-chat"><path d="M24 152 46 52 255 89V-90H348V106L388 114L384 166C397 149 415 116 421 97C433 108 453 120 528 146C503 80 458 20 382 -23C405 -41 435 -74 449 -95C634 20 659 215 659 371V665H563V372C563 333 562 290 555 246L507 233V666C562 695 628 736 685 776L596 848C549 804 468 747 411 715V250C411 210 398 188 383 177L381 206L348 201V705H392V812H43V705H83V160ZM793 180V654H851V192C851 183 848 179 840 179ZM696 752V-90H793V165C803 142 812 111 814 91C858 91 889 93 912 108C937 124 942 151 942 190V752ZM174 705H255V599H174ZM174 501H255V395H174ZM174 297H255V186L174 174Z" transform="translate(0,0)"/><path d="M64 481V358H401C360 231 261 100 29 19C55 -5 92 -55 108 -84C334 -1 447 126 503 259C586 94 709 -22 897 -82C915 -48 951 4 980 30C784 81 656 197 585 358H936V481H553C554 507 555 532 555 556V659H897V783H101V659H429V558C429 534 428 508 426 481Z" transform="translate(1000,0)"/></g>
+  <g id="word-memory"><path d="M102 760C159 709 234 635 267 588L353 673C315 718 238 787 182 834ZM38 543V428H184V120C184 66 155 27 133 9C152 -9 184 -53 195 -78C213 -56 245 -29 417 96C405 119 388 169 381 201L303 147V543ZM413 785V666H791V462H434V91C434 -38 476 -73 610 -73C638 -73 768 -73 798 -73C922 -73 957 -24 972 149C938 158 886 178 858 199C851 65 843 42 789 42C758 42 649 42 623 42C567 42 558 49 558 92V349H791V300H912V785Z" transform="translate(0,0)"/><path d="M67 652C60 568 42 456 19 389L113 355C137 433 154 552 158 640ZM166 850V-89H282V601C304 548 324 491 332 452L420 493C407 543 373 623 342 684L282 659V850ZM396 768V655H725C379 240 360 164 360 91C360 -2 425 -64 576 -64H777C902 -64 948 -20 963 200C930 206 888 222 856 239C851 78 836 51 786 51H572C514 51 480 67 480 105C480 155 506 228 930 713C936 719 941 726 944 731L869 772L842 768Z" transform="translate(1000,0)"/></g>
+  <g id="word-role"><path d="M421 848C417 678 436 228 28 10C68 -17 107 -56 128 -88C337 35 443 217 498 394C555 221 667 24 890 -82C907 -48 941 -7 978 22C629 178 566 553 552 689C556 751 558 805 559 848Z" transform="translate(0,0)"/><path d="M593 641H759C736 597 707 557 674 520C639 556 610 595 588 633ZM177 850V643H45V532H167C138 411 83 274 21 195C39 166 66 119 77 87C114 138 148 212 177 293V-89H290V374C312 339 333 302 345 277L354 290C374 266 395 234 406 211L458 232V-90H569V-55H778V-87H894V241L912 234C927 263 961 310 985 333C897 358 821 398 758 445C824 520 877 609 911 713L835 748L815 744H653C665 769 677 794 687 819L572 851C536 753 474 658 402 588V643H290V850ZM569 48V185H778V48ZM564 286C604 310 642 337 678 368C714 338 753 310 796 286ZM522 545C543 511 568 478 597 446C532 393 457 350 376 321L410 368C393 390 317 482 290 508V532H377C402 512 432 484 447 467C472 490 498 516 522 545Z" transform="translate(1000,0)"/></g>
+  <g id="word-settings"><path d="M100 764C155 716 225 647 257 602L339 685C305 728 231 793 177 837ZM35 541V426H155V124C155 77 127 42 105 26C125 3 155 -47 165 -76C182 -52 216 -23 401 134C387 156 366 202 356 234L270 161V541ZM469 817V709C469 640 454 567 327 514C350 497 392 450 406 426C550 492 581 605 581 706H715V600C715 500 735 457 834 457C849 457 883 457 899 457C921 457 945 458 961 465C956 492 954 535 951 564C938 560 913 558 897 558C885 558 856 558 846 558C831 558 828 569 828 598V817ZM763 304C734 247 694 199 645 159C594 200 553 249 522 304ZM381 415V304H456L412 289C449 215 495 150 550 95C480 58 400 32 312 16C333 -9 357 -57 367 -88C469 -64 562 -30 642 20C716 -30 802 -67 902 -91C917 -58 949 -10 975 16C887 32 809 59 741 95C819 168 879 264 916 389L842 420L822 415Z" transform="translate(0,0)"/><path d="M664 734H780V676H664ZM441 734H555V676H441ZM220 734H331V676H220ZM168 428V21H51V-63H953V21H830V428H528L535 467H923V554H549L555 595H901V814H105V595H432L429 554H65V467H420L414 428ZM281 21V60H712V21ZM281 258H712V220H281ZM281 319V355H712V319ZM281 161H712V121H281Z" transform="translate(1000,0)"/></g>
+
+  <!-- Active nav flat doily halo (replaces harsh glow, enhances focus) -->
+  <g id="active-halo">
+    <circle r="33.5" fill="#FFFDF5" fill-opacity=".62"/>
+    <circle r="31" fill="none" stroke="#98C9B9" stroke-width=".75" stroke-dasharray="1.8 2.4" opacity=".82"/>
+    <circle r="27" fill="#E3F5ED" fill-opacity=".42"/>
+  </g>
+
+  <!-- Refined short active ribbon under selected nav label -->
+  <g id="active-ribbon">
+    <path d="M-32 -1.2 Q-17 -4.6 0 -1.2 Q16 1.4 31 -4.4 L25.5 3.2 31 9.6 Q17 6.4 0 9.6 Q-16 6.4 -31 10.4 L-25.5 3.2Z" fill="url(#stripe)" stroke="#75A595" stroke-width=".85" stroke-linejoin="round"/>
+    <path d="M-26.8 .2 Q-15 -2.2 0 .8 Q15 2.8 26.8 -2 M-26.8 8.2 Q-15 4.4 0 7.4 Q15 4.4 26.8 7.2" stroke="#FAFFF7" stroke-width=".7" fill="none"/>
+    <path d="M-25.5 3.2 L-20.5 4.3 M25.5 3.2 L20.5 4.3" stroke="#6B9E8C" stroke-width=".65" fill="none"/>
+    <circle cx="-22" cy="3.8" r=".7" fill="#FFFDF5"/>
+    <circle cx="22" cy="3.8" r=".7" fill="#FFFDF5"/>
+  </g>
+
+  <!-- 8 Basic Action Icons (unified Japanese die-cut sticker & stationery craft) -->
+  <g id="act-back">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-20.5 0 -7.5 -12.8 -7.5 -5.2 Q5.5 -8.2 17 -14.2 L12.8 -3.8 20.5 2.4 Q5.5 9.2 -7.5 6.2 L-7.5 13.4Z" fill="#FFFDF5" stroke="#FFFDF5" stroke-width="4.2"/>
+      <path d="M-20 0 -8 -12 -8 -5 Q5 -8 16.5 -13.8 L12.4 -3.8 20 2.2 Q5 8.8 -8 5.8 L-8 12.8Z" fill="url(#stripe)" stroke="#689283" stroke-width="1.35"/>
+      <path d="M-16.5 0 -9.2 -7.2 M-4.5 -2.8 Q5 -4.2 13.2 -9.4" stroke="#FFFDF5" stroke-width="1.05" fill="none"/>
+      <path d="M-5.5 3.8 Q4.5 6.2 15 1.8" stroke="#75A695" stroke-width=".6" stroke-dasharray="1.4 1.6" fill="none"/>
+      <path d="M-11.5 0 -4.2 -6.2V-2.2H6.2V2.6H-4.2V6.6Z" fill="#FFFDF5" stroke="#6D534B" stroke-width="1.05"/>
+      <path d="M-8.5 -.4 -5 -3.4" stroke="#B3E0D0" stroke-width=".75" fill="none"/>
+    </g>
+  </g>
+
+  <g id="act-search">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 7 16.5 17.5" stroke="#FFFDF5" stroke-width="9.4"/>
+      <path d="M6 7 16.5 17.5" stroke="#74524C" stroke-width="6.4"/>
+      <path d="M7 8 16.2 17.2" stroke="url(#choco)" stroke-width="3.4"/>
+      <path d="M10.4 9.8l-1.9 2.7m4.8-.6-1.9 2.7" stroke="#FFF5E6" stroke-width=".95"/>
+      <circle cx="-5" cy="-5" r="12.6" fill="#FFFDF5" stroke="#FFFDF5" stroke-width="4.2"/>
+      <circle cx="-5" cy="-5" r="12" fill="url(#mint)" stroke="#74524C" stroke-width="1.45"/>
+      <circle cx="-5" cy="-5" r="10.2" fill="none" stroke="#F6FFF9" stroke-width=".6" stroke-dasharray="1.4 1.8" opacity=".85"/>
+      <circle cx="-5" cy="-5" r="8.4" fill="#F7FFF9" fill-opacity=".86" stroke="#7AB3A4" stroke-width=".85"/>
+      <path d="M-10.8 -6.2 Q-8.8 -11.6 -3.2 -11.6 M-9.6 -.4 l7.4 -9.2" stroke="#FFFFFF" stroke-width="1.15" fill="none"/>
+      <path d="M-4.6 1.8 q2.6 1.2 4.6-1.4" fill="none" stroke="#99C7B7" stroke-width=".75"/>
+      <path d="M13 -14.5l1.35 3.1 3.1 1.35-3.1 1.35-1.35 3.1-1.35-3.1-3.1-1.35 3.1-1.35Z" fill="#FFFDF5" stroke="#75B0A1" stroke-width=".75"/>
+    </g>
+  </g>
+
+  <g id="act-add">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-6.2-19H6.2V-6.2H19V6.2H6.2V19H-6.2V6.2H-19V-6.2H-6.2Z" fill="#FFFDF5" stroke="#FFFDF5" stroke-width="5"/>
+      <path d="M-6-17.2Q0-19.8 6-17.2V-6H17.2Q19.8 0 17.2 6H6V17.2Q0 19.8-6 17.2V6H-17.2Q-19.8 0-17.2-6H-6Z" fill="url(#choco)" stroke="#6F514A" stroke-width="1.35"/>
+      <path d="M-3.7-14.2H3.7V-3.7H14.2V3.7H3.7V14.2H-3.7V3.7H-14.2V-3.7H-3.7Z" fill="url(#mint)" stroke="#F6E9DC" stroke-width="1.05"/>
+      <path d="M-2.2-12.2H1.6M-12.2-2.2H-6M6.8-2.2H12M-2.2 6.8v5.2" stroke="#FAFFF9" stroke-width=".95"/>
+      <circle cx="0" cy="0" r="1.4" fill="#FFFDF5" stroke="#7AB3A3" stroke-width=".5"/>
+    </g>
+  </g>
+
+  <g id="act-edit">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-16.8 10.6 -19 19 -10.2 17 15.2 -8.4 8.2 -15.4Z" fill="#FFFDF5" stroke="#FFFDF5" stroke-width="4.6"/>
+      <path d="M-16.6 10.8 -18.8 18.8 -10.4 16.8 14.8 -8.4 8 -15.2Z" fill="url(#stripe)" stroke="#70554E" stroke-width="1.35"/>
+      <path d="M-16.6 10.8 -18.8 18.8 -10.4 16.8Z" fill="#EAD0B6" stroke="#70554E" stroke-width="1.05"/>
+      <path d="M-18.8 18.8l4.1-1-3.1-3.1Z" fill="#684E47"/>
+      <path d="M8-15.2l3.2-3.2q2-1.9 4 0l3.6 3.6q1.9 2 0 4l-3.8 2.6Z" fill="url(#choco)" stroke="#70554E" stroke-width="1.2"/>
+      <path d="M5.4-12.6l7.2 7.2" stroke="#FFFDF5" stroke-width="2.1"/>
+      <path d="M4.8-12l7.2 7.2" stroke="#85B6A6" stroke-width=".75"/>
+      <path d="M-13.2 11.4 8.8 -10.6" stroke="#FAFFF8" stroke-width="1.15"/>
+      <path d="M-4 19.2q6.5-3.4 13.8 -.2" fill="none" stroke="#7AA899" stroke-width="1.2" stroke-dasharray="2.4 2.2"/>
+    </g>
+  </g>
+
+  <g id="act-save">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-19" y="-9.5" width="38" height="23.5" rx="2.8" fill="#FFFDF5" stroke="#FFFDF5" stroke-width="5"/>
+      <rect x="-18.6" y="-9" width="37.2" height="22.8" rx="2.6" fill="url(#paperShade)" stroke="#75534C" stroke-width="1.35"/>
+      <rect x="-18.6" y="-9" width="37.2" height="22.8" rx="2.6" fill="url(#microLinen)" opacity=".65"/>
+      <path d="M-17.2 12.6 -3.2 -.2 M17.2 12.6 3.2 -.2" stroke="#BEA592" stroke-width=".95"/>
+      <path d="M-18.4 -8.8 0 6.2 18.4 -8.8Z" fill="url(#smallcheck)" stroke="#75534C" stroke-width="1.2"/>
+      <path d="M-15.2 -7.2 0 4.2 15.2 -7.2" fill="none" stroke="#FFFDF5" stroke-width=".7" stroke-dasharray="1.5 1.4"/>
+      <path d="M0 9.4C-11.2 2.4-4.8-5.6 0-.8C4.8-5.6 11.2 2.4 0 9.4Z" fill="url(#choco)" stroke="#6F514A" stroke-width="1.1"/>
+      <path d="M-3.8 1.1Q-3.6-1.8-1-1" stroke="#FAEADF" stroke-width="1" fill="none"/>
+    </g>
+  </g>
+
+  <g id="act-delete">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-14.2-9H14.2L11.2 17.2H-11.2Z" fill="#FFFDF5" stroke="#FFFDF5" stroke-width="5"/>
+      <path d="M-13.8-8.8H13.8L10.8 16.8H-10.8Z" fill="url(#smallcheck)" stroke="#75534C" stroke-width="1.35"/>
+      <path d="M-7.5-4l1 16.2 M0-4v16.2 M7.5-4 l-1 16.2" stroke="#7FA898" stroke-width="1"/>
+      <path d="M-10.8 13.6h21.6" stroke="#FFFDF5" stroke-width=".85" opacity=".85"/>
+      <path d="M-16.6-11q0-2.8 2.8-2.8h8.6v-2.6q5.2-3 10.4 0v2.6h8.6q2.8 0 2.8 2.8v2.8H-16.6Z" fill="url(#choco)" stroke="#75534C" stroke-width="1.2"/>
+      <path d="M-13-11.6h26" stroke="#E2C3AC" stroke-width=".95"/>
+      <circle cx="-11.5" cy="-11.6" r=".6" fill="#FFF4E6"/>
+      <circle cx="11.5" cy="-11.6" r=".6" fill="#FFF4E6"/>
+    </g>
+  </g>
+
+  <g id="act-more">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-21 0Q-21-7.5-13-7.2Q-8-12.2 0-7.2Q8-12.2 13-7.2Q21-7.5 21 0Q21 7.8 13 7.2Q8 12.2 0 7.2Q-8 12.2-13 7.2Q-21 7.8-21 0Z" fill="#FFFDF5" stroke="#FFFDF5" stroke-width="4.4"/>
+      <path d="M-20.5 0Q-20.5-7.2-12.8-7Q-7.8-11.8 0-7Q7.8-11.8 12.8-7Q20.5-7.2 20.5 0Q20.5 7.4 12.8 7Q7.8 11.8 0 7Q-7.8 11.8-12.8 7Q-20.5 7.4-20.5 0Z" fill="url(#paperShade)" stroke="#78A495" stroke-width="1.15"/>
+      <path d="M-17.8 0Q-17.5-4.8-12-4.8Q-7.5-8.4 0-4.8Q7.5-8.4 12-4.8Q17.5-4.8 17.8 0Q17.5 4.8 12 4.8Q7.5 8.4 0 4.8Q-7.5 8.4-12 4.8Q-17.5 4.8-17.8 0Z" fill="none" stroke="#B7DDD0" stroke-width=".6" stroke-dasharray="1.3 1.5"/>
+      <circle cx="-11.6" cy="0" r="3.5" fill="url(#choco)" stroke="#6F514A" stroke-width=".75"/>
+      <circle cx="-12.6" cy="-1.1" r=".88" fill="#FFF5E6"/>
+      <circle cx="0" cy="0" r="3.5" fill="url(#choco)" stroke="#6F514A" stroke-width=".75"/>
+      <circle cx="-1" cy="-1.1" r=".88" fill="#FFF5E6"/>
+      <circle cx="11.6" cy="0" r="3.5" fill="url(#choco)" stroke="#6F514A" stroke-width=".75"/>
+      <circle cx="10.6" cy="-1.1" r=".88" fill="#FFF5E6"/>
+    </g>
+  </g>
+
+  <g id="act-close">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-13-13 13 13M13-13-13 13" stroke="#FFFDF5" stroke-width="13.2"/>
+      <path d="M-13-13 13 13M13-13-13 13" stroke="#75534C" stroke-width="9.4"/>
+      <path d="M-13-13 13 13M13-13-13 13" stroke="#C39B84" stroke-width="6.6"/>
+      <path d="M-11.5-14.2l-2.6 2.6m5.6 1.2-2.6 2.6m20.6 18-2.6 2.6m5.4-5.4-2.6 2.6M11.5-14.2l2.6 2.6m-5.6 1.2 2.6 2.6M-11.5 14.2l-2.6-2.6m5.6-1.2-2.6-2.6" stroke="#F4DEC6" stroke-width=".85"/>
+      <!-- Neat tiny mint bow-knot at center -->
+      <path d="M-1.2-.2 Q-6.8-4.5 -5.8 0.6 Q-5.2 4.2 -1 1.2 Z M1.2-.2 Q6.8-4.5 5.8 0.6 Q5.2 4.2 1 1.2 Z" fill="url(#mint)" stroke="#659182" stroke-width=".85"/>
+      <circle cx="0" cy=".4" r="1.9" fill="#FFFDF5" stroke="#659182" stroke-width=".75"/>
+    </g>
+  </g>
+
+  <!-- 3 Decorative Dividers -->
+  <g id="divider-wave">
+    <path d="M0 12Q15 2.5 30 12T60 12T90 12T120 12T150 12T180 12T210 12T240 12T270 12T300 12T330 12T360 12T390 12V24H0Z" fill="url(#check)"/>
+    <path d="M0 12Q15 2.5 30 12T60 12T90 12T120 12T150 12T180 12T210 12T240 12T270 12T300 12T330 12T360 12T390 12" stroke="#FFFDF5" stroke-width="4.4" fill="none"/>
+    <path d="M0 12Q15 2.5 30 12T60 12T90 12T120 12T150 12T180 12T210 12T240 12T270 12T300 12T330 12T360 12T390 12" stroke="#8CC2B4" stroke-width=".9" fill="none"/>
+    <g fill="#FFFDF5" stroke="#8BB9A9" stroke-width=".4">
+      <circle cx="15" cy="11.2" r="1.15"/><circle cx="75" cy="11.2" r="1.15"/><circle cx="135" cy="11.2" r="1.15"/>
+      <circle cx="195" cy="11.2" r="1.15"/><circle cx="255" cy="11.2" r="1.15"/><circle cx="315" cy="11.2" r="1.15"/><circle cx="375" cy="11.2" r="1.15"/>
+    </g>
+    <path d="M0 21H390" stroke="#7CA899" stroke-width=".65" stroke-dasharray="1.8 3" opacity=".82"/>
+  </g>
+
+  <g id="divider-beads">
+    <path d="M8 9Q78 19 144 10L172 9M218 9L246 10Q312 19 382 9" stroke="#A9CEBF" stroke-width="1.05" fill="none"/>
+    <path d="M8 10.6Q78 20.6 144 11.6L172 10.6M218 10.6L246 11.6Q312 20.6 382 10.6" stroke="#FFFDF5" stroke-width=".6" fill="none" opacity=".8"/>
+    <circle cx="10" cy="9.00" r="2.1" fill="#FFFDF5" stroke="#96B2A4" stroke-width=".42"/>
+    <circle cx="19" cy="9.13" r="1.35" fill="#B3E0D0" stroke="#8FB2A3" stroke-width=".4"/>
+    <circle cx="28" cy="9.42" r="1.35" fill="#B68C78" stroke="#8D6E62" stroke-width=".4"/>
+    <circle cx="37" cy="9.84" r="2.1" fill="#FFFDF5" stroke="#96B2A4" stroke-width=".42"/>
+    <circle cx="46" cy="10.37" r="1.35" fill="#B3E0D0" stroke="#8FB2A3" stroke-width=".4"/>
+    <circle cx="55" cy="10.95" r="1.35" fill="#B68C78" stroke="#8D6E62" stroke-width=".4"/>
+    <circle cx="64" cy="11.53" r="2.1" fill="#FFFDF5" stroke="#96B2A4" stroke-width=".42"/>
+    <circle cx="73" cy="12.07" r="1.35" fill="#B3E0D0" stroke="#8FB2A3" stroke-width=".4"/>
+    <circle cx="82" cy="12.52" r="1.35" fill="#B68C78" stroke="#8D6E62" stroke-width=".4"/>
+    <circle cx="91" cy="12.83" r="2.1" fill="#FFFDF5" stroke="#96B2A4" stroke-width=".42"/>
+    <circle cx="100" cy="12.99" r="1.35" fill="#B3E0D0" stroke="#8FB2A3" stroke-width=".4"/>
+    <circle cx="109" cy="12.97" r="1.35" fill="#B68C78" stroke="#8D6E62" stroke-width=".4"/>
+    <circle cx="118" cy="12.78" r="2.1" fill="#FFFDF5" stroke="#96B2A4" stroke-width=".42"/>
+    <circle cx="127" cy="12.43" r="1.35" fill="#B3E0D0" stroke="#8FB2A3" stroke-width=".4"/>
+    <circle cx="136" cy="11.97" r="1.35" fill="#B68C78" stroke="#8D6E62" stroke-width=".4"/>
+    <circle cx="145" cy="11.41" r="2.1" fill="#FFFDF5" stroke="#96B2A4" stroke-width=".42"/>
+    <circle cx="154" cy="10.82" r="1.35" fill="#B3E0D0" stroke="#8FB2A3" stroke-width=".4"/>
+    <circle cx="163" cy="10.25" r="1.35" fill="#B68C78" stroke="#8D6E62" stroke-width=".4"/>
+    <circle cx="226" cy="9.73" r="2.1" fill="#FFFDF5" stroke="#96B2A4" stroke-width=".42"/>
+    <circle cx="235" cy="10.24" r="1.35" fill="#B3E0D0" stroke="#8FB2A3" stroke-width=".4"/>
+    <circle cx="244" cy="10.81" r="1.35" fill="#B68C78" stroke="#8D6E62" stroke-width=".4"/>
+    <circle cx="253" cy="11.40" r="2.1" fill="#FFFDF5" stroke="#96B2A4" stroke-width=".42"/>
+    <circle cx="262" cy="11.95" r="1.35" fill="#B3E0D0" stroke="#8FB2A3" stroke-width=".4"/>
+    <circle cx="271" cy="12.43" r="1.35" fill="#B68C78" stroke="#8D6E62" stroke-width=".4"/>
+    <circle cx="280" cy="12.77" r="2.1" fill="#FFFDF5" stroke="#96B2A4" stroke-width=".42"/>
+    <circle cx="289" cy="12.97" r="1.35" fill="#B3E0D0" stroke="#8FB2A3" stroke-width=".4"/>
+    <circle cx="298" cy="12.99" r="1.35" fill="#B68C78" stroke="#8D6E62" stroke-width=".4"/>
+    <circle cx="307" cy="12.84" r="2.1" fill="#FFFDF5" stroke="#96B2A4" stroke-width=".42"/>
+    <circle cx="316" cy="12.53" r="1.35" fill="#B3E0D0" stroke="#8FB2A3" stroke-width=".4"/>
+    <circle cx="325" cy="12.08" r="1.35" fill="#B68C78" stroke="#8D6E62" stroke-width=".4"/>
+    <circle cx="334" cy="11.55" r="2.1" fill="#FFFDF5" stroke="#96B2A4" stroke-width=".42"/>
+    <circle cx="343" cy="10.96" r="1.35" fill="#B3E0D0" stroke="#8FB2A3" stroke-width=".4"/>
+    <circle cx="352" cy="10.38" r="1.35" fill="#B68C78" stroke="#8D6E62" stroke-width=".4"/>
+    <circle cx="361" cy="9.85" r="2.1" fill="#FFFDF5" stroke="#96B2A4" stroke-width=".42"/>
+    <circle cx="370" cy="9.42" r="1.35" fill="#B3E0D0" stroke="#8FB2A3" stroke-width=".4"/>
+    <circle cx="379" cy="9.13" r="1.35" fill="#B68C78" stroke="#8D6E62" stroke-width=".4"/>
+    <!-- Center double-layered mint heart charm -->
+    <path d="M195 18.2C174.5 7.4 187.5-2.6 195 4.8C202.5-2.6 215.5 7.4 195 18.2Z" fill="#FFFDF5" stroke="#FFFDF5" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M195 17.4C176 7.4 188-1.8 195 5C202-1.8 214 7.4 195 17.4Z" fill="url(#mint)" stroke="#628E7F" stroke-width=".9" stroke-linejoin="round"/>
+    <path d="M189.2 5.2q-3.6 1-2.8 4" stroke="#FFFDF5" fill="none" stroke-width="1.15" stroke-linecap="round"/>
+    <path d="M177.5 6.8l1.6 2.8 2.8 1.6-2.8 1.6-1.6 2.8-1.6-2.8-2.8-1.6 2.8-1.6ZM212.5 6.8l1.6 2.8 2.8 1.6-2.8 1.6-1.6 2.8-1.6-2.8-2.8-1.6 2.8-1.6Z" fill="#FFFDF5" stroke="#88B2A3" stroke-width=".6" stroke-linejoin="round"/>
+  </g>
+
+  <g id="divider-crumb">
+    <path d="M6 11.5H168M222 11.5H384" stroke="#B69988" stroke-width=".9" stroke-dasharray="1.1 3.2" stroke-linecap="round"/>
+    <path d="M6 14.2H168M222 14.2H384" stroke="#CBE5DA" stroke-width=".75"/>
+    <circle cx="168" cy="12.8" r="1.35" fill="#FFFDF5" stroke="#8EB8A8" stroke-width=".55"/>
+    <circle cx="222" cy="12.8" r="1.35" fill="#FFFDF5" stroke="#8EB8A8" stroke-width=".55"/>
+    <g transform="translate(195 12) rotate(-8)">
+      <rect x="-10" y="-6.8" width="20" height="13.6" rx="2" fill="#FFFDF5" stroke="#FFFDF5" stroke-width="2.4"/>
+      <rect x="-9.2" y="-6.2" width="18.4" height="12.4" rx="1.6" fill="url(#choco)" stroke="#74514B" stroke-width=".95"/>
+      <path d="M0-5.4v10.8M-8.4 0H8.4" stroke="#6B4A44" stroke-width=".75"/>
+      <path d="M-7.4-4.2h5.4M2-4.2h5.4M-7.4 1.6h4.2" stroke="#E8CBB5" stroke-width=".65" stroke-linecap="round"/>
+      <path d="M7 2.8q6.8-8.6 12.2-2.6q-3.2 5.8-12.2 2.6Z" fill="url(#leaf)" stroke="#628E7E" stroke-width=".75" stroke-linejoin="round"/>
+      <path d="M9.5 2.4l6.2-2.4" stroke="#EDF9E2" stroke-width=".6" stroke-linecap="round"/>
+    </g>
+    <path d="M177.5 7.2l1.2 2.9 2.9 1.2-2.9 1.2-1.2 2.9-1.2-2.9-2.9-1.2 2.9-1.2Z" fill="#FFFDF5" stroke="#8EC2B4" stroke-width=".65"/>
+  </g>
+
+  <!-- Continuous Wavy Nav Background (refined lace eyelets & paper-linen weave) -->
+  <g id="nav-background">
+    <rect width="390" height="116" fill="#F5FBF6"/>
+    <rect width="390" height="36" fill="url(#dots)" opacity=".4"/>
+    <rect width="390" height="34" fill="url(#sugarDots)" opacity=".55"/>
+    <path d="M0 27 Q20 22 39 30T78 29T117 29T156 30T195 28T234 30T273 28T312 30T351 29T390 27V116H0Z" fill="#FDFBF2" stroke="#B7D9CB" stroke-width=".85"/>
+    <g clip-path="url(#stripclip)">
+      <rect y="30" width="390" height="86" fill="url(#back)"/>
+      <rect y="30" width="390" height="86" fill="url(#check)" opacity=".54"/>
+      <rect y="30" width="390" height="86" fill="url(#microLinen)" opacity=".45"/>
+      <path d="M0 36Q65 50 136 38T273 38T390 35V97Q340 83 273 96T136 96T0 92Z" fill="#FFFCF5" opacity=".72"/>
+      <path d="M0 105Q15 95.5 30 105T60 105T90 105T120 105T150 105T180 105T210 105T240 105T270 105T300 105T330 105T360 105T390 105V116H0Z" fill="#A9D7C8"/>
+      <path d="M0 105Q15 95.5 30 105T60 105T90 105T120 105T150 105T180 105T210 105T240 105T270 105T300 105T330 105T360 105T390 105" stroke="#FFFDF5" stroke-width="2.2" fill="none"/>
+      <path d="M0 111.2H390" stroke="#75A394" stroke-width=".65" stroke-dasharray="1.6 3" opacity=".75"/>
+    </g>
+    <!-- Upper scalloped cream trim + delicate eyelet dots -->
+    <path d="M0 32 Q18 29 34 33 T70 33 T106 33 T142 33 T178 33 T214 33 T250 33 T286 33 T322 33 T358 33 T390 32" fill="none" stroke="#85B8AA" stroke-width=".9"/>
+    <path d="M0 35Q18 32 34 36T70 36T106 36T142 36T178 36T214 36T250 36T286 36T322 36T358 36T390 35" fill="none" stroke="#FFFDF5" stroke-width="2.5"/>
+    <path d="M0 29 Q18 26 34 30 T70 30 T106 30 T142 30 T178 30 T214 30 T250 30 T286 30 T322 30 T358 30 T390 29" stroke="#B0CFC2" stroke-width=".38" stroke-dasharray="1.1 2.1" fill="none" opacity=".85"/>
+    <g fill="#FFFDF5" stroke="#97C1B2" stroke-width=".4" opacity=".95">
+      <circle cx="39" cy="34.8" r="1.15"/><circle cx="78" cy="35" r="1.5"/>
+      <circle cx="117" cy="34.8" r="1.15"/><circle cx="156" cy="35" r="1.45"/>
+      <circle cx="195" cy="34.8" r="1.15"/><circle cx="234" cy="35" r="1.45"/>
+      <circle cx="273" cy="34.8" r="1.15"/><circle cx="312" cy="35" r="1.5"/>
+      <circle cx="351" cy="34.8" r="1.15"/>
+    </g>
+    <g fill="#B3DBCC" opacity=".46">
+      <path d="M15 15l1.4 2.4L19 19l-2.6 1.4L15 23l-1.4-2.6L11 19l2.6-1.6Z"/>
+      <path d="M366 16l1.1 1.9 1.9 1.1-1.9 1.1L366 22l-1.1-1.9-1.9-1.1 1.9-1.1Z"/>
+    </g>
+    <!-- 4 crisp slot-divider diamonds -->
+    <path d="M78 73.2Q78.42 75.58 80.8 76Q78.42 76.42 78 78.8Q77.58 76.42 75.2 76Q77.58 75.58 78 73.2Z" fill="#FFFDF4" stroke="#8AB4A5" stroke-width=".58"/>
+    <path d="M156 73.2Q156.42 75.58 158.8 76Q156.42 76.42 156 78.8Q155.58 76.42 153.2 76Q155.58 75.58 156 73.2Z" fill="#FFFDF4" stroke="#8AB4A5" stroke-width=".58"/>
+    <path d="M234 73.2Q234.42 75.58 236.8 76Q234.42 76.42 234 78.8Q233.58 76.42 231.2 76Q233.58 75.58 234 73.2Z" fill="#FFFDF4" stroke="#8AB4A5" stroke-width=".58"/>
+    <path d="M312 73.2Q312.42 75.58 314.8 76Q312.42 76.42 312 78.8Q311.58 76.42 309.2 76Q311.58 75.58 312 73.2Z" fill="#FFFDF4" stroke="#8AB4A5" stroke-width=".58"/>
+    <!-- Subtle cocoa-crumb rhythm dots -->
+    <g fill="#B49585" opacity=".72">
+      <circle cx="7" cy="90" r="1.2"/><circle cx="71" cy="95" r="1.2"/><circle cx="155" cy="98.5" r="1.2"/>
+      <circle cx="233" cy="95" r="1.2"/><circle cx="318" cy="97" r="1.2"/><circle cx="383" cy="89" r="1.2"/>
+    </g>
+  </g>
+
+  <!-- 5 Hero Nav Illustrations (refined stroke hierarchy, texture integration & occlusion) -->
+  <g id="icon-home">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-26 8Q-29 3-25-1L-4-23Q0-26 4-22L28 0Q31 3 27 8L23 10V26Q23 30 18 30H-19Q-24 30-24 26V9Z" fill="#FFFDF5" stroke="#FFFDF5" stroke-width="4.5"/>
+      <!-- Chimney & gentle cream steam curl -->
+      <path d="M15-13V-22H21.2V-7" fill="url(#choco)" stroke="#72534B" stroke-width="1.15"/>
+      <path d="M14.5-22h7.2" stroke="#FFFDF5" stroke-width="1.8"/>
+      <path d="M16.8-19h3M16.8-16.2h2.4" stroke="#E5C8B2" stroke-width=".55"/>
+      <path d="M18.4-24.6q2-1.4.4-3q-1.2-1.1.8-2.2" fill="none" stroke="#9CC9BA" stroke-width=".75" opacity=".85"/>
+      <!-- Cream cottage wall with subtle eaves cast shadow & crumble -->
+      <path d="M-18.5 3L0-15 20.5 4V25.5H-19Z" fill="url(#paperShade)" stroke="#75564D" stroke-width="1.25"/>
+      <path d="M-16.5 8H18.5V25H-16.5Z" fill="url(#crumble)" opacity=".7"/>
+      <path d="M-17 7.2L0-9.2 18.5 8.2" fill="none" stroke="#D7C8B9" stroke-width="1.4" opacity=".65"/>
+      <path d="M-17 19.5H-7.5 M7.5 19.5H18.5" stroke="#D3BFA9" stroke-width=".55" stroke-dasharray="1.6 1.4"/>
+      <path d="M-15.5 23.6H-8 M8 23.6H17.5" stroke="#FFFDF6" stroke-width=".95"/>
+      <!-- Striped mint roof + scalloped cream icing -->
+      <path d="M-26.2 2.2L-3-21Q0-24 3-21L26.2 1.2Q28.2 3.2 26 5.2L21 8.2 0-11.8-21 8.2Z" fill="url(#stripe)" stroke="#70534C" stroke-width="1.38"/>
+      <path d="M-24 2.8L0-19.2 24 2.8" stroke="#FAFFF7" stroke-width="1.8" fill="none"/>
+      <path d="M-22 5.2L0-15 22 5.2" fill="none" stroke="#6E9C8E" stroke-width=".48" stroke-dasharray="1.6 1.2" opacity=".9"/>
+      <path d="M-19.5 5.4Q-15 9.2-10.8 5.2Q-6 1.4-2.8-2.6Q.8-5.8 4.2-2L15 7Q19.8 10.6 23.2 6" stroke="#FFFDF5" stroke-width="2.4" fill="none"/>
+      <!-- Arched chocolate door with doorstep -->
+      <path d="M-7.5 25.5H7.5" stroke="#B69987" stroke-width="1.5"/>
+      <path d="M-6 25.2V14Q-6 8 0 8Q6 8 6 14V25.2Z" fill="url(#choco)" stroke="#75564D" stroke-width="1.15"/>
+      <path d="M-4.2 24.2V14.2Q-4.2 10 .1 10Q4.3 10 4.3 14.2V24.2" fill="none" stroke="#D7B19A" stroke-width=".58"/>
+      <circle cx="2.8" cy="17.2" r=".95" fill="#FFF5E2"/>
+      <!-- Twin mint windows with flower-box sill -->
+      <path d="M-13.2 10H-8V16.2H-13.2Z M9 10H14.2V16.2H9Z" fill="#C4E8D8" stroke="#8C7064" stroke-width=".88"/>
+      <path d="M-10.6 10v6.2M11.6 10v6.2" stroke="#FFFDF4" stroke-width=".8"/>
+      <path d="M-13.2 12.8h5.2M9 12.8h5.2" stroke="#FFFDF4" stroke-width=".68"/>
+      <path d="M-14.2 17.2h7.2M8 17.2h7.2" stroke="#A78674" stroke-width=".75"/>
+      <!-- Left mint-leaf shrub -->
+      <path d="M-21 25.2Q-30 24.2-27 18Q-25 15-21 20Q-25 12-19 13Q-13 14-18 24.4" fill="url(#leaf)" stroke="#628C72" stroke-width=".85"/>
+      <path d="M-23 22.2l5 2.8" stroke="#E9F9DF" stroke-width=".8"/>
+      <path d="M-20 15.2Q-18 19-19 23.2M-25 19l4 3" stroke="#64987F" stroke-width=".52" fill="none"/>
+    </g>
+    <path d="M0 -2.1C-3.45 -4.35 -2.8 -7.2 -0.92 -6.7Q0 -6.48 0 -5.42Q1.12 -7.44 2.43 -6.06C4.1 -4.3 1.56 -2.86 0 -2.1Z" fill="#B5DDCF" stroke="#75564D" stroke-width=".78" stroke-linejoin="round"/>
+    <path d="M24 -17Q24.6 -13.6 28 -13Q24.6 -12.4 24 -9Q23.4 -12.4 20 -13Q23.4 -13.6 24 -17Z" fill="#FFFDF5" stroke="#75B0A1" stroke-width=".68"/>
+  </g>
+
+  <g id="icon-chat">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-25-13Q-25-22-12-23H8Q22-22 22-10V-5Q29-3 29 8Q29 17 21 19L24 27 11 23H0Q-13 23-15 12L-26 17-23 3Q-29-4-25-13Z" fill="#FFFDF6" stroke="#FFFDF6" stroke-width="4.4"/>
+      <!-- Rear cream speech bubble -->
+      <path d="M-5-4Q-5-13 7-13H16Q29-12 29 2V8Q29 19 16 20H14L22 27 9 22Q-5 21-5 10Z" fill="url(#paper)" stroke="#7B5B50" stroke-width="1.25"/>
+      <path d="M0-3Q13-10 26-1V7Q26 17 15 17H2Z" fill="url(#crumble)" opacity=".55"/>
+      <path d="M17-10.2Q26-9 26 2V7.2Q26 15 19 17" fill="none" stroke="#D4BBA7" stroke-width=".65"/>
+      <path d="M-2 14Q4 19 13 19L18.8 22.8" fill="none" stroke="#FFFDF5" stroke-width=".75"/>
+      <!-- Crisp cream separation rim for front bubble -->
+      <path d="M-26-10Q-26-22-13-23H8Q21-22 21-11V-3Q21 9 8 10H-12L-24 18-20 7Q-26 4-26-3Z" fill="#FFFDF5" stroke="#FFFDF5" stroke-width="2.6"/>
+      <!-- Front mint speech bubble -->
+      <path d="M-26-10Q-26-22-13-23H8Q21-22 21-11V-3Q21 9 8 10H-12L-24 18-20 7Q-26 4-26-3Z" fill="url(#mint)" stroke="#70534C" stroke-width="1.35"/>
+      <path d="M-24 2Q-3-1 19-13V-4Q19 7 7 8H-13L-22 14-18 6Z" fill="url(#stripe)" opacity=".68"/>
+      <path d="M-23-10Q-23-19-13-20H7Q15-20 18-15" stroke="#FCFFF8" stroke-width="1.65" fill="none"/>
+      <path d="M-22.2-10Q-22.2-17.5-12.5-18.2H7Q17-17.6 17.6-10V-3Q17.6 5.6 7 6.4H-13" fill="none" stroke="#FFFDF5" stroke-width=".58" stroke-dasharray="1.6 1.8" opacity=".88"/>
+      <!-- 3 chocolate-pearl dots -->
+      <circle cx="-12" cy="-5" r="2.25" fill="url(#choco)" stroke="#7A5A51" stroke-width=".35"/>
+      <circle cx="-12.6" cy="-5.7" r=".58" fill="#F2D8C2"/>
+      <circle cx="-3" cy="-5" r="2.25" fill="url(#choco)" stroke="#7A5A51" stroke-width=".35"/>
+      <circle cx="-3.6" cy="-5.7" r=".58" fill="#F2D8C2"/>
+      <circle cx="6" cy="-5" r="2.25" fill="url(#choco)" stroke="#7A5A51" stroke-width=".35"/>
+      <circle cx="5.4" cy="-5.7" r=".58" fill="#F2D8C2"/>
+      <path d="M13.8 12.2Q16 10.2 18.2 12.2" fill="none" stroke="#AF8B79" stroke-width=".85"/>
+    </g>
+    <!-- Rear bubble cocoa heart with crisp sheen -->
+    <path d="M17 10.4C11.6 6.9 12.6 2.45 15.55 3.25Q17 3.6 17 5.25Q18.75 2.1 20.8 4.25C23.4 7.0 19.45 9.25 17 10.4Z" fill="url(#choco)" stroke="#75564D" stroke-width=".92" stroke-linejoin="round"/>
+    <path d="M15.2 4.4q-1.2.4-1 1.7" stroke="#F8E2CE" stroke-width=".68" fill="none" stroke-linecap="round"/>
+    <path d="M-26 -26.5Q-25.325 -22.675 -21.5 -22Q-25.325 -21.325 -26 -17.5Q-26.675 -21.325 -30.5 -22Q-26.675 -22.675 -26 -26.5Z" fill="#FFFDF5" stroke="#75B0A1" stroke-width=".68"/>
+  </g>
+
+  <g id="icon-memory">
+    <!-- Strictly preserves v01 structure: no back ribbon, short bookmark, clear occlusion with book/leaf/heart/active-ribbon -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-32-19Q-33-25-25-27Q-10-30 0-22Q13-30 28-25L33-21 34 17Q34 23 27 25Q10 22 0 29Q-12 22-27 26Q-34 27-34 20Z" fill="#FFFDF4" stroke="#FFFDF4" stroke-width="5"/>
+      <!-- Mint hardcover binding -->
+      <path d="M-32-15L-2-11 31-16 33 22Q17 19 0 29Q-17 19-32 24Z" fill="#88BDA9" stroke="#6D5149" stroke-width="1.4"/>
+      <path d="M-30.2 23Q-16 20 0 27Q16 20 31.2 23" stroke="#D3EADC" stroke-width=".9" fill="none"/>
+      <path d="M-30 25Q-15 22 0 28.8Q15 22 32 24" stroke="#6B9E8C" stroke-width=".48" fill="none"/>
+      <!-- Left & right cream notebook pages -->
+      <path d="M-30-22Q-13-28-1-17L0 25Q-13 18-30 21Z" fill="url(#paper)" stroke="#74564E" stroke-width="1.35"/>
+      <path d="M0-17Q15-28 29-22L30 21Q14 17 0 25Z" fill="url(#paper)" stroke="#74564E" stroke-width="1.35"/>
+      <path d="M-29-21Q-13-27-1-17L0 24Q-13 18-29 20Z" fill="url(#microLinen)" opacity=".45"/>
+      <!-- Right page smallcheck inlay + fine dashed border -->
+      <path d="M3.2-15.8Q17-23.8 25.8-19.8L26.8 15.8Q14 13.8 3.2 19.8Z" fill="url(#smallcheck)" opacity=".96"/>
+      <path d="M4.2-14.8Q17-21.8 24.8-18.8L25.8 14.8Q14 12.8 4.2 18.8Z" fill="none" stroke="#F8FFF5" stroke-width=".68" stroke-dasharray="1.5 1.4"/>
+      <!-- Crisp page-edge fanning & spine crease -->
+      <path d="M-28-20Q-18-23-5-17" stroke="#FFFDF8" stroke-width=".85" fill="none"/>
+      <path d="M-27 19Q-13 17-2 23 M3 22Q15 15 27 19" fill="none" stroke="#BE9A85" stroke-width=".82"/>
+      <path d="M-28 17Q-14 15-3 21 M3 20Q16 13 28 17" stroke="#DAC4AF" stroke-width=".48" fill="none"/>
+      <!-- Left page delicate handwritten lines -->
+      <path d="M-26.5-17.8Q-13-21.6-4.2-14.8M-24.8-10Q-16-12-6-7M-24.8-4Q-16-6-6-1M-24.8 2Q-16 0-6 5M-24.8 8Q-16 6-10.2 10" fill="none" stroke="#B69E8E" stroke-width=".88"/>
+      <path d="M-24.5 13.8h3.2m2.2-.2h3m2 .1h2" stroke="#C5AD9C" stroke-width=".62"/>
+      <path d="M-1-17V24.5" stroke="#AF927E" stroke-width="1.05"/>
+      <path d="M.4-16.2V23.8" stroke="#FFFDF6" stroke-width=".55" opacity=".75"/>
+      <!-- Short cocoa bookmark (tucked cleanly at upper-right, well clear of heart & ribbon) -->
+      <path d="M13-22.8L19.4-24 19.4-9.5 16.2-11.6 13-8.8Z" fill="url(#choco)" stroke="#74534B" stroke-width="1.08"/>
+      <path d="M14.6-21.6V-12" stroke="#D8BBA6" stroke-width=".85"/>
+      <path d="M17.8-21.8v9.8" stroke="#E2C7B3" stroke-width=".45" stroke-dasharray=".9 1.1"/>
+      <circle cx="16.2" cy="-20.2" r=".85" fill="#FFFDF5"/>
+      <!-- Top-left 2x2 scored chocolate stamp -->
+      <g transform="translate(-25,-20) rotate(-12)">
+        <rect x="-6.2" y="-6.2" width="13.4" height="14.2" rx="1.8" fill="url(#choco)" stroke="#6B4B44" stroke-width="1.05"/>
+        <path d="M.5-4.4v9.8M-4.4 .8h9.8" stroke="#754F48" stroke-width="1.05"/>
+        <path d="M-4.2-4.2h3.2M2-4.2h3.2" stroke="#DDB49C" stroke-width=".78"/>
+        <path d="M-4.6-3.6v3.2m6-3.2v3.2m-6 2.8v2.6m6-2.6v2.6" stroke="#E0BFA9" stroke-width=".44"/>
+        <path d="M-4.8 6.4h10.2" stroke="#664841" stroke-width=".48"/>
+      </g>
+      <!-- Lower-right mint leaf sprig (tucked behind heart edge cleanly) -->
+      <path d="M22 17Q31 17 35 11Q31 10 26 12Q33 6 34 2Q25 3 24 12Z" fill="url(#leaf)" stroke="#6D977A" stroke-width=".88"/>
+      <path d="M25 16l7-9" fill="none" stroke="#ECF9E2" stroke-width=".78"/>
+      <path d="M27 12l-.1-4m3 1 3-.8m-5 7 4-.7" stroke="#64997C" stroke-width=".45" fill="none"/>
+    </g>
+    <!-- Right-page mint heart sticker -->
+    <path d="M13 12C4.4 6.4 6 -0.7 10.7 .6Q13 1.16 13 3.8Q15.8 -1.24 19.1 2.2C23.2 6.6 16.9 10.2 13 12Z" fill="url(#mint)" stroke="#6E9687" stroke-width=".95" stroke-linejoin="round"/>
+    <path d="M9.6 2.6q-2 .8-1.4 2.8" stroke="#FAFFF9" stroke-width=".85" fill="none" stroke-linecap="round"/>
+    <path d="M29 -25Q29.75 -20.75 34 -20Q29.75 -19.25 29 -15Q28.25 -19.25 24 -20Q28.25 -20.75 29 -25Z" fill="#FFF8E3" stroke="#AD9983" stroke-width=".68"/>
+  </g>
+
+  <g id="icon-role">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <g transform="rotate(-8)">
+        <path d="M-25-22H13L21-15V23H-25Z" fill="#FFFDF4" stroke="#FFFDF4" stroke-width="4.6"/>
+        <path d="M-24-21H12L20-13V24H-24Z" fill="url(#paper)" stroke="#74564D" stroke-width="1.35"/>
+        <path d="M-20-17H11L16-12V17H-20Z" fill="url(#smallcheck)" stroke="#9CC0B1" stroke-width=".82"/>
+        <!-- Crisp dog-ear fold with soft mint underside -->
+        <path d="M12-21V-13H20Z" fill="#BCE0CE" stroke="#856E61" stroke-width=".82"/>
+        <path d="M11.6-12.4H19.4" stroke="#B6CBBF" stroke-width=".65" opacity=".7"/>
+        <!-- Oval portrait frame with fine mat border -->
+        <ellipse cx="-2" cy="-1" rx="15" ry="17" fill="#FDFBF2" stroke="#97B6A5" stroke-width="1.05"/>
+        <ellipse cx="-2" cy="-1" rx="13.4" ry="15.3" fill="none" stroke="#CBE3D5" stroke-width=".48" stroke-dasharray="1.3 1.4"/>
+        <!-- Anime portrait: hair, face, delicate eyes with catchlights, sailor collar -->
+        <path d="M-12 5Q-14-3-11-10Q-8-17-2-16Q7-18 11-10Q14-4 11 6L12 13Q8 16 5 12L-6 13Q-12 15-13 10Z" fill="url(#hair)" stroke="#624F4B" stroke-width=".58"/>
+        <path d="M-8 1Q-7-8-1-9Q5-9 8-5V2Q6 9 0 9Q-6 8-8 1Z" fill="#F2DAC9" stroke="#89695B" stroke-width=".68"/>
+        <path d="M-10-2Q-6-5-4-11Q-1-5 3-4L2-8Q6-4 8-4L8 1Q12-2 10-7Q8-17-2-16Q-12-16-12-4Z" fill="url(#hair)"/>
+        <path d="M-8-10Q-5-15 0-13M3-12Q7-11 9-7M-11-4Q-12 3-10 10M10 1Q9 6 10 11" stroke="#B8A09C" stroke-width=".52" fill="none"/>
+        <path d="M-5-12Q-5-8-8-5M0-13Q2-8 5-6" stroke="#D5B8AD" stroke-width=".4" fill="none"/>
+        <!-- Eyes & soft cheek blush -->
+        <path d="M-6.8-.5q1.6-.9 3.3 0M2.2-.5q1.7-.8 3.4 0" stroke="#6E5754" stroke-width=".58" fill="none"/>
+        <ellipse cx="-5.1" cy="1.1" rx=".8" ry="1" fill="#7D7288"/>
+        <circle cx="-5.4" cy=".75" r=".28" fill="#FFFDF5"/>
+        <ellipse cx="3.9" cy="1.1" rx=".8" ry="1" fill="#7D7288"/>
+        <circle cx="3.6" cy=".75" r=".28" fill="#FFFDF5"/>
+        <ellipse cx="-6.3" cy="2.9" rx="1.1" ry=".55" fill="#E6B2A6" opacity=".55"/>
+        <ellipse cx="5.1" cy="2.9" rx="1.1" ry=".55" fill="#E6B2A6" opacity=".55"/>
+        <path d="M-1 3.4l-.3 .9m-.6 1.3q1.4 .75 3.1 0" stroke="#99776A" stroke-width=".52" fill="none"/>
+        <!-- Mint top & cream collar -->
+        <path d="M-13 14Q-10 8-3 8L0 11 3 8Q10 10 12 15" fill="#A5D5C4" stroke="#849B8C" stroke-width=".78"/>
+        <path d="M-3 8l3 3 3-3 3 3-6 2-6-2Z" fill="#FAF9EE" stroke="#85A696" stroke-width=".5"/>
+        <path d="M-10 13h4m12 0h3" stroke="#E4F7EC" stroke-width=".62"/>
+        <!-- Card caption lines -->
+        <path d="M-14 20H4M7 20h7" stroke="#A68C7C" stroke-width=".8"/>
+        <path d="M-18-15v30M-17 15h31" fill="none" stroke="#FAFFF6" stroke-width=".65"/>
+        <path d="M-19 22H14" stroke="#CBB6A5" stroke-width=".38" stroke-dasharray="1.2 1.2"/>
+      </g>
+      <!-- Pinned mint ribbon bow at top right -->
+      <path d="M12-20Q24-26 26-20Q26-16 16-15Q29-16 29-10Q27-6 15-13L8-8 10-17Q0-14 3-20Q6-23 12-20Z" fill="url(#mint)" stroke="#729987" stroke-width=".95"/>
+      <path d="M12-20L15-17 12-13 9-16Z" fill="#FFF9EA" stroke="#96A493" stroke-width=".62"/>
+      <path d="M5-19Q9-21 11-18M16-19Q21-23 24-20M17-15Q24-14 27-11" stroke="#F6FFF3" stroke-width=".82" fill="none"/>
+      <path d="M16-18l4-2m-3 5 4 2" stroke="#73A998" stroke-width=".45" fill="none"/>
+    </g>
+    <path d="M18 23.2C11.5 19 12.7 13.7 16.25 14.7Q18 15.1 18 17.1Q20.1 13.3 22.55 15.9C25.7 19.2 20.9 21.9 18 23.2Z" fill="url(#choco)" stroke="#74564D" stroke-width=".88" stroke-linejoin="round"/>
+    <path d="M15.8 16.2q-1.2.4-1 1.7" stroke="#F8E2CE" stroke-width=".68" fill="none" stroke-linecap="round"/>
+    <path d="M-25 -21.4Q-24.34 -17.66 -20.6 -17Q-24.34 -16.34 -25 -12.6Q-25.66 -16.34 -29.4 -17Q-25.66 -17.66 -25 -21.4Z" fill="#FFFDF5" stroke="#75B0A1" stroke-width=".68"/>
+  </g>
+
+  <g id="icon-settings">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0.00 -19.80 L3.75 -23.70 L7.42 -22.83 L8.99 -17.64 L11.64 -16.02 L16.97 -16.97 L19.42 -14.11 L17.64 -8.99 L18.83 -6.12 L23.70 -3.75 L24.00 0.00 L19.56 3.10 L18.83 6.12 L21.38 10.90 L19.42 14.11 L14.00 14.00 L11.64 16.02 L10.90 21.38 L7.42 22.83 L3.10 19.56 L0.00 19.80 L-3.75 23.70 L-7.42 22.83 L-8.99 17.64 L-11.64 16.02 L-16.97 16.97 L-19.42 14.11 L-17.64 8.99 L-18.83 6.12 L-23.70 3.75 L-24.00 0.00 L-19.56 -3.10 L-18.83 -6.12 L-21.38 -10.90 L-19.42 -14.11 L-14.00 -14.00 L-11.64 -16.02 L-10.90 -21.38 L-7.42 -22.83 L-3.10 -19.56Z" fill="#FFFDF4" stroke="#FFFDF4" stroke-width="5.6"/>
+      <path d="M0.00 -19.80 L3.75 -23.70 L7.42 -22.83 L8.99 -17.64 L11.64 -16.02 L16.97 -16.97 L19.42 -14.11 L17.64 -8.99 L18.83 -6.12 L23.70 -3.75 L24.00 0.00 L19.56 3.10 L18.83 6.12 L21.38 10.90 L19.42 14.11 L14.00 14.00 L11.64 16.02 L10.90 21.38 L7.42 22.83 L3.10 19.56 L0.00 19.80 L-3.75 23.70 L-7.42 22.83 L-8.99 17.64 L-11.64 16.02 L-16.97 16.97 L-19.42 14.11 L-17.64 8.99 L-18.83 6.12 L-23.70 3.75 L-24.00 0.00 L-19.56 -3.10 L-18.83 -6.12 L-21.38 -10.90 L-19.42 -14.11 L-14.00 -14.00 L-11.64 -16.02 L-10.90 -21.38 L-7.42 -22.83 L-3.10 -19.56Z" fill="url(#choco)" stroke="#73534A" stroke-width="1.35"/>
+      <!-- Biscuit-ring cream stitch -->
+      <circle r="17.5" fill="#F8E9D8" stroke="#9B7663" stroke-width="1.05" stroke-dasharray="1.3 2.1"/>
+      <circle r="19.3" stroke="#D7B59E" stroke-width=".58" fill="none" stroke-dasharray="1 2.2"/>
+      <circle r="15.9" fill="none" stroke="#B38D77" stroke-width=".45"/>
+      <circle r="14" fill="url(#smallcheck)" stroke="#789986" stroke-width="1.12"/>
+      <path d="M-21-9Q-17-14-16-18M-7-21Q0-23 6-20" stroke="#D9B69E" stroke-width="1.35" fill="none"/>
+      <!-- Scalloped mint flower ring -->
+      <path d="M-5-11Q0-17 5-11Q10-15 13-8Q16-2 10 2Q14 8 8 11Q3 15-1 10Q-6 14-11 8Q-15 3-10-2Q-15-7-10-11Q-8-13-5-11Z" fill="url(#mint)" stroke="#709886" stroke-width="1.12"/>
+      <path d="M-9-9Q-7-11-5-9Q0-14 4-10M-12-5Q-11-8-9-8M7-10Q10-11 11-8" stroke="#FAFFF4" stroke-width=".8" fill="none"/>
+      <path d="M-9 6Q-5 11-1 8Q4 12 8 8" stroke="#6CAE9C" stroke-width=".62" fill="none"/>
+      <!-- Center cream eyelet -->
+      <circle r="5.6" fill="#FFFDF4" stroke="#769888" stroke-width="1.05"/>
+      <circle r="4.1" stroke="#C5D9C7" stroke-width=".42" fill="none" stroke-dasharray=".9 1.1"/>
+      <circle cx="-1.8" cy="-1.9" r="1.1" fill="#CDE8D7"/>
+      <!-- Lower-right mint leaf pair -->
+      <path d="M17 17Q23 4 29 11Q31 15 23 21Q30 17 33 22Q28 29 18 23" fill="url(#leaf)" stroke="#6C9579" stroke-width=".88"/>
+      <path d="M21 21l6-9m-5 10 7 .1m-4-5 2-1" stroke="#EBFBE0" stroke-width=".68" fill="none"/>
+    </g>
+    <path d="M-25 13Q-24.4 16.4 -21 17Q-24.4 17.6 -25 21Q-25.6 17.6 -29 17Q-25.6 16.4 -25 13Z" fill="#FFFDF5" stroke="#75B0A1" stroke-width=".68"/>
+    <path d="M25 -22.5Q25.675 -18.675 29.5 -18Q25.675 -17.325 25 -13.5Q24.325 -17.325 20.5 -18Q24.325 -18.675 25 -22.5Z" fill="#FFFDF5" stroke="#75B0A1" stroke-width=".68"/>
+  </g>
+</defs>
+</svg>
+
+<main class="gallery">
+  <header class="masthead">
+    <h1>薄巧组件展厅 <b>02</b></h1>
+    <small>候选 · 美术精修</small>
+  </header>
+
+  <section class="stage" aria-label="可交互的手机页面预览">
+    <header class="stage-head">
+      <svg class="head-bg" viewBox="0 0 390 107" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="390" height="107" fill="url(#back)"/>
+        <rect width="390" height="107" fill="url(#check)" opacity=".38"/>
+        <rect width="390" height="107" fill="url(#microLinen)" opacity=".36"/>
+        <!-- Upper patisserie striped valance -->
+        <path d="M0 0H390V18Q365 8 341 19T292 17T243 15T194 19T145 14T96 18T47 14T0 18Z" fill="url(#stripe)" opacity=".72"/>
+        <path d="M0 18Q24 13 47 16T96 18T145 14T194 19T243 15T292 17T341 19T390 18" stroke="#FFFDF5" stroke-width="3.2" fill="none"/>
+        <path d="M0 21Q24 16 47 19T96 21T145 17T194 22T243 18T292 20T341 22T390 21" stroke="#97C6B7" stroke-width=".55" stroke-dasharray="1.5 2.4" fill="none" opacity=".8"/>
+        <!-- Soft cream wave hills -->
+        <path d="M0 82Q83 61 150 83T278 75T390 78V107H0Z" fill="#FAFDF6" opacity=".82"/>
+        <path d="M0 85Q83 64 150 86T278 78T390 81" stroke="#AED9CA" stroke-width="1" fill="none"/>
+        <path d="M0 88Q83 67 150 89T278 81T390 84" stroke="#FFFDF5" stroke-width="1.2" fill="none" opacity=".9"/>
+        <!-- Scalloped lace doily halo behind header title (replaces v01 rounded pill) -->
+        <path d="M104 49Q110 26 136 25Q154 16 174 22Q195 14 216 22Q236 16 254 25Q280 26 286 49Q279 71 252 70Q232 76 195 74Q158 76 138 70Q111 71 104 49Z" fill="#FFFDF6" opacity=".64"/>
+        <path d="M111 49Q116 30 138 29Q154 21 174 26Q195 19 216 26Q236 21 252 29Q274 30 279 49Q273 66 250 66Q231 71 195 69Q159 71 140 66Q117 66 111 49Z" fill="none" stroke="#9DCAB9" stroke-width=".65" stroke-dasharray="1.8 2.4" opacity=".82"/>
+        <!-- Integrated side ribbon-tail accents & stationery corners -->
+        <path d="M84 48Q94 44 104 48 M286 48Q296 44 306 48" stroke="#9CC9BA" stroke-width=".8" stroke-dasharray="1.4 2" fill="none"/>
+        <g fill="#FFFDF5" stroke="#85B6A7" stroke-width=".65">
+          <path d="M77 25l1.9 4.6 4.6 1.9-4.6 1.9-1.9 4.6-1.9-4.6-4.6-1.9 4.6-1.9Z"/>
+          <path d="M313 43l1.7 3.8 3.8 1.7-3.8 1.7-1.7 3.8-1.7-3.8-3.8-1.7 3.8-1.7Z"/>
+          <path d="M101 64l1.3 2.7 2.7 1.3-2.7 1.3-1.3 2.7-1.3-2.7-2.7-1.3 2.7-1.3Z"/>
+          <path d="M286 21l1.3 2.7 2.7 1.3-2.7 1.3-1.3 2.7-1.3-2.7-2.7-1.3 2.7-1.3Z"/>
+        </g>
+        <!-- Left integrated mini letter-seal + mint leaf tucked into hill -->
+        <g transform="translate(56 73) rotate(-11)">
+          <path d="M-12 3q-6-5-1-8q4-2 5 5Z" fill="url(#leaf)" stroke="#6C977D" stroke-width=".65"/>
+          <g transform="scale(.52)"><use href="#act-save"/></g>
+        </g>
+        <!-- Right integrated chocolate square + mint sprig tucked into hill -->
+        <g transform="translate(335 73) rotate(9)">
+          <path d="M6 2q6-7 10-2q-2 5-10 2Z" fill="url(#leaf)" stroke="#6C977D" stroke-width=".65"/>
+          <rect x="-7.4" y="-7.4" width="14.8" height="14.8" rx="2.2" fill="#FFFDF5" stroke="#FFFDF5" stroke-width="2.2"/>
+          <rect x="-7" y="-7" width="14" height="14" rx="1.8" fill="url(#choco)" stroke="#75534C" stroke-width=".85"/>
+          <path d="M0-5.4v10.8M-5.4 0H5.4" stroke="#6B4A44" stroke-width=".7"/>
+          <path d="M-5-5h3.6m2.8 0h3.6" stroke="#E9CCB4" stroke-width=".65" stroke-linecap="round"/>
+        </g>
+      </svg>
+
+      <div class="head-controls">
+        <button type="button" id="head-back" aria-label="返回上一个示例" disabled>
+          <svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#act-back"/></svg>
+        </button>
+        <div class="head-title">
+          <svg viewBox="0 0 200 66" aria-hidden="true">
+            <g transform="translate(100 39) scale(.034 -.034)">
+              <g transform="translate(-1000 0)">
+                <g transform="translate(0 -42)"><use class="title-drop" id="title-drop" href="#word-memory"/></g>
+                <use class="title-shadow" id="title-shadow" href="#word-memory"/>
+                <use class="title-white" id="title-white" href="#word-memory"/>
+                <use class="title-fill" id="title-fill" href="#word-memory"/>
+              </g>
+            </g>
+            <!-- Delicate title ornament underline + heart + twin diamonds -->
+            <path d="M46 52Q76 47.5 100 52T154 52" fill="none" stroke="#88B9AA" stroke-width="1" stroke-linecap="round"/>
+            <path d="M52 54.4Q76 51.2 91 53.5 M109 53.5Q124 51.2 148 54.4" fill="none" stroke="#FFFDF5" stroke-width=".8" stroke-linecap="round"/>
+            <path d="M100 61q-8-5-4-8.2q2-1.1 4 2q3-3.1 5-1.1q3 3.1-5 7.3Z" fill="url(#choco)" stroke="#FFFDF5" stroke-width="1.15" stroke-linejoin="round"/>
+            <circle cx="43" cy="52" r="1.4" fill="#FFFDF5" stroke="#88B9AA" stroke-width=".65"/>
+            <circle cx="157" cy="52" r="1.4" fill="#FFFDF5" stroke="#88B9AA" stroke-width=".65"/>
+          </svg>
+          <span class="sr-only" id="page-title">记忆</span>
+        </div>
+        <button type="button" id="search" aria-label="展开搜索" aria-expanded="false">
+          <svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#act-search"/></svg>
+        </button>
+      </div>
+      <svg viewBox="0 0 390 24" class="head-divider" aria-hidden="true" preserveAspectRatio="none"><use href="#divider-wave"/></svg>
+    </header>
+
+    <div class="stage-content">
+      <!-- Subtle Japanese editorial corner brackets -->
+      <svg class="stage-frame" viewBox="0 0 366 109" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M2 14V2H14 M352 2H364V14 M2 95V107H14 M352 107H364V95" fill="none" stroke="#A7CFC0" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="2" cy="2" r="1.5" fill="#B68C78" opacity=".65"/>
+        <circle cx="364" cy="2" r="1.5" fill="#B68C78" opacity=".65"/>
+        <circle cx="2" cy="107" r="1.5" fill="#B68C78" opacity=".65"/>
+        <circle cx="364" cy="107" r="1.5" fill="#B68C78" opacity=".65"/>
+      </svg>
+
+      <div class="sample-main" id="sample-main">
+        <div class="sample-badge">
+          <svg class="sample-badge-bg" viewBox="-34 -34 68 68" aria-hidden="true">
+            <circle r="31" fill="#FFFDF5" fill-opacity=".86" stroke="#B7DDD0" stroke-width=".9" stroke-dasharray="2 2.4"/>
+            <circle r="26.5" fill="#EAF7F0" fill-opacity=".55"/>
+          </svg>
+          <svg class="sample-art" viewBox="-42 -36 84 72" aria-hidden="true"><use id="sample-icon" href="#icon-memory"/></svg>
+        </div>
+        <div class="sample-copy">
+          <strong id="sample-value">128 颗记忆</strong>
+          <i class="sample-rule" aria-hidden="true"></i>
+          <small id="sample-text">事实 · 约定 · 经历</small>
+        </div>
+      </div>
+
+      <form id="search-form" class="stage-search" hidden>
+        <input type="search" id="search-input" aria-label="搜索演示内容" placeholder="输入关键词…" autocomplete="off">
+        <button type="submit" aria-label="搜索"><svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#act-search"/></svg></button>
+        <button type="button" id="search-close" aria-label="关闭搜索"><svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#act-close"/></svg></button>
+      </form>
+    </div>
+
+    <nav class="nav no-select" aria-label="五格主导航">
+      <svg viewBox="0 0 390 116" aria-hidden="true" class="nav-art">
+        <use href="#nav-background"/>
+        <g class="nav-item-art" data-art="home" transform="translate(39 0)">
+          <g class="active-halo"><use href="#active-halo"/></g>
+          <g class="nav-picture"><use href="#icon-home"/></g>
+          <g class="nav-caption">
+            <g class="ribbon"><use href="#active-ribbon"/></g>
+            <g class="nav-word"><use class="word-edge" href="#word-home"/><use class="word-white" href="#word-home"/><use class="word-fill" href="#word-home"/></g>
+          </g>
+        </g>
+        <g class="nav-item-art" data-art="chat" transform="translate(117 0)">
+          <g class="active-halo"><use href="#active-halo"/></g>
+          <g class="nav-picture"><use href="#icon-chat"/></g>
+          <g class="nav-caption">
+            <g class="ribbon"><use href="#active-ribbon"/></g>
+            <g class="nav-word"><use class="word-edge" href="#word-chat"/><use class="word-white" href="#word-chat"/><use class="word-fill" href="#word-chat"/></g>
+          </g>
+        </g>
+        <g class="nav-item-art active" data-art="memory" transform="translate(195 0)">
+          <g class="active-halo"><use href="#active-halo"/></g>
+          <g class="nav-picture"><use href="#icon-memory"/></g>
+          <g class="nav-caption">
+            <g class="ribbon"><use href="#active-ribbon"/></g>
+            <g class="nav-word"><use class="word-edge" href="#word-memory"/><use class="word-white" href="#word-memory"/><use class="word-fill" href="#word-memory"/></g>
+          </g>
+        </g>
+        <g class="nav-item-art" data-art="role" transform="translate(273 0)">
+          <g class="active-halo"><use href="#active-halo"/></g>
+          <g class="nav-picture"><use href="#icon-role"/></g>
+          <g class="nav-caption">
+            <g class="ribbon"><use href="#active-ribbon"/></g>
+            <g class="nav-word"><use class="word-edge" href="#word-role"/><use class="word-white" href="#word-role"/><use class="word-fill" href="#word-role"/></g>
+          </g>
+        </g>
+        <g class="nav-item-art" data-art="settings" transform="translate(351 0)">
+          <g class="active-halo"><use href="#active-halo"/></g>
+          <g class="nav-picture"><use href="#icon-settings"/></g>
+          <g class="nav-caption">
+            <g class="ribbon"><use href="#active-ribbon"/></g>
+            <g class="nav-word"><use class="word-edge" href="#word-settings"/><use class="word-white" href="#word-settings"/><use class="word-fill" href="#word-settings"/></g>
+          </g>
+        </g>
+      </svg>
+      <div class="nav-hitbox">
+        <button type="button" class="nav-hit" data-tab="home" aria-label="小屋"><span class="sr-only">小屋</span></button>
+        <button type="button" class="nav-hit" data-tab="chat" aria-label="聊天"><span class="sr-only">聊天</span></button>
+        <button type="button" class="nav-hit" data-tab="memory" aria-label="记忆" aria-current="page"><span class="sr-only">记忆</span></button>
+        <button type="button" class="nav-hit" data-tab="role" aria-label="人格"><span class="sr-only">人格</span></button>
+        <button type="button" class="nav-hit" data-tab="settings" aria-label="设置"><span class="sr-only">设置</span></button>
+      </div>
+    </nav>
+  </section>
+
+  <div class="stage-caption"><span>点击底栏与页头试试</span><span>演示数据 · 不连接后端</span></div>
+
+  <h2 class="section-title">基础小图标 <span>8 枚</span></h2>
+  <div class="icon-grid" aria-label="基础小图标候选">
+    <button type="button" class="icon-sample" data-icon="back" aria-pressed="false"><svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#act-back"/></svg><span>返回</span></button>
+    <button type="button" class="icon-sample" data-icon="search" aria-pressed="false"><svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#act-search"/></svg><span>搜索</span></button>
+    <button type="button" class="icon-sample" data-icon="add" aria-pressed="false"><svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#act-add"/></svg><span>新建</span></button>
+    <button type="button" class="icon-sample" data-icon="edit" aria-pressed="false"><svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#act-edit"/></svg><span>编辑</span></button>
+    <button type="button" class="icon-sample" data-icon="save" aria-pressed="false"><svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#act-save"/></svg><span>保存</span></button>
+    <button type="button" class="icon-sample" data-icon="delete" aria-pressed="false"><svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#act-delete"/></svg><span>删除</span></button>
+    <button type="button" class="icon-sample" data-icon="more" aria-pressed="false"><svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#act-more"/></svg><span>更多</span></button>
+    <button type="button" class="icon-sample" data-icon="close" aria-pressed="false"><svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#act-close"/></svg><span>关闭</span></button>
+  </div>
+  <div class="feedback" id="feedback" role="status" aria-live="polite">点击图标，查看选中反馈</div>
+
+  <h2 class="section-title">连续分隔线 <span>3 种</span></h2>
+  <div class="divider-list">
+    <div class="divider-row"><svg viewBox="0 0 390 24" aria-hidden="true" preserveAspectRatio="none"><use href="#divider-wave"/></svg><span>奶油波浪</span></div>
+    <div class="divider-row"><svg viewBox="0 0 390 24" aria-hidden="true" preserveAspectRatio="none"><use href="#divider-beads"/></svg><span>糖珠细链</span></div>
+    <div class="divider-row"><svg viewBox="0 0 390 24" aria-hidden="true" preserveAspectRatio="none"><use href="#divider-crumb"/></svg><span>可可碎签</span></div>
+  </div>
+
+  <footer>
+    <div class="palette">
+      薄荷 · 奶油 · 巧克力
+      <div class="swatches" aria-label="候选主题配色">
+        <i style="background:var(--mint-50)"></i>
+        <i style="background:var(--mint-300)"></i>
+        <i style="background:var(--mint-500)"></i>
+        <i style="background:var(--cream-100)"></i>
+        <i style="background:var(--cocoa-300)"></i>
+        <i style="background:var(--cocoa-700)"></i>
+      </div>
+    </div>
+    <p class="footnote">v02 美术精修稿：保留 v01 配色、五格造型与交互逻辑，重点精修材质织纹、页头蕾丝花边构成、主次描边、选中态光环与局部装饰融合。仅预览，不修改真实数据。</p>
+  </footer>
+</main>
+
+<script>
+const tabs={
+  home:{name:'小屋',value:'叶铎醒着呢',desc:'主动消息 · 在线状态'},
+  chat:{name:'聊天',value:'最近对话',desc:'原话 · 图片 · 语音'},
+  memory:{name:'记忆',value:'128 颗记忆',desc:'事实 · 约定 · 经历'},
+  role:{name:'人格',value:'叶铎的档案',desc:'人设 · 语音 · 方案'},
+  settings:{name:'设置',value:'偏好与连接',desc:'模型 · 用量 · QQ'}
+};
+let active='memory';
+const history=[];
+const $=s=>document.querySelector(s);
+const all=s=>Array.from(document.querySelectorAll(s));
+const feedback=$('#feedback');
+
+function closeSearch(){
+  $('#search-form').hidden=true;
+  $('#sample-main').hidden=false;
+  $('#search').setAttribute('aria-expanded','false');
+  $('#search').setAttribute('aria-label','展开搜索');
+}
+
+function selectTab(key,record=true){
+  if(!tabs[key])return;
+  if(record&&key!==active)history.push(active);
+  active=key;
+  closeSearch();
+  all('[data-tab]').forEach(b=>{
+    if(b.dataset.tab===key)b.setAttribute('aria-current','page');
+    else b.removeAttribute('aria-current');
+  });
+  all('[data-art]').forEach(g=>g.classList.toggle('active',g.dataset.art===key));
+  ['title-drop','title-shadow','title-white','title-fill'].forEach(id=>{
+    $('#'+id).setAttribute('href','#word-'+key);
+  });
+  $('#page-title').textContent=tabs[key].name;
+  $('#sample-icon').setAttribute('href','#icon-'+key);
+  $('#sample-value').textContent=tabs[key].value;
+  $('#sample-text').textContent=tabs[key].desc;
+  $('#head-back').disabled=history.length===0;
+}
+
+all('[data-tab]').forEach(b=>{
+  b.addEventListener('click',()=>selectTab(b.dataset.tab));
+  b.addEventListener('pointerdown',()=>$('[data-art="'+b.dataset.tab+'"]').classList.add('pressing'));
+  ['pointerup','pointercancel','pointerleave'].forEach(e=>{
+    b.addEventListener(e,()=>$('[data-art="'+b.dataset.tab+'"]').classList.remove('pressing'));
+  });
+});
+
+$('#head-back').addEventListener('click',()=>{
+  if(history.length)selectTab(history.pop(),false);
+});
+
+$('#search').addEventListener('click',()=>{
+  if(!$('#search-form').hidden){closeSearch();return;}
+  $('#sample-main').hidden=true;
+  $('#search-form').hidden=false;
+  $('#search').setAttribute('aria-expanded','true');
+  $('#search').setAttribute('aria-label','收起搜索');
+  $('#search-input').focus();
+});
+
+$('#search-close').addEventListener('click',()=>{
+  closeSearch();
+  $('#search').focus();
+});
+
+$('#search-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const q=$('#search-input').value.trim();
+  if(!q){feedback.textContent='先输入要查找的关键词';return;}
+  const found=Object.keys(tabs).find(k=>[tabs[k].name,tabs[k].value,tabs[k].desc].some(s=>s.includes(q)));
+  if(found){
+    selectTab(found);
+    feedback.textContent='演示搜索：已定位到'+tabs[found].name;
+  }else{
+    feedback.textContent='演示内容中没有匹配项';
+  }
+});
+
+$('#search-form').addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeSearch();$('#search').focus();}
+});
+
+all('[data-icon]').forEach(b=>b.addEventListener('click',()=>{
+  const next=b.getAttribute('aria-pressed')!=='true';
+  all('[data-icon]').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed',String(next));
+  feedback.textContent=next?'已选中「'+b.textContent.trim()+'」图标 · 仅演示':'点击图标，查看选中反馈';
+}));
+</script>
+</body>
+</html>
