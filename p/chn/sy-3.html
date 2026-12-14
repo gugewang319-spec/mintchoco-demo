@@ -1,0 +1,399 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>渠道 · 上色样张 3</title>
+<!-- 方向 A「单轨」上色样张第 3 版（接 sy-2 的构图，换画法）。
+     一种画法：全部照 sy-1 / sg7 杯套签条——可可色等粗描边（主线 1.3，细节 .8）、扁平色块、一个平面里。
+     不做体积：没有球面、柱面渐变，没有透视；纵深只靠前后遮挡 + 一律 (2,3) 偏移的可可色薄影。
+     材质各管各：单子、收据、索引卡＝细纸纤维（sy3/paper.webp）；木轨、台面、抽屉＝细木纹（sy3/wood.webp）；
+     夹子、铃、抽屉拉手＝细斜排线（金属）；小黑板＝粉笔灰（sy3/chalk.webp）；签条＝sy-1 原样。
+     墙：L0 站内薄荷竖条纹不动；L1 三段纹样——腰线带（小杯、叶、珍珠模版印）、墙面浅条里的细叶和珠点、台面上沿的扇贝边；台面下护墙板换成细菱格。
+     金色只给夹子、铃、拉手。签条号码跟着候选走：接力后进主位的是 No.2。
+     组件取自 ../mc/mc.css + mc.js（页顶、底栏、info、记号）；本页样式一律 z3- 前缀。 -->
+<link rel="stylesheet" href="../mc/mc.css?v=3">
+<style>
+@font-face{font-family:z3ZK;src:url(sy3/zk.ttf)}
+@font-face{font-family:z3WK;src:url(sy3/wk.ttf)}
+:root{--zk:z3ZK;--paper:url(sy3/paper.webp);--wood:url(sy3/wood.webp)}
+body{font-family:z3WK,sans-serif}
+.app{overflow-x:hidden}
+.z3{position:relative;width:100%;overflow:hidden}
+.z3 img{display:block;max-width:none}
+.z3-a{position:absolute}
+.z3 svg{overflow:visible}
+.lhead{z-index:30}
+.lhead .ttl h1{font-family:var(--zk)}
+.drizzle{z-index:31}
+
+/* ── L1 墙面纹样（叠在站内条纹上，条纹透得出来） ── */
+/* 墙面：浅条中间印细叶、珠点，相邻两条错开半格 */
+.z3-field{position:absolute;left:0;right:0;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='96'%3E%3Cg fill='%23c4e8da' stroke='%233f9a80' stroke-width='.8' opacity='.62'%3E%3Cpath d='M27 9c3 2 3 7 0 10-3-3-3-8 0-10Z'/%3E%3Cpath d='M63 57c3 2 3 7 0 10-3-3-3-8 0-10Z'/%3E%3C/g%3E%3Cg stroke='%233f9a80' stroke-width='.6' opacity='.5'%3E%3Cpath d='M27 11v7M63 59v7'/%3E%3C/g%3E%3Cg fill='%238a5c46' opacity='.32'%3E%3Ccircle cx='27' cy='38' r='1.3'/%3E%3Ccircle cx='27' cy='86' r='1.3'/%3E%3Ccircle cx='63' cy='14' r='1.3'/%3E%3Ccircle cx='63' cy='86' r='1.3'/%3E%3C/g%3E%3Cpath d='M24.5 62c0-1.4 2.5-2 2.5 0 0-2 2.5-1.4 2.5 0 0 1.6-2.5 3-2.5 3s-2.5-1.4-2.5-3Z' fill='none' stroke='%233f9a80' stroke-width='.7' opacity='.45'/%3E%3Cpath d='M60.5 38c0-1.4 2.5-2 2.5 0 0-2 2.5-1.4 2.5 0 0 1.6-2.5 3-2.5 3s-2.5-1.4-2.5-3Z' fill='none' stroke='%233f9a80' stroke-width='.7' opacity='.45'/%3E%3C/svg%3E") 0 6px/72px 96px;
+ -webkit-mask-image:linear-gradient(180deg,#000 85%,rgba(0,0,0,.4));mask-image:linear-gradient(180deg,#000 85%,rgba(0,0,0,.4))}
+/* 腰线带：奶白底 + 上下双细线 + 模版印的小杯 · 珠 · 叶 */
+.z3-frieze{position:absolute;left:0;right:0;height:28px;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='28'%3E%3Cg fill='none' stroke='%233f9a80' stroke-width='.9' stroke-linejoin='round' opacity='.7'%3E%3Cpath d='M8 9.5h8l-1 9.5h-6Z'/%3E%3Cpath d='M7.5 9.5h9'/%3E%3Cpath d='M13.5 9.5l2-4'/%3E%3Cpath d='M34 18c-1-4 2-7 6-8-1 4-3 7-6 8ZM34 18l4-5'/%3E%3C/g%3E%3Cg fill='%238a5c46' opacity='.45'%3E%3Ccircle cx='25' cy='14' r='1.4'/%3E%3Ccircle cx='46' cy='14' r='.9'/%3E%3C/g%3E%3C/svg%3E") 6px 0/48px 28px,
+ linear-gradient(rgba(252,249,240,.78),rgba(252,249,240,.78));
+ border-top:1px solid rgba(138,92,70,.55);border-bottom:1px solid rgba(138,92,70,.55);
+ box-shadow:inset 0 2px 0 rgba(252,249,240,.9),inset 0 3px 0 rgba(138,92,70,.28),inset 0 -2px 0 rgba(252,249,240,.9),inset 0 -3px 0 rgba(138,92,70,.28)}
+/* 台面上沿的扇贝边 */
+.z3-scal{position:absolute;left:0;right:0;height:14px;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14'%3E%3Cpath d='M0 1.5h16' stroke='%238a5c46' stroke-width='.8' opacity='.55'/%3E%3Cpath d='M.5 1.5a7.5 7.5 0 0 0 15 0' fill='%23c4e8da' fill-opacity='.7' stroke='%238a5c46' stroke-width='.8' stroke-opacity='.55'/%3E%3Ccircle cx='8' cy='5' r='1' fill='%23fcf7ea'/%3E%3C/svg%3E") 4px 0/16px 14px repeat-x}
+/* 护墙板：奶白竖板 + 细菱格 */
+.z3-wain{position:absolute;left:0;right:0;bottom:0;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Cpath d='M6 1 11 8 6 15 1 8Z' fill='none' stroke='%233f9a80' stroke-width='.6' opacity='.22'/%3E%3C/svg%3E") 0 0/12px 16px,
+ repeating-linear-gradient(90deg,transparent 0 35px,rgba(138,92,70,.32) 35px 36px),
+ linear-gradient(#f3f6ec,#eef3e8)}
+.z3-wain::before{content:"";position:absolute;inset:0;background:var(--paper) 0 0/160px;opacity:.6}
+
+/* 木头：扁平底色 + 细木纹，可可描边，不做体积渐变 */
+.z3-wood{background:var(--wood) var(--wx,0) var(--wy,0)/256px 64px,var(--wc,#9a6a50)}
+.z3-rail{position:absolute;left:-8px;right:-8px;height:16px;z-index:4;border-radius:3px;border:1.3px solid #5b3a2c;--wc:#9a6a50}
+.z3-rail::after{content:"";position:absolute;left:4px;right:4px;top:2px;height:1px;background:rgba(252,247,234,.45)}
+.z3-sh{position:absolute;pointer-events:none;background:rgba(91,58,44,.14)}
+.z3-brk{position:absolute;width:14px;height:28px;z-index:3;border:1.3px solid #5b3a2c;border-radius:3px 3px 7px 7px;--wc:#8a5c46}
+.z3-brk::after{content:"";position:absolute;left:3.5px;top:16px;width:4px;height:4px;border-radius:50%;background:#5b3a2c}
+.z3-top{position:absolute;left:-6px;right:-6px;height:18px;z-index:5;border:1.3px solid #5b3a2c;border-radius:2px;--wc:#9a6a50}
+.z3-top::after{content:"";position:absolute;left:0;right:0;top:4px;height:1px;background:rgba(252,247,234,.45)}
+.z3-pip{position:absolute;left:0;right:0;height:10px;z-index:5;pointer-events:none}
+
+/* 小黑板 */
+.z3-board{position:absolute;z-index:6}
+.z3-board .pl{position:absolute;left:0;right:0;text-align:center;font:18px/1 var(--zk);letter-spacing:.1em;white-space:nowrap;color:#f3f0e2}
+.z3-board .ii{position:absolute;margin:0}
+.z3-tip{position:absolute;z-index:60;width:176px;font:13px/1.55 z3WK;color:var(--ink);padding:8px 12px;border-radius:8px;border:1.3px solid #5b3a2c;
+ background:var(--paper) 0 0/160px,#fcf7ea;box-shadow:2px 3px 0 rgba(91,58,44,.14);
+ opacity:0;transform:translateY(-4px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1);pointer-events:none}
+.z3-tip.on{opacity:1;transform:none}
+.z3-tip b{font:700 13px Baloo;color:var(--mint-dd)}
+
+/* ── 单子 ── */
+.z3-tk{position:absolute;transform-origin:50% 0;rotate:var(--r,0deg)}
+.z3-tk>svg{position:absolute;left:0;top:0}
+.z3-tk.hero{z-index:12}
+.z3-tk{transition:translate .3s cubic-bezier(.23,1,.32,1)}
+.z3-tk.bk{cursor:pointer}
+.z3-tk.peek{z-index:13!important;translate:var(--pk,-28px) 6px}
+.z3-tk.peek .rb .lb{display:inline}
+.z3-tk.dim>*{opacity:.6}
+/* 签条（sy-1 .y-rb 同款） */
+.z3-rb{position:absolute;z-index:3;font:12px/20px Script;color:#fbf6ea;padding-left:9px;white-space:nowrap;letter-spacing:.02em}
+.z3-rb b{font:13px/20px BalooX;margin:0 4px 0 1px}
+.z3-rb .lb{font:12px/20px var(--zk);letter-spacing:.06em}
+.z3-rb.dk{color:var(--ink)}
+.z3-rb.sm .lb{display:none}
+.z3-mn1{position:absolute;font:600 15px/1 Baloo;color:var(--cocoa);letter-spacing:.01em}
+.z3-mn2{position:absolute;font:34px/1 BalooX;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+.z3-chl{position:absolute;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.z3-chl span{font:15px/1 var(--zk);color:var(--ink);letter-spacing:.04em}
+.z3-chl b{font:14px/1 BalooX;color:var(--cocoa)}
+.z3-chl b i{font:11px var(--zk);font-style:normal;margin-left:2px}
+.z3-caps{position:absolute;display:flex;gap:4px}
+.z3-caps img{width:16px;height:16px}
+.z3-caps img.nx{opacity:.25;filter:grayscale(1)}
+.z3-sm{position:absolute;text-align:left}
+.z3-sm.n2 .m,.z3-sm.n3{visibility:hidden}.z3-tk.peek .z3-sm{visibility:visible}.z3-tk.peek .z3-sm .m{visibility:visible}
+.z3-sm .m{display:block;font:600 12.5px/1.3 Baloo;color:var(--ink);word-break:break-all}
+.z3-sm .c{display:block;margin-top:8px;font:13px/1 var(--zk);color:var(--cocoa);white-space:nowrap}
+.z3-sm .c b{font:12px BalooX;margin-left:4px}
+.z3-clip{position:absolute;z-index:14;pointer-events:none}
+.z3-stamp{position:absolute;z-index:3;pointer-events:none;opacity:0;-webkit-mask:url(sy3/ink.webp) 0 0/120px;mask:url(sy3/ink.webp) 0 0/120px}
+.z3-stamp.on{opacity:.88}
+
+/* ── 台面上：收据钉、小摆件、铃 ── */
+.z3-spike{position:absolute;z-index:8;pointer-events:none}
+.z3-stk{position:absolute;z-index:9;cursor:pointer}
+.z3-slip{position:absolute;left:0;width:150px;height:46px;transform-origin:28px 50%;transition:transform .32s cubic-bezier(.23,1,.32,1)}
+.z3-slip svg{position:absolute;left:0;top:0}
+.z3-slip .t{position:absolute;left:44px;top:8px;font:13px/1 BalooX;color:var(--ink)}
+.z3-slip .t em{font:12px BalooX;color:var(--mint-dd);margin-left:8px;font-style:normal}
+.z3-slip .c{position:absolute;left:44px;top:25px;font:13px/1 var(--zk);color:var(--cocoa);white-space:nowrap}
+.z3-slip .c b{font:12px BalooX;color:var(--ink);margin-left:6px}
+.z3-slip .c b.bad{color:#a8574a}
+.z3-slip .mk{position:absolute;right:12px;top:12px;width:18px;height:18px}
+.z3-slip:not(.top) .t,.z3-slip:not(.top) .c,.z3-slip:not(.top) .mk{opacity:0;transition:opacity .2s}
+.z3-stk[aria-expanded=true] .z3-slip .t,.z3-stk[aria-expanded=true] .z3-slip .c,.z3-stk[aria-expanded=true] .z3-slip .mk{opacity:1}
+.z3-needle{position:absolute;z-index:10;pointer-events:none}
+.z3-kit{position:absolute;z-index:7;pointer-events:none}
+.z3-bell{position:absolute;z-index:20;cursor:pointer;touch-action:manipulation}
+.z3-bell svg{position:absolute;left:0;top:0}
+.z3-bell .kn,.z3-bell .dm,.z3-bell .rg{transform-box:view-box;transform-origin:44px 52px}
+.z3-bell .rg{opacity:0}
+.z3-try{position:absolute;font:18px/1 var(--zk);letter-spacing:.14em;color:#fbf6ea;white-space:nowrap;pointer-events:none}
+
+/* ── 抽屉：索引卡竖在里面，抽屉面压住下半截 ── */
+.z3-dwin{position:absolute;height:14px;z-index:6;border:1.3px solid #5b3a2c;border-bottom:0;--wc:#6e4636}
+.z3-card{position:absolute;z-index:7;width:var(--w);height:84px;cursor:pointer;transform-origin:50% 100%;transition:translate .3s cubic-bezier(.23,1,.32,1)}
+.z3-card>svg{position:absolute;left:0;top:0}
+.z3-card .nm{position:absolute;left:0;right:0;top:24px;text-align:center;font:15px/1 var(--zk);letter-spacing:.06em;color:var(--ink);white-space:nowrap}
+.z3-card .ky{position:absolute;left:0;right:0;top:45px;text-align:center;font:700 12px/1 Baloo;letter-spacing:.06em;color:var(--cocoa)}
+.z3-card[aria-selected=true]{translate:0 -8px}
+.z3-card .lf{position:absolute;right:-8px;top:2px;width:22px;rotate:24deg;opacity:0;transition:opacity .2s}
+.z3-card[aria-selected=true] .lf{opacity:1}
+.z3-dfront{position:absolute;z-index:8;pointer-events:none}
+
+.z3-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* 待机：各自的周期，不同步；离屏暂停 */
+@keyframes z3sw{from{rotate:calc(var(--r,0deg) - var(--a,.5deg))}to{rotate:calc(var(--r,0deg) + var(--a,.5deg))}}
+.z3-tk{animation:z3sw var(--d,6s) ease-in-out infinite alternate}
+@keyframes z3tag{from{rotate:-4deg}to{rotate:-1.5deg}}
+.z3-bell .tg{transform-origin:100% 0;transform-box:fill-box;animation:z3tag 3.9s ease-in-out infinite alternate}
+.z3.off .z3-tk,.z3.off .z3-bell .tg{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.z3-tk,.z3-bell .tg{animation:none}.z3-slip,.z3-card,.z3-tip,.z3-tk{transition:none}}
+</style></head><body>
+<div class="vp"><div class="app" id="app"><div class="z3" id="S"></div></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <pattern id="pP" patternUnits="userSpaceOnUse" width="160" height="160"><image href="sy3/paper.webp" width="160" height="160"/></pattern>
+ <pattern id="pWd" patternUnits="userSpaceOnUse" width="256" height="64"><image href="sy3/wood.webp" width="256" height="64"/></pattern>
+ <pattern id="pCh" patternUnits="userSpaceOnUse" width="192" height="192"><image href="sy3/chalk.webp" width="192" height="192"/></pattern>
+ <pattern id="pHt" patternUnits="userSpaceOnUse" width="3.2" height="3.2" patternTransform="rotate(-38)"><path d="M0 .4H3.2" stroke="#8a5c46" stroke-width=".55" opacity=".55"/></pattern>
+ <pattern id="pHs" patternUnits="userSpaceOnUse" width="2.6" height="2.6" patternTransform="rotate(-38)"><path d="M0 .4H2.6" stroke="#5b3a2c" stroke-width=".45" opacity=".4"/></pattern>
+ <pattern id="pDia" patternUnits="userSpaceOnUse" width="20" height="16"><rect x="1.5" y="1.5" width="17" height="13" rx="2.5" fill="#9fd6c3" opacity=".42"/><path d="M4 12.5V4.5Q4 4 4.5 4H16" fill="none" stroke="#fff" stroke-width=".8" opacity=".55"/></pattern>
+ <linearGradient id="gBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4ad"/><stop offset="1" stop-color="#3f9a80"/></linearGradient>
+ <linearGradient id="gBandE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9cbbd"/><stop offset="1" stop-color="#bfae9e"/></linearGradient>
+</defs></svg>
+<div class="z3-sr" id="live" aria-live="polite"></div>
+<script src="../ui.js?v=68"></script>
+<script src="../mc/mc.js?v=3"></script>
+<script>
+(function(){
+const INK='#5b3a2c',C='#8a5c46',CR='#fcf7ea',GOLD='#e6bf7a',GOLDL='#c99a48',TOK='../tok/',RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const Q=new URLSearchParams(location.search),K=+Q.get('slow')||1; /* 自查截图用：动画放慢 K 倍 */
+const S=document.getElementById('S'),app=document.getElementById('app');
+let uid=0;const U=p=>(p||'z')+(uid++);
+const el=(h,p)=>{const t=document.createElement('template');t.innerHTML=h.trim();const e=t.content.firstChild;(p||S).appendChild(e);return e};
+
+/* 演示数据：方案「日常聊天」的 4 个候选（号码、签条跟着候选走）、4 个渠道、最近调用 */
+const CAP=[['drop','流式'],['square','工具'],['leaf','思考'],['ice','看图'],['pearl','缓存']];
+const BASE=[
+ {n:1,lb:'先上',m:'claude-sonnet-4-5',ch:'主渠道',lat:'1.8',st:'ok',cp:'11111',run:'1.6'},
+ {n:2,lb:'接力',m:'claude-sonnet-4-5',ch:'备用',lat:'2.4',st:'ok',cp:'11111',run:'2.4'},
+ {n:3,lb:'兜底',m:'gemini-2.5-flash',ch:'便宜站',lat:null,st:'empty',cp:'10110',run:'3.1'},
+ {n:4,lb:'停用',m:'gpt-4.1-mini',ch:'试用站',lat:null,st:'off',cp:'11011'}];
+let CAND=BASE.map(c=>({...c}));
+const CH=[['主渠道','a1b2','ok'],['备用','c3d4','ok'],['便宜站','e5f6','warn'],['试用站','7a8b','fail']];
+let SLIPS=[
+ {tm:'23:01',c:'主渠道',v:'1.8',st:'ok'},
+ {tm:'22:58',c:'备用',v:'2.4',st:'ok',relay:1},
+ {tm:'22:41',c:'便宜站',v:'30',st:'fail'},
+ {tm:'22:40',c:'主渠道',v:'1.6',st:'ok'},
+ {tm:'22:31',c:'主渠道',v:'2.0',st:'ok'}];
+
+/* ── 一种画法 ──
+   sh：一律 (2,3) 偏移、可可色 .14 的薄影；fill：扁平底色 + 本材质的细纹理；ln：可可描边 1.3 */
+const SH=(d,o=.14)=>`<path d="${d}" transform="translate(2 3)" fill="${INK}" opacity="${o}"/>`;
+function mat(d,base,tex,o={}){const id=U('m');
+ return `<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><path d="${d}" fill="${base}"/>
+ <g clip-path="url(#${id})">${tex?`<rect x="-300" y="-300" width="1200" height="1200" fill="url(#${tex})" opacity="${o.to??1}"/>`:''}${o.extra||''}${o.edge?`<path d="${d}" fill="none" stroke="${o.edge}" stroke-width="${o.ew||6}" opacity="${o.eo??.1}"/>`:''}</g>
+ ${o.noLine?'':`<path d="${d}" fill="none" stroke="${o.line||INK}" stroke-width="${o.lw||1.3}" stroke-linejoin="round" ${o.dash?'stroke-dasharray="6 4"':''}/>`}`}
+const rr=(x,y,w,h,r)=>`M${x+r} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y+h-r}Q${x+w} ${y+h} ${x+w-r} ${y+h}H${x+r}Q${x} ${y+h} ${x} ${y+h-r}V${y+r}Q${x} ${y} ${x+r} ${y}Z`;
+/* 撕口底边（细齿） */
+function torn(w,h,seed,r=3){let s=seed||1;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+ let d=`M${r} 0H${w-r}Q${w} 0 ${w} ${r}V${h-5}`;const n=Math.round(w/8);
+ for(let i=1;i<=n;i++){const x=w-w*i/n;d+=`L${(x+w/n/2).toFixed(1)} ${(h+rnd()*1.6-.8).toFixed(1)}L${x.toFixed(1)} ${(h-5+rnd()*1.4-.7).toFixed(1)}`}
+ return d+`V${r}Q0 0 ${r} 0Z`}
+/* 签条（sy-1 杯套签条的 No. 条：右端燕尾） */
+function ribbon(x,y,w,h,empty,dash){const d=`M${x} ${y}H${x+w}l-6 ${h/2} 6 ${h/2}H${x}Z`;
+ return SH(d,.12)+`<path d="${d}" fill="url(#${empty?'gBandE':'gBand'})" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round" ${dash?'stroke-dasharray="5 3"':''}/><path d="M${x+3} ${y+3}H${x+w-8}l-4 ${h/2-3} 4 ${h/2-3}H${x+3}Z" fill="none" stroke="${CR}" stroke-width=".7" opacity=".6"/>`}
+const rbHTML=(c,x,y,w,sm)=>`<span class="z3-rb${c.st==='ok'?'':' dk'}${sm?' sm':''}" style="left:${x}px;top:${y}px;width:${w}px">No.<b>${c.n}</b><span class="lb">${c.lb}</span></span>`;
+
+/* 金属夹（扁平正面：夹片 + 两根钢丝勾住木轨；金属＝细斜排线） */
+function clipSVG(w,railUp){const h=w*.42,t=w*.16,wy=-railUp-6;
+ const plate=`M${t} 0H${w-t}L${w} ${h-4}Q${w} ${h} ${w-4} ${h}H4Q0 ${h} 0 ${h-4}Z`;
+ const wire=(x)=>`M${x} 2V${wy+6}Q${x} ${wy} ${x+(x<w/2?6:-6)} ${wy}`;
+ return `<svg width="${w}" height="${h}" aria-hidden="true">
+  <g fill="none" stroke-linecap="round"><path d="${wire(w*.3)}" stroke="${INK}" stroke-width="3.6"/><path d="${wire(w*.7)}" stroke="${INK}" stroke-width="3.6"/><path d="${wire(w*.3)}" stroke="${GOLD}" stroke-width="1.8"/><path d="${wire(w*.7)}" stroke="${GOLD}" stroke-width="1.8"/></g>
+  ${SH(plate)}${mat(plate,GOLD,'pHt')}
+  <path d="M${t*.6} ${h*.42}H${w-t*.6}" stroke="${C}" stroke-width=".8"/><path d="M${t+3} 3H${w-t-3}" stroke="${CR}" stroke-width="1" opacity=".7" stroke-linecap="round"/>
+ </svg>`}
+
+/* ── 单子 ── */
+function ticket(c,i,box){const {x,y,w,h}=box,hero=i===0,off=c.st==='off',id=U('t');
+ const d=torn(w,h,7+c.n*13),hh=hero?56:34;
+ let svg=`<svg width="${w}" height="${h+8}" aria-hidden="true">${SH(d)}
+  ${mat(d,CR,'pP',{to:.9,edge:'#d9c3a0',ew:8,eo:.22,dash:off,line:off?'#a58c7a':INK})}
+  <defs><clipPath id="h${id}"><path d="${d}"/></clipPath></defs>
+  <g clip-path="url(#h${id})"><rect width="${w}" height="${hh}" fill="${off?'#e9e3da':c.st==='empty'?'#d6eee3':'#c4e8da'}"/><rect width="${w}" height="${hh}" fill="url(#pDia)" opacity="${hero?.7:.45}"/><rect width="${w}" height="${hh}" fill="url(#pP)" opacity=".5"/><path d="M0 ${hh}H${w}" stroke="${C}" stroke-width="1"/><path d="M0 ${hh+3}H${w}" stroke="${C}" stroke-width=".6" opacity=".35"/></g>
+  <path d="${d}" fill="none" stroke="${off?'#a58c7a':INK}" stroke-width="1.3" ${off?'stroke-dasharray="6 4"':''}/>`;
+ if(hero)svg+=`<path d="M14 ${h-62}H${w-14}" stroke="${C}" stroke-width="1" stroke-dasharray="2 4" stroke-linecap="round" opacity=".7"/><circle cx="0" cy="${h-62}" r="4.5" fill="#e4f3ec" stroke="${INK}" stroke-width="1.1"/><circle cx="${w}" cy="${h-62}" r="4.5" fill="#e4f3ec" stroke="${INK}" stroke-width="1.1"/>`;
+ svg+=`<path class="dog" d="M${w} ${h-24}L${w-16} ${h-8}L${w} ${h-8}Z" fill="#f1e6d0" stroke="${INK}" stroke-width="1" opacity="0"/>`;
+ // 签条
+ let tg,tx='';
+ if(hero){const rx=box.tagX,rw=96;svg+=ribbon(rx,16,rw,20,c.st!=='ok',off);tg=rbHTML(c,rx,16,rw-6)}
+ else{const full=i===1,rw=full?78:46,rx=box.vis+4;svg+=`<g class="rbs">${ribbon(rx,12,rw,18,c.st!=='ok',off)}</g>`;if(!full)svg+=`<g class="rbx" style="opacity:0">${ribbon(rx,12,78,18,c.st!=='ok',off)}</g>`;tg=rbHTML(c,rx,11,full?72:40,!full)}
+ svg+='</svg>';
+ if(hero){const fs=Math.min(34,(w-28)/5.6),parts=c.m.split('-'),a=parts[0]+'-',b=parts.slice(1).join('-');
+  tx=`<span class="z3-mn1" style="left:16px;top:${hh+18}px">${a}</span><span class="z3-mn2" style="left:14px;top:${hh+38}px;font-size:${fs}px">${b}</span>
+  <span class="z3-chl" style="left:16px;top:${hh+86}px"><span>${c.ch}</span>${c.lat?`<b class="lat">${c.lat}<i>秒</i></b>`:''}</span>
+  <span class="z3-caps" style="left:16px;top:${h-44}px">${CAP.map((k,j)=>`<img class="${c.cp[j]==='1'?'':'nx'}" src="${TOK}rs-${k[0]}.png" alt="">`).join('')}</span>
+  <img src="${TOK}tg-leaf.png" alt="" style="position:absolute;right:10px;top:10px;width:24px;rotate:-14deg">`}
+ else tx=`<span class="z3-sm${i>1?' n'+i:''}" style="top:${hh+10}px;left:${box.vis+4}px;right:8px"><span class="m">${c.m.replace('-','-<br>')}</span><span class="c">${c.ch}${c.lat?`<b>${c.lat}秒</b>`:''}</span></span>`;
+ const e=el(`<div class="z3-tk${hero?' hero':' bk'}${off||c.st==='fail'?' dim':''}" ${hero?'':'role="button" tabindex="0"'} aria-label="${c.n} 号 ${c.lb}：${c.m}，${c.ch}${c.lat?'，上次 '+c.lat+' 秒':''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${12-i};--r:${box.r}deg;--d:${[6.2,5.1,7.3,5.7][c.n-1]}s;--a:${hero?.35:.6}deg;--pk:${hero?0:-Math.max(24,box.vis-8)}px">${svg}${tg}<div style="position:absolute;inset:0;pointer-events:none">${tx}</div></div>`);
+ if(!hero){const peek=()=>{e.classList.add('peek');e.querySelector('.z3-rb').classList.remove('sm');e.querySelectorAll('.rbx').forEach(p=>p.style.opacity=1);e.querySelectorAll('.rbs').forEach(p=>p.style.opacity=i>1?0:1);clearTimeout(e._pt);e._pt=setTimeout(()=>{e.classList.remove('peek');if(i>1)e.querySelector('.z3-rb').classList.add('sm');e.querySelectorAll('.rbx').forEach(p=>p.style.opacity=0);e.querySelectorAll('.rbs').forEach(p=>p.style.opacity=1)},2600)};
+  e.onclick=peek;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();peek()}}}
+ return e}
+
+/* 店章：薄荷印泥，章里是这次的秒数 */
+function stamp(v){return `<svg viewBox="0 0 100 100" width="88" height="88" aria-hidden="true"><g fill="none" stroke="#2f6e58" stroke-width="3"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="38" stroke-width="1.2"/></g>
+ <path d="M30 47l12 12 26-26" fill="none" stroke="#2f6e58" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="50" y="81" text-anchor="middle" font-family="BalooX" font-size="15" fill="#2f6e58">${v}s</text>
+ <g fill="#2f6e58">${[0,1,2,3,4,5,6,7].map(k=>`<circle cx="${50+41*Math.cos(k*Math.PI/4+.4)}" cy="${50+41*Math.sin(k*Math.PI/4+.4)}" r="1.4"/>`).join('')}</g></svg>`}
+
+/* 收据纸 */
+function slipHTML(s,i,top){const w=150,h=46;let z=`M0 0H${w}V${h-5}`;for(let k=1;k<=18;k++){const x=w-w*k/18;z+=`L${x+w/36} ${h}L${x} ${h-5}`}z+='Z';
+ const tint=['#fcf7ea','#f8f1e2','#f5edde','#f2e9d8','#efe5d3'][i%5];
+ return `<div class="z3-slip${top?' top':''}" style="top:${i*5}px;left:${[0,7,-5,9,-7,4][i%6]}px;transform:rotate(${[-2,5,-6,4,-3,6][i%6]}deg)"><svg width="${w}" height="${h}" aria-hidden="true">${SH(z,.1)}${mat(z,tint,'pP',{to:.8,lw:1.1})}<circle cx="28" cy="23" r="3" fill="${INK}"/></svg><span class="t">${s.tm}${s.relay?'<em>1→2</em>':''}</span><span class="c">${s.c}<b class="${s.st==='ok'?'':'bad'}">${s.v}秒</b></span><svg class="mk" viewBox="-9 -9 18 18">${MC.mark(s.st==='ok'?'ok':'fail')}</svg></div>`}
+
+let G={};
+function build(){S.innerHTML='';uid=0;document.querySelectorAll('body>.pnav,body>.navfade').forEach(x=>x.remove());
+ const W=Math.min(app.clientWidth,412),H=916;S.style.height=H+'px';G={W,H};
+ const RY=144,CT=548,DY=664;G.RY=RY;G.CT=CT;
+ // L1 墙：腰线带 / 墙面细纹 / 扇贝边 / 台面 / 护墙板
+ el(`<div class="z3-field" style="top:${RY+16}px;height:${CT-RY-30}px"></div>`);
+ el(`<div class="z3-frieze" style="top:${RY-28}px"></div>`);
+ el(`<div class="z3-scal" style="top:${CT-14}px"></div>`);
+ el(`<div class="z3-wain" style="top:${CT+18}px"></div>`);
+ el(`<i class="z3-sh" style="left:0;right:0;top:${CT+18}px;height:3px"></i>`);
+ el(`<div class="z3-top z3-wood" style="top:${CT}px;--wx:-40px"></div>`);
+ {let p='';for(let x=6;x<W+8;x+=10)p+=`<circle cx="${x}" cy="5" r="3.6" fill="${CR}" stroke="${C}" stroke-width=".8"/><path d="M${x-1.6} ${3.6}q1-1 2.4-.4" stroke="${C}" stroke-width=".6" fill="none" opacity=".6"/>`;
+  el(`<svg class="z3-pip" style="top:${CT+18}px" width="${W}" height="10" aria-hidden="true">${p}</svg>`)}
+ // 页顶
+ S.appendChild(MC.head({title:'渠道',back:'回到设置'}));
+ el(`<img class="drizzle" src="../mc/img/drizzle.png" alt="">`);
+ // 小黑板（方案名），钉在墙上用细绳吊着
+ const bw=Math.min(112,W*.28),bh=Math.round(bw*.62),bx=W-bw-16,by=40;
+ const bd=`M0 0H${bw}V${bh}H0Z`,bin=rr(8,8,bw-16,bh-16,2);
+ const board=el(`<div class="z3-board" style="left:${bx}px;top:${by}px;width:${bw}px;height:${bh}px">
+  <svg width="${bw}" height="${bh}" aria-hidden="true">
+   <path d="M${bw*.22} 6L${bw/2} ${-18}L${bw*.78} 6" fill="none" stroke="${C}" stroke-width="1"/><circle cx="${bw/2}" cy="-19" r="2.6" fill="${INK}"/>
+   ${SH(bd)}${mat(bd,'#9a6a50','pWd',{})}${mat(bin,'#42645a','pCh',{lw:1})}
+   <path d="M14 ${bh-13}h14M${bw-34} ${bh-12}h8" stroke="#f3f0e2" stroke-width="1" opacity=".35" stroke-linecap="round"/>
+  </svg><span class="pl" style="top:${bh/2-9}px">日常聊天</span></div>`);
+ const ib=el(MC.info('方案说明'),board);ib.style.cssText=`right:-10px;bottom:-10px;position:absolute`;ib.setAttribute('aria-expanded','false');
+ const tip=el(`<div class="z3-tip" role="tooltip" id="tip1" style="right:16px;top:${by+bh+12}px">方案 <b>日常聊天</b>：1 号先上，没回就轮到下一张。按一下铃，试跑一次。</div>`);
+ ib.setAttribute('aria-describedby','tip1');
+ ib.onclick=e=>{e.stopPropagation();const on=!tip.classList.contains('on');tip.classList.toggle('on',on);ib.setAttribute('aria-expanded',on)};
+ document.addEventListener('click',()=>{tip.classList.remove('on');ib.setAttribute('aria-expanded','false')});
+ // 木轨（坐在腰线带下沿）
+ el(`<i class="z3-sh" style="left:0;right:0;top:${RY+16}px;height:3px"></i>`);
+ el(`<div class="z3-brk z3-wood" style="left:16px;top:${RY-6}px"></div>`);
+ el(`<div class="z3-brk z3-wood" style="right:16px;top:${RY-6}px"></div>`);
+ G.rail=el(`<div class="z3-rail z3-wood" style="top:${RY}px"></div>`);
+ layTickets();
+ // ── 台面上：收据钉（左）、小摆件（中）、铃（右），共用台面这条基线 ──
+ const sx=16;
+ const sb=rr(0,0,64,12,3);
+ el(`<svg class="z3-spike" style="left:${sx}px;top:${CT-12}px" width="64" height="12" aria-hidden="true">${SH(sb)}${mat(sb,'#9a6a50','pWd',{})}<path d="M4 3H60" stroke="${CR}" stroke-width=".8" opacity=".45"/></svg>`);
+ G.nx=sx+32;G.ny=CT-108;
+ const stk=el(`<button class="z3-stk" aria-label="最近调用" aria-expanded="false" style="left:${G.nx-28}px;top:${CT-74}px;width:156px;height:70px"></button>`);
+ G.stk=stk;drawSlips();
+ const nh=CT-12-G.ny,nd=`M-1.6 ${nh}V8L0 0L1.6 8V${nh}Z`;
+ G.needle=el(`<svg class="z3-needle" style="left:${G.nx}px;top:${G.ny}px" width="4" height="${nh}" aria-hidden="true"><path d="${nd}" fill="#e3dbd0" stroke="${INK}" stroke-width="1"/></svg>`);
+ G.needle.style.clipPath=`inset(0 -4px ${CT-12-(CT-74+28)}px -4px)`;
+ stk.onclick=()=>{const on=stk.getAttribute('aria-expanded')!=='true';stk.setAttribute('aria-expanded',on);stk.style.zIndex=on?24:9;fan(on)};
+ // 小摆件：可可粉撒粉罐 + 一杯吸管 + 两粒珍珠
+ const kx=Math.round(W*.455);
+ const sk=rr(0,14,30,40,5),lid=`M3 14L6 4H24L27 14Z`,knob=rr(12,0,6,5,2),band=`M0 26H30V40H0Z`;
+ const cup=`M0 4H30L27 40H3Z`,rim=rr(-2,0,34,6,2);
+ if(W>=390)el(`<div class="z3-kit" style="left:${kx}px;top:${CT-56}px;width:90px;height:56px">
+  <svg width="40" height="56" style="position:absolute;left:0;top:2px" aria-hidden="true">${SH(sk+lid)}${mat(lid,'#c4e8da','pP',{to:.5})}${mat(knob,'#c4e8da',null,{lw:1})}
+   ${[8,12,16,20,24].map((x,j)=>`<circle cx="${x+(j%2?.5:0)}" cy="${j%2?11:8}" r=".9" fill="${INK}"/>`).join('')}
+   ${mat(sk,CR,'pP',{to:.9,extra:`<path d="${band}" fill="#c4e8da"/><path d="M0 26H30M0 40H30" stroke="${C}" stroke-width=".8"/>${[6,12,18,24].map(x=>`<circle cx="${x}" cy="33" r="1.4" fill="${C}"/>`).join('')}`})}
+  </svg>
+  <img src="${TOK}tg-straw.png" alt="" style="position:absolute;left:46px;top:-14px;height:40px;rotate:-10deg">
+  <img src="${TOK}tg-straw.png" alt="" style="position:absolute;left:58px;top:-20px;height:44px;rotate:8deg">
+  <svg width="34" height="42" style="position:absolute;left:42px;top:14px" aria-hidden="true">${SH(cup)}${mat(cup,CR,'pP',{to:.9,extra:`<path d="M0 16H30V28H0Z" fill="#c4e8da"/><path d="M0 16H30M0 28H30" stroke="${C}" stroke-width=".8"/><circle cx="15" cy="22" r="2.6" fill="${CR}" stroke="${C}" stroke-width=".8"/>`})}${mat(rim,CR,null,{lw:1.2})}</svg>
+  <img src="../mc/img/pearl.png" alt="" style="position:absolute;left:78px;top:44px;width:11px">
+  <svg width="30" height="8" style="position:absolute;left:-18px;top:48px" aria-hidden="true">${[[4,5,1],[10,3,.8],[16,6,1.1],[22,4,.7]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${C}" opacity=".7"/>`).join('')}</svg>
+ </div>`);
+ // 取餐铃＝试跑：扁平正面，铃身金属细排线；签条斜靠在底座前
+ const bwid=88,bx2=W-bwid-16,bt=CT-66;
+ const base=rr(0,52,bwid,14,3),dome=`M10 52C10 30 24 18 44 18C64 18 78 30 78 52Z`,ring=`M12 46H76`,stem=rr(41,10,6,10,1),kn=rr(34,4,20,8,4);
+ const bell=el(`<button class="z3-bell" aria-label="按铃试跑：日常聊天" style="left:${bx2-60}px;top:${bt}px;width:${bwid+60}px;height:84px">
+  <svg width="${bwid}" height="68" style="left:60px" aria-hidden="true">
+   <g class="kn">${mat(stem,GOLDL,'pHt',{lw:1})}${SH(kn,.12)}${mat(kn,GOLD,'pHt',{lw:1.2})}</g>
+   <g class="dm">${SH(dome)}${mat(dome,GOLD,'pHt',{to:.9})}<path d="${ring}" stroke="${C}" stroke-width=".9"/><path d="M24 38Q27 28 36 25" fill="none" stroke="${CR}" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></g>
+   ${SH(base)}${mat(base,'#9a6a50','pWd',{})}<path d="M4 56H${bwid-4}" stroke="${CR}" stroke-width=".8" opacity=".45"/>
+   <g class="rg" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"><path d="M4 22l-6-4M2 32h-8M86 22l6-4M88 32h8M14 10l-4-6M76 10l4-6"/></g>
+  </svg>
+  <svg class="tg" width="76" height="28" style="left:20px;top:36px" aria-hidden="true">${ribbon(0,2,72,24,false)}</svg>
+  <span class="z3-try" style="left:32px;top:44px">试跑</span>
+ </button>`);
+ G.bell=bell;bell.onclick=()=>run();
+ // 抽屉：内膛 + 索引卡 + 抽屉面（薄荷漆木 + 金色拉手）
+ const dl=16,dw=W-32;
+ el(`<div class="z3-dwin z3-wood" style="left:${dl}px;width:${dw}px;top:${DY-14}px"></div>`);
+ const cw=Math.min(78,(dw-24-24)/4),gap=(dw-24-cw*4)/3;
+ const lb=document.createElement('div');lb.className='z3-a';lb.setAttribute('role','listbox');lb.setAttribute('aria-label','渠道');lb.style.cssText=`left:0;top:0;z-index:7`;S.appendChild(lb);
+ CH.forEach((c,i)=>{const sel=i===0,x=dl+12+i*(cw+gap);
+  const tab=`M0 18Q0 12 6 12H${cw*.2}l4-10h${cw*.38}l4 10H${cw-6}Q${cw} 12 ${cw} 18V84H0Z`,hd={ok:'#c4e8da',warn:'#efe6d6',fail:'#f3d6cc'}[c[2]];
+  const svg=`<svg width="${cw}" height="84" aria-hidden="true">${SH(tab)}${mat(tab,CR,'pP',{to:.9,extra:`<rect width="${cw}" height="18" fill="${hd}"/><rect width="${cw}" height="18" fill="url(#pP)" opacity=".5"/><path d="M0 18H${cw}" stroke="${C}" stroke-width=".9"/>`})}</svg>`;
+  const mk=c[2]==='fail'?`<svg style="position:absolute;right:4px;top:-2px;width:16px;height:16px" viewBox="-9 -9 18 18">${MC.mark('fail')}</svg>`:c[2]==='warn'?`<svg style="position:absolute;right:4px;top:-2px;width:16px;height:16px" viewBox="-9 -9 18 18"><circle r="6.5" fill="${GOLD}" stroke="${INK}" stroke-width="1.2"/><path d="M0-3.2v3.4" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/><circle cy="3.2" r="1" fill="${INK}"/></svg>`:'';
+  const e=el(`<div class="z3-card" role="option" tabindex="0" aria-selected="${sel}" aria-label="${c[0]}，钥匙尾号 ${c[1]}" style="--w:${cw}px;left:${x}px;top:${DY-60}px">${svg}<span class="nm">${c[0]}</span><span class="ky">····${c[1]}</span>${mk}<img class="lf" src="${TOK}tg-leaf.png" alt=""></div>`,lb);
+  const pick=()=>lb.querySelectorAll('.z3-card').forEach(k=>k.setAttribute('aria-selected',k===e));
+  e.onclick=pick;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();pick()}}});
+ const fh=92,fr=rr(0,0,dw,fh,4),fin=rr(10,10,dw-20,fh-20,3),pw=64,px=dw/2-pw/2,py=26;
+ const pull=`M${px} ${py}H${px+pw}V${py+8}Q${px+pw} ${py+24} ${px+pw/2} ${py+24}Q${px} ${py+24} ${px} ${py+8}Z`,pin=`M${px+10} ${py+8}H${px+pw-10}Q${px+pw-12} ${py+18} ${px+pw/2} ${py+18}Q${px+12} ${py+18} ${px+10} ${py+8}Z`;
+ el(`<svg class="z3-dfront" style="left:${dl}px;top:${DY}px" width="${dw}" height="${fh}" aria-hidden="true">${SH(fr)}${mat(fr,'#bfe3d3','pWd',{to:.45})}<path d="${fin}" fill="none" stroke="${C}" stroke-width=".9" opacity=".7"/><path d="${rr(13,13,dw-26,fh-26,2)}" fill="none" stroke="${CR}" stroke-width=".8" opacity=".6"/>
+  ${SH(pull)}${mat(pull,GOLD,'pHt')}<path d="${pin}" fill="${GOLDL}" stroke="${INK}" stroke-width=".9" opacity=".9"/><circle cx="${px+5}" cy="${py+4}" r="1.6" fill="${INK}"/><circle cx="${px+pw-5}" cy="${py+4}" r="1.6" fill="${INK}"/><path d="M${px+8} ${py+2.6}H${px+pw-12}" stroke="${CR}" stroke-width="1" opacity=".7" stroke-linecap="round"/></svg>`);
+ MC.nav('设置',{dots:[]});
+ if(G.io)G.io.disconnect();G.io=new IntersectionObserver(es=>es.forEach(en=>S.classList.toggle('off',!en.isIntersecting)),{threshold:0});G.io.observe(G.rail);
+}
+function layTickets(){S.querySelectorAll('.z3-tk,.z3-clip').forEach(e=>e.remove());
+ const W=G.W,RY=G.RY,hx=16,hw=Math.max(196,Math.min(216,W-196)),top=RY+14;
+ const x2=hx+hw-26,w2=Math.min(140,W-x2-64),x3=x2+w2-46,x4=x3+64;
+ const boxes=[{x:hx,y:top,w:hw,h:248,r:0,tagX:Math.max(-8,hw/2-26-86)},{x:x2,y:top,w:w2,h:204,r:1.5,vis:hx+hw-x2},{x:x3,y:top,w:100,h:176,r:2.5,vis:x2+w2-x3},{x:x4,y:top,w:96,h:150,r:3.5,vis:x3+100-x4}];
+ G.boxes=boxes;G.tk=CAND.map((c,i)=>ticket(c,i,boxes[i]));
+ // 主角的金属夹：咬住签条尾巴和纸
+ const cw=54;G.clip=el(`<div class="z3-clip" style="left:${hx+hw/2-cw/2}px;top:${top+10}px">${clipSVG(cw,top+10-RY)}</div>`);
+ boxes.slice(1).forEach((b,i)=>{const w=20,l=b.x+b.vis+4+(i===0?78:46)-10;if(l+w>Math.min(W-2,b.x+b.w-4))return;el(`<div class="z3-clip" style="left:${l}px;top:${top+2}px;z-index:${11-i}">${clipSVG(w,top+2-RY)}</div>`)});
+ const st=el(`<div class="z3-stamp" style="left:${hw-100}px;top:${248-112}px;rotate:-14deg"></div>`,G.tk[0]);G.stamp=st;
+}
+function drawSlips(){const s=G.stk;s.innerHTML=SLIPS.slice(0,4).map((x,i)=>slipHTML(x,i,i===0)).reverse().join('');s.setAttribute('aria-label',`最近调用 ${SLIPS.length} 条，最上面 ${SLIPS[0].tm} ${SLIPS[0].c} ${SLIPS[0].v} 秒，点开看`)}
+function fan(on){const sl=[...G.stk.querySelectorAll('.z3-slip')].reverse();sl.forEach((e,i)=>{e.style.transform=on?`translate(${i*2}px,${-i*2}px) rotate(${-i*17}deg)`:`rotate(${[-2,5,-6,4,-3,6][i%6]}deg)`})}
+
+/* ── 动：阻尼摆（手算弹簧关键帧） ── */
+const damp=(amp,n,dec)=>Array.from({length:n},(_,k)=>amp*Math.pow(dec,k)*(k%2?-1:1)).concat([0]);
+const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms*K));
+let busy=0,runs=0;
+function ding(){if(RM)return;const b=G.bell;
+ b.querySelector('.kn').animate([{transform:'translateY(0)'},{transform:'translateY(5px)'},{transform:'translateY(0)'}],{duration:K*260,easing:'cubic-bezier(.23,1,.32,1)'});
+ b.querySelector('.dm').animate(damp(4,6,.55).map(v=>({transform:`rotate(${v}deg)`})),{duration:K*700,easing:'ease-in-out'});
+ b.querySelector('.rg').animate([{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'scale(1)',offset:.25},{opacity:0,transform:'scale(1.15)'}],{duration:K*700})}
+async function run(kind){if(busy)return;busy=1;runs++;
+ const fb=Q.get('demo')==='fallback'&&runs===1||runs%3===2;
+ G.stamp.classList.remove('on');ding();await wait(420);
+ if(CAND[0].n!==1){CAND=BASE.map(c=>({...c}));layTickets()}
+ if(fb)await fallback();else await success();busy=0}
+async function success(){const c=CAND[0],t=G.tk[0];G.stamp.innerHTML=stamp(c.run);
+ if(!RM){G.stamp.animate([{opacity:0,transform:'scale(1.35)'},{opacity:.95,transform:'scale(.97)',offset:.7},{opacity:.88,transform:'scale(1)'}],{duration:K*240,easing:'cubic-bezier(.23,1,.32,1)'});t.animate([{transform:'translateY(0)'},{transform:'translateY(3px)'},{transform:'translateY(0)'}],{duration:K*260,delay:K*150})}
+ G.stamp.classList.add('on');
+ const lt=t.querySelector('.lat');if(lt)lt.innerHTML=`${c.run}<i>秒</i>`;
+ addSlip({tm:MC.now(),c:c.ch,v:c.run,st:'ok',relay:c.n!==1});say(`${c.n} 号回好了，${c.run} 秒`)}
+function addSlip(s){SLIPS.unshift(s);drawSlips();G.stk.setAttribute('aria-expanded','false');G.stk.style.zIndex=9;
+ const top=G.stk.lastElementChild;if(!RM)top.animate([{transform:'translateY(-64px) rotate(-2deg)',opacity:.2},{transform:'translateY(3px) rotate(-2deg)',opacity:1,offset:.8},{transform:'translateY(0) rotate(-2deg)'}],{duration:K*380,easing:'cubic-bezier(.23,1,.32,1)'})}
+async function fallback(){const t=G.tk[0],c=CAND[0],b=G.boxes[0];
+ // 1 抖一下
+ if(!RM)await t.animate([0,-3,3,-3,2,0].map(v=>({transform:`translateX(${v}px) rotate(${v*.4}deg)`})),{duration:K*380}).finished;
+ // 2 卷角
+ const dog=t.querySelector('.dog');dog.style.opacity=1;dog.style.transformBox='view-box';dog.style.transformOrigin=`${b.w}px ${b.h-8}px`;
+ if(!RM)dog.animate([{transform:'scale(1)'},{transform:'scale(2.2)'}],{duration:K*240,fill:'forwards',easing:'cubic-bezier(.23,1,.32,1)'});
+ await wait(260);
+ // 3 从夹子里滑出，落到收据钉上
+ const tx=G.nx-28-b.x,ty=G.stk.offsetTop-b.y,sc=150/b.w;
+ if(!RM)await t.animate([{transform:'none',opacity:1},{transform:`translate(${tx*.3}px,${ty*.45}px) rotate(-9deg) scale(${(1+sc)/2})`,opacity:1,offset:.55},{transform:`translate(${tx}px,${ty}px) rotate(-3deg) scale(${sc},${46/b.h})`,opacity:.3}],{duration:K*640,easing:'cubic-bezier(.45,.05,.55,.95)',fill:'forwards'}).finished;
+ addSlip({tm:MC.now(),c:c.ch,v:'30',st:'fail'});
+ // 4 2 号荡进主位（签条仍写 No.2 接力），1 号排到最后、标没回
+ const old=G.tk.slice(1).map(e=>e.getBoundingClientRect());
+ CAND=CAND.slice(1).concat([{...c,st:'fail',lat:null}]);
+ layTickets();
+ G.tk.forEach((e,i)=>{const o=old[i];if(!o||RM)return;const n=e.getBoundingClientRect();
+  const dx=o.left-n.left,dy=o.top-n.top,s=o.width/n.width,sw=damp(i===0?9:4,5,.5);
+  e.animate([{transform:`translate(${dx}px,${dy}px) scale(${s})`},...sw.map((v,k)=>({transform:`translate(${dx*Math.pow(.25,k+1)}px,${dy*Math.pow(.25,k+1)}px) scale(${1+(s-1)*Math.pow(.25,k+1)}) rotate(${v}deg)`}))],{duration:K*(i===0?1300:900),easing:'ease-out'})});
+ if(!RM)G.clip.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:K*260,delay:K*700,fill:'backwards'});
+ await wait(900);await success();say(`1 号没回，2 号接上了，${CAND[0].run} 秒`)}
+function say(t){document.getElementById('live').textContent=t}
+window.SY3={run,fan:o=>{G.stk.setAttribute('aria-expanded',o);G.stk.style.zIndex=o?24:9;fan(o)},peek:i=>G.tk[i].click()};
+let rt,lw=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.min(app.clientWidth,412)!==lw){lw=Math.min(app.clientWidth,412);build()}},200)});
+document.fonts.ready.then(()=>{lw=Math.min(app.clientWidth,412);build()});
+})();
+</script></body></html>

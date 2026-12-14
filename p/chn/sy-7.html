@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>渠道 · 上色样张 sy-7</title>
+<link rel="stylesheet" href="../mc/mc.css?v=3">
+<style>
+/* sy-7：沿用 sy-6 的构图与层级，把代码平涂的边换成今天页同款手绘水彩。
+   卡框 = 9 宫格 border-image（四角不拉伸，只有平直边段伸长）；顶边糖霜 / 奶油珠 / 巧克力淋面是按卡宽烘焙好的整条。
+   内页保持平静的平涂奶油。演示数据全是假的。 */
+@font-face{font-family:S7ZK;src:url(sy7/zk.ttf)}
+@font-face{font-family:S7WK;src:url(sy7/wk.ttf)}
+:root{--c:#5b3a2c;--c2:#8a5c46;--c3:rgba(138,92,70,.62);--cr:#fffbf2;--cr2:#f8f0e2;--m:#a9dcc8;--md:#3f9a80;--mdd:#2f6e58;--ml:#dcf1e8;--bx:BalooX,Baloo,sans-serif;--zk:S7ZK,ZK,sans-serif;--wk:S7WK,WK,sans-serif}
+.s7{position:relative;min-height:100%;padding:150px 16px 128px;font-family:var(--wk);color:var(--c)}
+.s7-drip{position:absolute;left:0;top:0;width:100%;z-index:25;pointer-events:none}
+.lhead .ttl h1{font-family:var(--zk)}
+
+/* 今日 128 次：今天页同款蛋糕签，插进主卡顶边 */
+.s7-flag{position:absolute;z-index:0;right:34px;top:50px;width:64px;transform:rotate(6deg);transform-origin:50% 100%}
+.s7-flag img{display:block;width:100%}
+.s7-flag .lb{position:absolute;left:12%;top:8%;width:60%;height:19%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.s7-flag small{font:11px/1 var(--wk);color:var(--c2);letter-spacing:.06em}
+.s7-flag b{font:15px/1 var(--bx);color:var(--c);margin-top:2px;white-space:nowrap}
+.s7-flag b i{font:11px/1 var(--wk);font-style:normal;color:var(--c2);margin-left:1px}
+
+/* ── 卡：水彩色带框（9 宫格） ── */
+.s7-cd{--b:29px;position:relative;z-index:1;margin-top:40px;border:var(--b) solid transparent;border-image:url(sy7/fr-mint.png) 54 fill/var(--b) stretch;padding:8px 2px 4px}
+.s7-cd.hero{margin-top:0;border-image-source:url(sy7/fr-choc.png);border-image-slice:58 fill}
+.s7-cd.relay{--b:27px;padding-top:10px}
+.s7-cd.chn{--b:27px;border-image-source:url(sy7/fr-teal.png);padding-top:12px}
+.s7-cd.log{border-image-source:url(sy7/fr-oat.png);border-image-slice:58 fill}
+.s7-edge{position:absolute;z-index:2;left:calc(-1*var(--b));width:calc(100% + 2*var(--b));top:calc(-1*var(--b));pointer-events:none}
+.s7-pipe{position:absolute;z-index:2;left:calc(30px - var(--b));width:280px;top:calc(-1*var(--b) - 6px);height:15px;background:url(sy7/pipe.png) 0 0/auto 15px repeat-x;pointer-events:none}
+.s7-pipe::after{content:"";position:absolute;left:100%;top:0;width:10px;height:15px;background:url(sy7/pipe-end.png) 0 0/auto 15px no-repeat}
+/* 页眉签：水彩丝带，三段切（圆头 / 中段 / 燕尾） */
+.s7-hd{position:absolute;z-index:4;left:-12px;top:calc(-1*var(--b) - 10px);display:flex;align-items:center;gap:8px;height:28px;border-style:solid;border-width:0 18px 0 16px;border-image:url(sy7/tab-choc.png) 0 36 0 32 fill/0 18px 0 16px round;padding:0 4px 0 0;color:var(--cr);font:13px/28px var(--zk);letter-spacing:.12em;white-space:nowrap}
+.s7-hd small{font:11px/1 var(--wk);letter-spacing:.02em;color:rgba(255,250,238,.78)}
+.s7-hd .n{font:13px/1 var(--bx);letter-spacing:0;color:var(--m)}
+.hero .s7-hd{border-image-source:url(sy7/tab-mint.png);color:var(--c)}
+.hero .s7-hd small{color:var(--c2)}
+
+/* 角落小料（整页 4 个：签、珍珠、叶、心） */
+.s7-orn{position:absolute;z-index:5;pointer-events:none}
+
+/* ── 主卡：回复方案 ── */
+.s7-no{display:flex;align-items:center;gap:8px;margin-top:6px;font:12px/1 var(--wk);color:var(--c2)}
+.s7-sq{position:relative;flex:none;display:grid;place-items:center;width:30px;height:30px;background:url(sy7/badge.png) center/100% 100% no-repeat;color:var(--cr);font:14px/1 var(--bx);padding:1px 1px 0 0}
+.s7-sq small{position:absolute;left:5px;top:4px;font:7px/1 var(--bx);opacity:.7}
+.s7-main{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px;margin-top:12px}
+.s7-key{grid-column:1;font:28px/36px var(--bx);color:var(--c);letter-spacing:-.01em;white-space:nowrap;-webkit-text-stroke:7px #fff;paint-order:stroke fill;text-shadow:3px 3px 0 rgba(63,154,128,.45);margin-left:-2px}
+.s7-meta{grid-column:1;display:flex;align-items:center;gap:8px;margin-top:8px}
+.s7-kv{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 4px;border-radius:16px;background:var(--cr2)}
+.s7-lb{height:24px;padding:0 8px;border-radius:12px;background:var(--ml);font:11px/24px var(--wk);color:var(--mdd)}
+.s7-kv span:last-child{font:15px/1 var(--wk);color:var(--c)}
+.s7-pick{display:flex;align-items:center;gap:4px;height:32px;padding:0 10px;border-radius:16px;background:var(--cr2);font:12px/32px var(--wk);color:var(--c2)}
+.s7-pick b{font-weight:400;color:var(--c)}
+/* 曲奇印章：把「上次」收进章里 */
+.s7-cookie{grid-column:2;grid-row:1/3;justify-self:end;position:relative;width:66px;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:url(sy7/cookie.png) center/100% 100% no-repeat;transform:rotate(-4deg);margin-right:-4px}
+.s7-cookie small{font:11px/1 var(--wk);color:var(--c3)}
+.s7-cookie b{font:16px/1 var(--bx);color:var(--c);margin-top:3px}
+.s7-cookie b i{font:11px/1 var(--wk);font-style:normal;margin-left:1px;color:var(--c2)}
+.s7-cookie .ok{position:absolute;right:-2px;top:0;width:18px;height:18px;border-radius:50%;background:var(--md);color:#fff;display:grid;place-items:center;font:10px/1 system-ui;box-shadow:0 0 0 2px var(--cr)}
+.s7-go{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:16px;border-radius:24px;background:var(--m);border:1.3px solid var(--c);color:var(--c);font:15px/1 var(--zk);letter-spacing:.16em;box-shadow:inset 0 -4px 0 rgba(63,154,128,.35),0 3px 0 rgba(91,58,44,.28)}
+.s7-go::before{content:"";position:absolute;inset:4px;border-radius:20px;border:1.1px dashed rgba(255,251,242,.95);pointer-events:none}
+.s7-go:active{transform:translateY(2px);box-shadow:inset 0 -4px 0 rgba(63,154,128,.35),0 1px 0 rgba(91,58,44,.28)}
+
+/* ── 行：奶油胶囊 + 缝线 + 左端压徽章 / 名签 + 右端值签 ── */
+.s7-rows{display:flex;flex-direction:column;gap:12px;padding-left:12px}
+.s7-r{position:relative;display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 8px 6px 28px;border-radius:26px;background:var(--cr2)}
+.s7-r::before{content:"";position:absolute;inset:3px;border-radius:23px;border:1.1px dashed rgba(138,92,70,.4);pointer-events:none}
+.s7-r .s7-sq{position:absolute;left:-14px;top:50%;margin-top:-16px;width:32px;height:32px}
+.s7-r:nth-child(1) .s7-sq{transform:rotate(-6deg)}.s7-r:nth-child(2) .s7-sq{transform:rotate(4deg)}.s7-r:nth-child(3) .s7-sq{transform:rotate(-3deg)}
+.s7-tx{flex:1;min-width:0}
+.s7-tx p{font:600 15px/20px Baloo,var(--wk);color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s7-tx span{display:block;font:11px/16px var(--wk);color:var(--c3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s7-tx span em{font-style:normal;font-family:Baloo,sans-serif;font-weight:600;letter-spacing:.02em}
+.s7-v{flex:none;display:flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:14px;background:var(--cr);box-shadow:0 0 0 1px rgba(138,92,70,.22);font:12px/28px var(--wk);color:var(--c2)}
+.s7-v b{font:14px/1 var(--bx);color:var(--c)}
+.s7-v.ok{background:var(--ml);box-shadow:none;color:var(--mdd)}
+.s7-r.off{background:rgba(239,228,213,.55)}
+.s7-r.off>*:not(.s7-tagm):not(.bad){opacity:.5}
+.s7-r.off .s7-sq{background:var(--cr);color:var(--c2);border:1.2px dashed var(--c2);border-radius:8px;padding:0}
+/* 渠道行：左端是水彩薄荷名签；关 = 空心虚线签 */
+.s7-rows.ch .s7-r{padding-left:58px}
+.s7-tagm{position:absolute;left:-14px;top:50%;margin-top:-14px;height:28px;width:64px;border-style:solid;border-width:0 10px;border-image:url(sy7/tag.png) 0 22 fill/0 11px stretch;color:var(--c);font:12px/28px var(--zk);letter-spacing:.06em;text-align:center;padding:0;white-space:nowrap}
+.s7-r:nth-child(2) .s7-tagm{transform:rotate(-3deg)}.s7-r:nth-child(4) .s7-tagm{transform:rotate(2deg)}
+.s7-tagm[aria-pressed=false]{border-image:none;border:1.2px dashed var(--c2);border-radius:9px;background:var(--cr);color:var(--c3)}
+.s7-v.bad{background:#f8e7e1;box-shadow:none;color:#b0604f}
+.s7-add{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-left:-12px;border-radius:22px;border:1.3px dashed rgba(138,92,70,.45);font:13px/1 var(--wk);color:var(--c2)}
+.s7-add b{font:16px/1 var(--bx);color:var(--md)}
+
+/* ── 最近调用：点线引导的轻列表 ── */
+.s7-log{display:flex;flex-direction:column;padding-bottom:4px}
+.s7-l{display:flex;align-items:center;gap:8px;min-height:44px}
+.s7-l time{flex:none;height:24px;padding:0 8px;border-radius:12px;background:var(--cr2);font:12px/24px var(--bx);color:var(--c2)}
+.s7-l p{flex:none;font:14px/20px var(--wk);color:var(--c)}
+.s7-l p em{font-style:normal;font-family:Baloo,sans-serif;font-weight:700}
+.s7-l .s7-ld{flex:1;min-width:12px;height:0;border-bottom:2px dotted rgba(138,92,70,.3);margin:6px 4px 0}
+.s7-l .ok{flex:none;width:20px;height:20px;border-radius:50%;background:var(--md);color:#fff;display:grid;place-items:center;font:11px/1 system-ui}
+.s7-l .no{flex:none;height:24px;padding:0 10px;border-radius:12px;background:#f1e6d6;font:12px/24px var(--wk);color:var(--c2)}
+</style>
+</head>
+<body>
+<div class="vp"><div class="app" id="app">
+<img class="s7-drip" src="sy7/drip.png" alt="">
+<main class="s7" id="s7">
+
+  <!-- 今日 128 次：蛋糕签 -->
+  <span class="s7-flag" role="img" aria-label="今日调用 128 次"><img src="sy7/flag.png" alt=""><span class="lb"><small>今日</small><b>128<i>次</i></b></span></span>
+
+  <!-- 回复方案（主卡，整页唯一主值） -->
+  <section class="s7-cd hero" aria-label="回复方案">
+    <img class="s7-edge" src="sy7/top-ice.png" alt="">
+    <span class="s7-hd">回复方案<small>日常聊天 ▾</small></span>
+    <div class="s7-no"><span class="s7-sq"><small>No</small>1</span>现在先回你</div>
+    <div class="s7-main">
+      <div class="s7-key" id="key">claude-sonnet-4-5</div>
+      <div class="s7-meta">
+        <span class="s7-kv"><span class="s7-lb">渠道</span><span>主渠道</span></span>
+        <button class="s7-pick" id="think" type="button">思考 · <b>中等</b> ▾</button>
+      </div>
+      <span class="s7-cookie" aria-label="上次 1.8 秒，成功"><small>上次</small><b id="lat">1.8<i>秒</i></b><span class="ok">✓</span></span>
+    </div>
+    <button class="s7-go" id="run" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.2v9.6L12.6 8z" fill="#5b3a2c"/></svg>试跑方案</button>
+  </section>
+
+  <!-- 接力顺序：薄荷带 + 奶油珠边 + 巧克力珍珠 -->
+  <section class="s7-cd relay" aria-label="接力顺序">
+    <i class="s7-pipe"></i>
+    <span class="s7-hd">接力顺序</span>
+    <img class="s7-orn" src="sy7/pearls.png" alt="" style="right:-14px;bottom:-32px;width:50px">
+    <div class="s7-rows">
+      <div class="s7-r"><span class="s7-sq">2</span><div class="s7-tx"><p>claude-sonnet-4-5</p><span>备用</span></div><span class="s7-v ok"><b>2.4</b>秒 ✓</span></div>
+      <div class="s7-r"><span class="s7-sq">3</span><div class="s7-tx"><p>gemini-2.5-flash</p><span>便宜站</span></div><span class="s7-v">待命</span></div>
+      <div class="s7-r off"><span class="s7-sq">4</span><div class="s7-tx"><p>gpt-4.1-mini</p><span>试用站</span></div><span class="s7-v">停用</span></div>
+    </div>
+  </section>
+
+  <!-- 渠道：深一号的薄荷带 + 巧克力淋面 + 薄荷叶 -->
+  <section class="s7-cd chn" aria-label="渠道">
+    <img class="s7-edge" src="sy7/top-drip.png" alt="">
+    <span class="s7-hd">渠道<span class="n">4</span></span>
+    <img class="s7-orn" src="sy7/leaf.png" alt="" style="right:-26px;bottom:-34px;width:34px;transform:rotate(58deg)">
+    <div class="s7-rows ch">
+      <div class="s7-r"><button class="s7-tagm" type="button" aria-pressed="true" aria-label="主渠道，开着，点一下切换">主渠道</button><div class="s7-tx"><p>Anthropic</p><span><em>····a1b2</em></span></div><span class="s7-v"><b>12</b>个模型</span></div>
+      <div class="s7-r"><button class="s7-tagm" type="button" aria-pressed="true" aria-label="备用，开着，点一下切换">备用</button><div class="s7-tx"><p>Anthropic</p><span><em>····c3d4</em></span></div><span class="s7-v"><b>6</b>个模型</span></div>
+      <div class="s7-r"><button class="s7-tagm" type="button" aria-pressed="true" aria-label="便宜站，开着，点一下切换">便宜站</button><div class="s7-tx"><p>Gemini</p><span><em>····e5f6</em></span></div><span class="s7-v"><b>4</b>个模型</span></div>
+      <div class="s7-r off"><button class="s7-tagm" type="button" aria-pressed="false" aria-label="试用站，停用，点一下切换">试用站</button><div class="s7-tx"><p>OpenAI</p><span><em>····7a8b</em></span></div><span class="s7-v bad">测试没过</span></div>
+      <button class="s7-add" type="button"><b>＋</b>新渠道</button>
+    </div>
+  </section>
+
+  <!-- 最近调用：燕麦带，不加顶边 -->
+  <section class="s7-cd log" aria-label="最近调用">
+    <span class="s7-hd">最近调用</span>
+    <img class="s7-orn" src="sy7/heart.png" alt="" style="right:-18px;top:-44px;width:24px;transform:rotate(12deg)">
+    <div class="s7-log" id="log">
+      <div class="s7-l"><time>23:01</time><p>主渠道 · <em>1.8</em> 秒</p><i class="s7-ld"></i><span class="ok">✓</span></div>
+      <div class="s7-l"><time>22:58</time><p>1 号没回 → 备用接上</p><i class="s7-ld"></i><span class="ok">✓</span></div>
+      <div class="s7-l"><time>22:41</time><p>便宜站 · 超时</p><i class="s7-ld"></i><span class="no">没发出去</span></div>
+      <div class="s7-l"><time>22:40</time><p>试跑 · 日常聊天</p><i class="s7-ld"></i><span class="ok">✓</span></div>
+    </div>
+  </section>
+
+</main>
+</div></div>
+<script src="../ui.js?v=68"></script>
+<script src="../mc/mc.js?v=3"></script>
+<script>
+(()=>{
+const app=document.getElementById('app'),S=document.getElementById('s7');
+const hd=MC.head({title:'渠道',back:'回到设置'});
+app.insertBefore(hd,S);
+/* 奶油珠边：按整颗珠子的周期定长，末端补一颗完整的收尾珠，不缩放不切半颗 */
+const fitPipe=()=>document.querySelectorAll('.s7-pipe').forEach(p=>{const cd=p.parentElement,bw=105.85/167*15,avail=cd.offsetWidth-60-10;p.style.width=(Math.floor(avail/bw)*bw).toFixed(2)+'px'});
+fitPipe();new ResizeObserver(fitPipe).observe(S);
+/* 小交互（演示） */
+const lv=['轻','中等','深'];let li=1;const th=document.getElementById('think');th.onclick=()=>{li=(li+1)%3;th.querySelector('b').textContent=lv[li]};
+document.querySelectorAll('.s7-tagm').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.closest('.s7-r').classList.toggle('off',!on);b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/开着|停用/,on?'开着':'停用'))});
+document.getElementById('run').onclick=()=>{const s=(1.2+Math.random()*1.2).toFixed(1);document.getElementById('lat').innerHTML=s+'<i>秒</i>';
+ const r=document.createElement('div');r.className='s7-l';r.innerHTML=`<time>${MC.now()}</time><p>试跑 · 日常聊天</p><i class="s7-ld"></i><span class="ok">✓</span>`;const lg=document.getElementById('log');lg.prepend(r);lg.lastElementChild.remove()};
+MC.nav('设置');
+})();
+</script>
+</body>
+</html>

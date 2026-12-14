@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>渠道 · 上色样张 sy-6</title>
+<link rel="stylesheet" href="../mc/mc.css?v=3">
+<style>
+/* sy-6：灰稿 gb-6 的常规设置页构图 + 今天页的甜品茶会卡。
+   卡 = 异形色带（巧克力 / 薄荷 / 燕麦）→ 奶油细线 → 平涂奶油内页（底部一层甜品）。
+   整页一个主值：现在先回你的模型名。开关一律不用，开 = 实心薄荷糖，关 = 空心 + 整行变淡。
+   演示数据全是假的。 */
+@font-face{font-family:S6ZK;src:url(sy6/zk.ttf)}
+@font-face{font-family:S6WK;src:url(sy6/wk.ttf)}
+:root{--c:#5b3a2c;--c2:#8a5c46;--c3:rgba(138,92,70,.62);--cr:#fffbf2;--cr2:#fbf4e6;--m:#a9dcc8;--md:#3f9a80;--mdd:#2f6e58;--ml:#d9f0e6;--bx:BalooX,Baloo,sans-serif;--zk:S6ZK,ZK,sans-serif;--wk:S6WK,WK,sans-serif}
+.s6{position:relative;min-height:100%;padding:132px 16px 128px;font-family:var(--wk);color:var(--c)}
+.s6-drip{position:absolute;left:0;top:0;width:100%;z-index:25;pointer-events:none}
+.lhead .ttl h1{font-family:var(--zk)}
+
+/* 今日 128 次：页顶右侧小胶囊 */
+.s6-cnt{position:relative;align-self:center;margin-top:12px;display:flex;align-items:baseline;gap:4px;height:32px;padding:0 14px;border-radius:16px;background:var(--cr);box-shadow:0 2px 0 rgba(91,58,44,.14);font:12px/32px var(--wk);color:var(--c2)}
+.s6-cnt::before{content:"";position:absolute;inset:3px;border-radius:13px;border:1.1px dashed rgba(138,92,70,.5);pointer-events:none}
+.s6-cnt b{font:16px/32px var(--bx);color:var(--c)}
+
+/* ── 卡 ── */
+.s6-cd{position:relative;margin-top:36px;padding:16px 8px 8px}
+.s6-cd.hero{margin-top:20px;padding-top:28px}
+.s6-ice{position:absolute;left:0;top:0;z-index:2;overflow:visible;pointer-events:none}
+.s6-bd{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.s6-pg{position:relative;z-index:1;background:var(--cr);border-radius:14px;padding:24px 16px 40px;overflow:hidden}
+.s6-cd::after{content:"";position:absolute;z-index:1;left:4px;right:4px;bottom:4px;top:12px;border:1.4px solid rgba(255,250,238,.95);border-radius:18px;pointer-events:none}
+.s6-cd.hero::after{top:24px}
+/* 页眉签：压在卡顶边上 */
+.s6-hd{position:absolute;z-index:4;left:20px;top:-4px;display:flex;align-items:center;gap:8px;height:28px;padding:0 14px 0 12px;border-radius:8px 14px 14px 8px;background:var(--c);color:var(--cr);font:13px/28px var(--zk);letter-spacing:.12em;box-shadow:2px 2px 0 rgba(91,58,44,.18)}
+.s6-hd::before{content:"";position:absolute;inset:3px;border-radius:6px 11px 11px 6px;border:1px dashed rgba(255,250,238,.55);pointer-events:none}
+.s6-hd i{width:6px;height:6px;border-radius:50%;background:var(--m);box-shadow:inset -1px -1px 0 rgba(47,110,88,.4)}
+.s6-hd small{font:11px/1 var(--wk);letter-spacing:.02em;color:rgba(255,250,238,.72)}
+.s6-hd .n{font:13px/1 var(--bx);letter-spacing:0;color:var(--m)}
+.hero .s6-hd{background:var(--m);color:var(--c);top:-2px}
+.hero .s6-hd::before{border-color:rgba(91,58,44,.4)}
+.hero .s6-hd i{background:var(--c)}
+.hero .s6-hd small{color:var(--c2)}
+
+/* 甜品层：每张卡内页底部一层，一种配料 */
+.s6-lay{position:absolute;left:0;right:0;bottom:0;height:22px;pointer-events:none}
+.s6-lay::before{content:"";position:absolute;left:0;right:0;top:-6px;height:7px;background:var(--wave) repeat-x 0 0/48px 7px}
+.lay-cocoa{background:#e7d3c3;--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='7'%3E%3Cpath d='M0 4 Q12 0 24 4 T48 4 V7 H0Z' fill='%23e7d3c3'/%3E%3C/svg%3E")}
+.lay-mint{background:#dcf1e8;--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='7'%3E%3Cpath d='M0 4 Q12 0 24 4 T48 4 V7 H0Z' fill='%23dcf1e8'/%3E%3C/svg%3E")}
+.lay-oat{background:#f1e6d6;--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='7'%3E%3Cpath d='M0 4 Q12 0 24 4 T48 4 V7 H0Z' fill='%23f1e6d6'/%3E%3C/svg%3E")}
+.mm{position:absolute;width:14px;height:11px;border-radius:4px;background:#fffdf7;box-shadow:inset -2px -2px 0 #efe2d0,0 0 0 1px rgba(138,92,70,.45)}
+.pl{position:absolute;width:10px;height:10px;border-radius:50%;background:#5a3426;box-shadow:inset -2px -2px 0 #3f2219,0 0 0 .8px rgba(60,35,25,.6)}
+.pl::after{content:"";position:absolute;left:2px;top:2px;width:3px;height:2px;border-radius:2px;background:rgba(255,246,232,.75)}
+.s6-lay img{position:absolute}
+
+/* ── 主卡：回复方案 ── */
+.s6-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.s6-no{display:flex;align-items:center;gap:8px;font:12px/1 var(--wk);color:var(--c2)}
+.s6-sq{position:relative;flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:#6e4635;color:var(--cr);font:14px/1 var(--bx);box-shadow:inset 2px 2px 0 rgba(255,255,255,.16),inset -2px -2px 0 rgba(40,20,12,.32),0 0 0 1px #4a2c20}
+.s6-sq small{position:absolute;left:3px;top:3px;font:7px/1 var(--bx);opacity:.75}
+.s6-pick{display:flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:14px;background:var(--ml);font:12px/28px var(--wk);color:var(--mdd)}
+.s6-pick b{font-weight:400;color:var(--c)}
+.s6-key{margin:16px 0 0 -2px;font:28px/36px var(--bx);color:var(--c);letter-spacing:-.01em;white-space:nowrap;-webkit-text-stroke:7px #fff;paint-order:stroke fill;text-shadow:3px 3px 0 rgba(63,154,128,.45)}
+.s6-meta{display:flex;align-items:center;gap:12px;margin-top:16px}
+.s6-kv{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 4px;border-radius:18px;background:var(--cr2)}
+.s6-lb{height:28px;padding:0 10px;border-radius:14px;background:var(--ml);font:11px/28px var(--wk);color:var(--mdd)}
+.s6-kv span:last-child{font:15px/1 var(--wk);color:var(--c)}
+.s6-ck{position:relative;display:flex;align-items:center;gap:8px;margin-left:auto;font:11px/1 var(--wk);color:var(--c3)}
+.s6-cookie{position:relative;width:60px;height:60px;display:grid;place-items:center}
+.s6-cookie svg{position:absolute;inset:0}
+.s6-cookie b{position:relative;font:16px/1 var(--bx);color:var(--c);margin-top:2px}
+.s6-cookie b small{font:11px/1 var(--wk);margin-left:1px;color:var(--c2)}
+.s6-cookie .ok{position:absolute;right:-4px;top:-2px;width:20px;height:20px;border-radius:50%;background:var(--md);color:#fff;display:grid;place-items:center;font:11px/1 system-ui;box-shadow:0 0 0 2px var(--cr)}
+.s6-go{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:16px;border-radius:24px;background:var(--m);border:1.3px solid var(--c);color:var(--c);font:15px/1 var(--zk);letter-spacing:.16em;box-shadow:inset 0 -4px 0 rgba(63,154,128,.35),0 3px 0 rgba(91,58,44,.28)}
+.s6-go::before{content:"";position:absolute;inset:4px;border-radius:20px;border:1.1px dashed rgba(255,251,242,.95);pointer-events:none}
+.s6-go:active{transform:translateY(2px);box-shadow:inset 0 -4px 0 rgba(63,154,128,.35),0 1px 0 rgba(91,58,44,.28)}
+.s6-go svg{flex:none}
+
+/* ── 行：奶油胶囊 + 缝线 + 左端压一块徽章 + 右端值签 ── */
+.s6-rows{display:flex;flex-direction:column;gap:12px;padding-left:12px}
+.s6-r{position:relative;display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 8px 6px 28px;border-radius:26px;background:var(--cr2)}
+.s6-r::before{content:"";position:absolute;inset:3px;border-radius:23px;border:1.1px dashed rgba(138,92,70,.42);pointer-events:none}
+.s6-r .s6-sq{position:absolute;left:-12px;top:50%;margin-top:-15px;width:30px;height:30px}
+.s6-r:nth-child(1) .s6-sq{transform:rotate(-6deg)}.s6-r:nth-child(2) .s6-sq{transform:rotate(4deg)}.s6-r:nth-child(3) .s6-sq{transform:rotate(-3deg)}
+.s6-tx{flex:1;min-width:0}
+.s6-tx p{font:600 15px/20px Baloo,var(--wk);color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s6-tx p.zh{font:15px/20px var(--wk)}
+.s6-tx span{display:block;font:11px/16px var(--wk);color:var(--c3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s6-tx span em{font-style:normal;font-family:Baloo,sans-serif;font-weight:600;letter-spacing:.02em}
+.s6-v{flex:none;display:flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:14px;background:var(--cr);box-shadow:0 0 0 1px rgba(138,92,70,.22);font:12px/28px var(--wk);color:var(--c2)}
+.s6-v b{font:14px/1 var(--bx);color:var(--c)}
+.s6-v.ok{background:var(--ml);box-shadow:none;color:var(--mdd)}
+.s6-r.off{background:rgba(239,228,213,.6)}
+.s6-r.off>*:not(.s6-tagm):not(.bad){opacity:.5}
+.s6-r.off .s6-sq{background:none;color:var(--c2);box-shadow:0 0 0 1.2px var(--c2)}
+/* 渠道行：左端是薄荷名签 */
+.s6-rows.ch .s6-r{padding-left:56px}
+.s6-tagm{position:absolute;left:-12px;top:50%;margin-top:-14px;height:28px;min-width:58px;padding:0 8px;border-radius:9px;background:var(--m);color:var(--c);font:12px/28px var(--zk);letter-spacing:.06em;text-align:center;box-shadow:inset 2px 2px 0 rgba(255,255,255,.4),inset -2px -2px 0 rgba(63,154,128,.35),0 0 0 1px rgba(91,58,44,.6)}
+.s6-r:nth-child(2) .s6-tagm{transform:rotate(-3deg)}.s6-r:nth-child(4) .s6-tagm{transform:rotate(2deg)}
+.s6-tagm[aria-pressed=false]{background:var(--cr);color:var(--c3);box-shadow:none;outline:1.2px dashed var(--c2);outline-offset:-1px}
+.s6-v.bad{background:#f8e7e1;box-shadow:none;color:#b0604f}
+.s6-add{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-left:-12px;border-radius:22px;border:1.3px dashed rgba(138,92,70,.45);font:13px/1 var(--wk);color:var(--c2)}
+.s6-add b{font:16px/1 var(--bx);color:var(--md)}
+
+/* ── 最近调用：点线引导的轻列表 ── */
+.s6-log{display:flex;flex-direction:column}
+.s6-l{display:flex;align-items:center;gap:8px;min-height:44px}
+.s6-l time{flex:none;height:24px;padding:0 8px;border-radius:12px;background:var(--cr2);font:12px/24px var(--bx);color:var(--c2)}
+.s6-l p{flex:none;font:14px/20px var(--wk);color:var(--c)}
+.s6-l p em{font-style:normal;font-family:Baloo,sans-serif;font-weight:700}
+.s6-l .s6-ld{flex:1;min-width:12px;height:0;border-bottom:2px dotted rgba(138,92,70,.3);margin:6px 4px 0}
+.s6-l .ok{flex:none;width:20px;height:20px;border-radius:50%;background:var(--md);color:#fff;display:grid;place-items:center;font:11px/1 system-ui}
+.s6-l .no{flex:none;height:24px;padding:0 10px;border-radius:12px;background:#f1e6d6;font:12px/24px var(--wk);color:var(--c2)}
+
+/* 角落装饰：整页 5 个以内 */
+.s6-orn{position:absolute;z-index:5;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="vp"><div class="app" id="app">
+<img class="s6-drip" src="sy6/drip.png" alt="">
+<main class="s6" id="s6">
+
+  <!-- 回复方案（主卡，整页唯一主值） -->
+  <section class="s6-cd hero" data-tone="choc" data-edge="drip" aria-label="回复方案">
+    <span class="s6-hd"><i></i>回复方案<small>日常聊天 ▾</small></span>
+    <img class="s6-orn" src="sy6/curl.png" alt="" style="right:-10px;top:-26px;width:58px;transform:rotate(14deg)">
+    <div class="s6-pg">
+      <div class="s6-top">
+        <span class="s6-no"><span class="s6-sq"><small>No</small>1</span>现在先回你</span>
+        <button class="s6-pick" id="think" type="button">思考 · <b>中等</b> ▾</button>
+      </div>
+      <div class="s6-key" id="key">claude-sonnet-4-5</div>
+      <div class="s6-meta">
+        <span class="s6-kv"><span class="s6-lb">渠道</span><span>主渠道</span></span>
+        <span class="s6-ck">上次
+          <span class="s6-cookie" aria-label="上次 1.8 秒，成功">
+            <svg viewBox="0 0 60 60" aria-hidden="true"><path id="ckp" fill="#e9c89a" stroke="#5b3a2c" stroke-width="1.3"/><path id="ckh" fill="none" stroke="#fff4dc" stroke-width="1.4" stroke-linecap="round"/><circle cx="30" cy="30" r="19" fill="#fff8e9"/><circle cx="17" cy="19" r="1.6" fill="#8a5c46"/><circle cx="44" cy="42" r="1.6" fill="#8a5c46"/><circle cx="45" cy="20" r="1.3" fill="#8a5c46"/></svg>
+            <b id="lat">1.8<small>秒</small></b><span class="ok">✓</span>
+          </span>
+        </span>
+      </div>
+      <button class="s6-go" id="run" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.2v9.6L12.6 8z" fill="#5b3a2c"/></svg>试跑方案</button>
+      <div class="s6-lay lay-cocoa"><i class="mm" style="right:56px;bottom:6px;transform:rotate(-8deg)"></i><i class="mm" style="right:36px;bottom:4px;transform:rotate(6deg)"></i><i class="mm" style="right:17px;bottom:8px;transform:rotate(-3deg)"></i></div>
+    </div>
+  </section>
+
+  <!-- 接力顺序 -->
+  <section class="s6-cd" data-tone="mint" aria-label="接力顺序">
+    <span class="s6-hd"><i></i>接力顺序<small>1 号没回就往下</small></span>
+    <div class="s6-pg">
+      <div class="s6-rows">
+        <div class="s6-r"><span class="s6-sq">2</span><div class="s6-tx"><p>claude-sonnet-4-5</p><span>备用</span></div><span class="s6-v ok"><b>2.4</b>秒 ✓</span></div>
+        <div class="s6-r"><span class="s6-sq">3</span><div class="s6-tx"><p>gemini-2.5-flash</p><span>便宜站</span></div><span class="s6-v">待命</span></div>
+        <div class="s6-r off"><span class="s6-sq">4</span><div class="s6-tx"><p>gpt-4.1-mini</p><span>试用站</span></div><span class="s6-v">停用</span></div>
+      </div>
+      <div class="s6-lay lay-mint"><i class="pl" style="right:62px;bottom:5px"></i><i class="pl" style="right:48px;bottom:8px"></i><i class="pl" style="right:34px;bottom:4px"></i><i class="pl" style="right:20px;bottom:7px"></i></div>
+    </div>
+  </section>
+
+  <!-- 渠道 -->
+  <section class="s6-cd" data-tone="mint" aria-label="渠道">
+    <span class="s6-hd"><i></i>渠道<span class="n">4</span></span>
+    <div class="s6-pg">
+      <div class="s6-rows ch">
+        <div class="s6-r"><button class="s6-tagm" type="button" aria-pressed="true" aria-label="主渠道，开着，点一下切换">主渠道</button><div class="s6-tx"><p>Anthropic</p><span><em>····a1b2</em></span></div><span class="s6-v"><b>12</b>个模型</span></div>
+        <div class="s6-r"><button class="s6-tagm" type="button" aria-pressed="true" aria-label="备用，开着，点一下切换">备用</button><div class="s6-tx"><p>Anthropic</p><span><em>····c3d4</em></span></div><span class="s6-v"><b>6</b>个模型</span></div>
+        <div class="s6-r"><button class="s6-tagm" type="button" aria-pressed="true" aria-label="便宜站，开着，点一下切换">便宜站</button><div class="s6-tx"><p>Gemini</p><span><em>····e5f6</em></span></div><span class="s6-v"><b>4</b>个模型</span></div>
+        <div class="s6-r off"><button class="s6-tagm" type="button" aria-pressed="false" aria-label="试用站，停用，点一下切换">试用站</button><div class="s6-tx"><p>OpenAI</p><span><em>····7a8b</em></span></div><span class="s6-v bad">测试没过</span></div>
+        <button class="s6-add" type="button"><b>＋</b>新渠道</button>
+      </div>
+      <div class="s6-lay lay-mint"><img src="sy6/leaf.png" alt="" style="right:18px;bottom:-4px;width:28px;transform:rotate(58deg)"></div>
+    </div>
+  </section>
+
+  <!-- 最近调用 -->
+  <section class="s6-cd" data-tone="oat" aria-label="最近调用">
+    <span class="s6-hd"><i></i>最近调用</span>
+    <div class="s6-pg">
+      <div class="s6-log" id="log">
+        <div class="s6-l"><time>23:01</time><p>主渠道 · <em>1.8</em> 秒</p><i class="s6-ld"></i><span class="ok">✓</span></div>
+        <div class="s6-l"><time>22:58</time><p>1 号没回 → 备用接上</p><i class="s6-ld"></i><span class="ok">✓</span></div>
+        <div class="s6-l"><time>22:41</time><p>便宜站 · 超时</p><i class="s6-ld"></i><span class="no">没发出去</span></div>
+        <div class="s6-l"><time>22:40</time><p>试跑 · 日常聊天</p><i class="s6-ld"></i><span class="ok">✓</span></div>
+      </div>
+      <div class="s6-lay lay-oat"><svg style="position:absolute;right:16px;bottom:3px" width="22" height="20" viewBox="0 0 22 20" aria-hidden="true"><path d="M11 18.5C4.5 14 1.5 10.6 1.5 6.6A4.6 4.6 0 0 1 11 4.4a4.6 4.6 0 0 1 9.5 2.2c0 4-3 7.4-9.5 11.9Z" fill="#6e4635" stroke="#4a2c20" stroke-width="1.1"/><path d="M5 6.2a2.3 2.3 0 0 1 2.4-2" stroke="rgba(255,240,225,.7)" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg></div>
+    </div>
+  </section>
+
+</main>
+</div></div>
+<script src="../ui.js?v=68"></script>
+<script src="../mc/mc.js?v=3"></script>
+<script>
+(()=>{
+const app=document.getElementById('app'),S=document.getElementById('s6');
+const hd=MC.head({title:'渠道',back:'回到设置'});
+const cnt=document.createElement('span');cnt.className='s6-cnt';cnt.setAttribute('aria-label','今日调用 128 次');cnt.innerHTML='今日<b>128</b>次';hd.append(cnt);
+app.insertBefore(hd,S);
+
+/* 卡的色带：顶边异形（主卡＝薄荷糖霜淋在巧克力上；其余＝扇贝边），平涂 + 右下同色阴影带 + 左上奶油高光 */
+const TONE={choc:{b:'#6e4635',d:'#573427',r:'#a8785e',o:'#3f2419'},mint:{b:'#a9dcc8',d:'#8ccab3',r:'#effaf5',o:'#5b3a2c'},oat:{b:'#ead9c3',d:'#dbc4a8',r:'#fff7ea',o:'#8a5c46'}};
+function scallop(w,h){const R=20,y0=8,n=Math.max(4,Math.round((w-2*R)/18)),bw=(w-2*R)/n;let d=`M0 ${h-R}V${y0+R}A${R} ${R} 0 0 1 ${R} ${y0}`;
+ for(let i=0;i<n;i++)d+=`a${bw/2} ${bw/2*.9} 0 0 1 ${bw} 0`;return d+`A${R} ${R} 0 0 1 ${w} ${y0+R}V${h-R}A${R} ${R} 0 0 1 ${w-R} ${h}H${R}A${R} ${R} 0 0 1 0 ${h-R}Z`}
+function rrect(w,h,R=22){return `M0 ${h-R}V${R}A${R} ${R} 0 0 1 ${R} 0H${w-R}A${R} ${R} 0 0 1 ${w} ${R}V${h-R}A${R} ${R} 0 0 1 ${w-R} ${h}H${R}A${R} ${R} 0 0 1 0 ${h-R}Z`}
+function icing(w){/* 主卡顶边：薄荷糖霜淋在巧克力上，几道长短不一的滴落搭到内页边上 */
+ const B=15,R=22,drops=[[0.30,10],[0.43,5],[0.57,15],[0.71,7],[0.86,12]];
+ let d=`M0 ${R}A${R} ${R} 0 0 1 ${R} 0H${w-R}A${R} ${R} 0 0 1 ${w} ${R}V${B+2}`;let px=w;
+ for(const [f,l] of drops.slice().reverse()){const cx=f*w,r=3.6+l/6;
+  d+=`Q${(px+cx+r+4)/2} ${B-3} ${cx+r+4} ${B}C${cx+r} ${B+1} ${cx+r} ${B+l-r} ${cx+r} ${B+l}A${r} ${r} 0 0 1 ${cx-r} ${B+l}C${cx-r} ${B+l-r} ${cx-r} ${B+1} ${cx-r-4} ${B}`;px=cx-r-4}
+ return d+`Q${px/2} ${B+4} 0 ${B+1}Z`}
+let uid=0;
+function draw(cd){const old=cd.querySelector(':scope>.s6-bd');old&&old.remove();
+ const w=cd.offsetWidth,h=cd.offsetHeight,t=TONE[cd.dataset.tone],id='b'+(uid++),drip=cd.dataset.edge==='drip';
+ const d=drip?rrect(w,h):scallop(w,h);
+ let ice='';if(drip){const p=icing(w);ice=`<svg class="s6-ice" width="${w}" height="60" viewBox="0 0 ${w} 60" aria-hidden="true"><defs><clipPath id="${id}i"><path d="${p}"/></clipPath></defs><path d="${p}" transform="translate(1 2.5)" fill="#3f2419" opacity=".35"/><g clip-path="url(#${id}i)"><rect width="${w}" height="60" fill="#86c6ae"/><path d="${p}" transform="translate(-2 -2.5)" fill="#a9dcc8"/><path d="${p}" transform="translate(1.4 1.4)" fill="none" stroke="#effaf5" stroke-width="1.6"/></g><path d="${p}" fill="none" stroke="#3f2419" stroke-width="1.2"/></svg>`}
+ const svg=`<svg class="s6-bd" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>
+  <path d="${d}" transform="translate(1 4)" fill="#5b3a2c" opacity=".13"/>
+  <g clip-path="url(#${id})"><rect width="${w}" height="${h}" fill="${t.d}"/><path d="${d}" transform="translate(-2.5 -3)" fill="${t.b}"/><path d="${d}" transform="translate(1.6 1.6)" fill="none" stroke="${t.r}" stroke-width="1.6" opacity=".9"/></g>
+  <path d="${d}" fill="none" stroke="${t.o}" stroke-width="1.2" opacity="${cd.dataset.tone==='choc'?1:.7}"/></svg>`;
+ cd.insertAdjacentHTML('afterbegin',svg);const oi=cd.querySelector(':scope>.s6-ice');oi&&oi.remove();if(ice)cd.insertAdjacentHTML('beforeend',ice)}
+const cards=[...document.querySelectorAll('.s6-cd')];const redraw=()=>cards.forEach(draw);
+document.fonts.ready.then(redraw);redraw();new ResizeObserver(redraw).observe(S);
+
+/* 曲奇印章：扇贝圆 */
+(()=>{const n=12,R=24.5,pts=[];for(let i=0;i<n;i++){const t=i/n*Math.PI*2-Math.PI/2;pts.push([30+R*Math.cos(t),30+R*Math.sin(t)])}
+ const r=(2*R*Math.sin(Math.PI/n))*0.62;let d=`M${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)}`;
+ for(let i=1;i<=n;i++){const p=pts[i%n];d+=`A${r.toFixed(2)} ${r.toFixed(2)} 0 0 1 ${p[0].toFixed(2)} ${p[1].toFixed(2)}`}
+ document.getElementById('ckp').setAttribute('d',d+'Z');document.getElementById('ckh').setAttribute('d','M12 23A20 20 0 0 1 23 11')})();
+/* 小交互（演示） */
+const lv=['轻','中等','深'];let li=1;const th=document.getElementById('think');th.onclick=()=>{li=(li+1)%3;th.querySelector('b').textContent=lv[li]};
+document.querySelectorAll('.s6-tagm').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.closest('.s6-r').classList.toggle('off',!on);b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/开着|停用/,on?'开着':'停用'))});
+document.getElementById('run').onclick=()=>{const s=(1.2+Math.random()*1.2).toFixed(1);document.getElementById('lat').innerHTML=s+'<small>秒</small>';
+ const r=document.createElement('div');r.className='s6-l';r.innerHTML=`<time>${MC.now()}</time><p>试跑 · 日常聊天</p><i class="s6-ld"></i><span class="ok">✓</span>`;const lg=document.getElementById('log');lg.prepend(r);lg.lastElementChild.remove()};
+MC.nav('设置');
+})();
+</script>
+</body>
+</html>

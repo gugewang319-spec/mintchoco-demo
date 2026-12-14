@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>渠道 · 上色样张 sy-8</title>
+<link rel="stylesheet" href="../mc/mc.css?v=3">
+<style>
+/* sy-8：沿用 sy-7 的构图、水彩色带框、页眉签、无开关状态和行结构。
+   变化：每张卡内部换成自己的甜品图案（可可碎 / 薄荷巧克力碎冰淇淋 / 草莓彩针糖 / 焦糖华夫格），
+   卡与卡之间拉开颜色；主卡是深可可 + 大号薄荷字，顶上冒出今天页同款芭菲奶油顶；
+   文字一律坐在 ~90% 奶油胶囊上。字号收成 34 / 15 / 12 三级。演示数据全是假的。 */
+@font-face{font-family:S8ZK;src:url(sy8/zk.ttf)}
+@font-face{font-family:S8WK;src:url(sy8/wk.ttf)}
+:root{--c:#5b3a2c;--c2:#8a5c46;--c3:rgba(138,92,70,.7);--ck:#2b170f;--cr:#fffbf2;--cap:rgba(255,249,238,.9);--m:#a9e6cf;--md:#3f9a80;--mdd:#2f6e58;--ml:#dcf1e8;--pk:#d9587a;--bx:BalooX,Baloo,sans-serif;--zk:S8ZK,ZK,sans-serif;--wk:S8WK,WK,sans-serif}
+.s8{position:relative;min-height:100%;padding:172px 16px 128px;font-family:var(--wk);color:var(--c)}
+.s8-drip{position:absolute;left:0;top:0;width:100%;z-index:25;pointer-events:none}
+.lhead .ttl h1{font-family:var(--zk)}
+
+/* 主卡顶上冒出的芭菲奶油顶（今天页同一张图），压在卡框后面 */
+.s8-swirl{position:absolute;z-index:0;right:14px;top:50px;width:184px;transform:rotate(3deg);pointer-events:none}
+/* 今日 128 次：蛋糕签插在奶油顶左边 */
+.s8-flag{position:absolute;z-index:0;right:196px;top:66px;width:60px;transform:rotate(-5deg);transform-origin:50% 100%}
+.s8-flag img{display:block;width:100%}
+.s8-flag .lb{position:absolute;left:12%;top:8%;width:60%;height:19%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.s8-flag small{font:12px/1 var(--wk);color:var(--c2);letter-spacing:.04em}
+.s8-flag b{font:15px/1 var(--bx);color:var(--c);margin-top:1px;white-space:nowrap}
+.s8-flag b i{font:12px/1 var(--wk);font-style:normal;color:var(--c2);margin-left:1px}
+
+/* ── 卡：水彩色带框（9 宫格，内芯已挖空）+ 卡底图案 ── */
+.s8-cd{--b:29px;position:relative;z-index:1;margin-top:46px;border:var(--b) solid transparent;border-radius:30px;border-image:url(sy8/fr-mint.png) 54/var(--b) stretch;background-origin:border-box;background-clip:border-box;background-size:cover;background-repeat:no-repeat;padding:8px 2px 4px}
+.s8-cd.hero{margin-top:0;background-image:url(sy8/pat-hero.svg);background-color:#5a3a2a;padding:14px 4px 8px}
+.s8-cd.relay{--b:28px;border-image-source:url(sy8/fr-choc.png);border-image-slice:58;background-image:url(sy8/pat-relay.svg);background-color:#86d4bb;padding-top:12px}
+.s8-cd.chn{--b:27px;border-image-source:url(sy8/fr-teal.png);background-image:url(sy8/pat-chn.svg);background-color:#f4a7b9;padding-top:14px}
+.s8-cd.log{border-image-source:url(sy8/fr-oat.png);border-image-slice:58;background-image:url(sy8/pat-log.svg);background-color:#deb380;padding-top:12px}
+.s8-edge{position:absolute;z-index:2;left:calc(-1*var(--b));width:calc(100% + 2*var(--b));top:calc(-1*var(--b));pointer-events:none}
+/* 稀一点的奶油珠：单颗、留缝、不切半颗 */
+.s8-pipe{position:absolute;z-index:2;left:calc(118px - var(--b));right:calc(24px - var(--b));top:calc(-1*var(--b) + 2px);height:13px;background:url(sy8/st-bead.svg) 0 0/auto 13px space no-repeat;pointer-events:none}
+/* 页眉签 */
+.s8-hd{position:absolute;z-index:4;left:-12px;top:calc(-1*var(--b) - 12px);display:flex;align-items:center;gap:8px;height:30px;border-style:solid;border-width:0 18px 0 16px;border-image:url(sy8/tab-choc.png) 0 36 0 32 fill/0 18px 0 16px round;padding:0 4px 0 0;color:var(--cr);font:15px/30px var(--zk);letter-spacing:.12em;white-space:nowrap}
+.s8-hd small{font:12px/1 var(--wk);letter-spacing:.02em;color:rgba(255,250,238,.8)}
+.s8-hd .n{font:15px/1 var(--bx);letter-spacing:0;color:var(--m)}
+.s8-hd.mint{border-image-source:url(sy8/tab-mint.png);color:var(--c)}
+.s8-hd.mint small{color:var(--c2)}
+/* 每卡一张大贴纸 */
+.s8-st{position:absolute;z-index:5;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(74,46,34,.28))}
+
+/* ── 主卡：回复方案 ── */
+.s8-no{display:flex;align-items:center;gap:8px;font:12px/1 var(--wk);color:#f6e6d2}
+.s8-sq{position:relative;flex:none;display:grid;place-items:center;width:30px;height:30px;background:url(sy8/badge.png) center/100% 100% no-repeat;color:var(--cr);font:15px/1 var(--bx);padding:1px 1px 0 0}
+.s8-sq small{position:absolute;left:5px;top:4px;font:7px/1 var(--bx);opacity:.7}
+.hero .s8-no .s8-sq{background:var(--m);border:1.5px solid var(--ck);border-radius:8px;color:var(--ck);box-shadow:2px 2px 0 var(--ck)}
+.hero .s8-no .s8-sq{padding:7px 0 0 7px}.hero .s8-no .s8-sq small{left:3px;top:3px;opacity:.8}
+.s8-main{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:6px;margin-top:10px}
+.s8-key{grid-column:1/3;font:34px/42px var(--bx);color:#c4f5e1;letter-spacing:-.015em;white-space:nowrap;-webkit-text-stroke:7px var(--ck);paint-order:stroke fill;text-shadow:0 4px 0 var(--ck);margin-left:-3px}
+.s8-meta{grid-column:1;grid-row:2;display:flex;align-items:center;gap:8px;margin-top:10px}
+.s8-kv{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 4px;border-radius:16px;background:var(--cap)}
+.s8-lb{height:24px;padding:0 8px;border-radius:12px;background:var(--ml);font:12px/24px var(--wk);color:var(--mdd)}
+.s8-kv span:last-child{font:15px/1 var(--wk);color:var(--c)}
+.s8-pick{display:flex;align-items:center;gap:4px;height:32px;padding:0 10px;border-radius:16px;background:var(--cap);font:12px/32px var(--wk);color:var(--c2)}
+.s8-pick b{font-weight:400;color:var(--c)}
+.s8-cookie{grid-column:2;grid-row:2;justify-self:end;margin-top:2px;position:relative;width:66px;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:url(sy8/cookie.png) center/100% 100% no-repeat;transform:rotate(-4deg);margin-right:-4px}
+.s8-cookie small{font:12px/1 var(--wk);color:var(--c3)}
+.s8-cookie b{font:15px/1 var(--bx);color:var(--c);margin-top:3px}
+.s8-cookie b i{font:12px/1 var(--wk);font-style:normal;margin-left:1px;color:var(--c2)}
+.s8-cookie .ok{position:absolute;right:-2px;top:0;width:18px;height:18px;border-radius:50%;background:var(--md);color:#fff;display:grid;place-items:center;font:10px/1 system-ui;box-shadow:0 0 0 2px var(--cr)}
+.s8-go{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:16px;border-radius:24px;background:#a3e6cd;border:1.5px solid var(--ck);color:var(--ck);font:15px/1 var(--zk);letter-spacing:.16em;box-shadow:inset 0 -4px 0 rgba(63,154,128,.4),0 4px 0 var(--ck)}
+.s8-go::before{content:"";position:absolute;inset:4px;border-radius:20px;border:1.2px dashed rgba(255,251,242,.95);pointer-events:none}
+.s8-go:active{transform:translateY(3px);box-shadow:inset 0 -4px 0 rgba(63,154,128,.4),0 1px 0 var(--ck)}
+
+/* ── 行：奶油胶囊（90%）+ 缝线 + 左端徽章 / 名签 + 右端值签 ── */
+.s8-rows{display:flex;flex-direction:column;gap:12px;padding-left:12px}
+.s8-r{position:relative;display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 8px 6px 28px;border-radius:26px;background:var(--cap);box-shadow:0 2px 0 rgba(74,46,34,.18)}
+.s8-r::before{content:"";position:absolute;inset:3px;border-radius:23px;border:1.1px dashed rgba(138,92,70,.4);pointer-events:none}
+.s8-r .s8-sq{position:absolute;left:-14px;top:50%;margin-top:-16px;width:32px;height:32px}
+.s8-r:nth-child(1) .s8-sq{transform:rotate(-6deg)}.s8-r:nth-child(2) .s8-sq{transform:rotate(4deg)}.s8-r:nth-child(3) .s8-sq{transform:rotate(-3deg)}
+.s8-tx{flex:1;min-width:0}
+.s8-tx p{font:600 15px/20px Baloo,var(--wk);color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s8-tx span{display:block;font:12px/16px var(--wk);color:var(--c3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s8-tx span em{font-style:normal;font-family:Baloo,sans-serif;font-weight:600;letter-spacing:.02em}
+.s8-v{flex:none;display:flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:14px;background:var(--cr);box-shadow:0 0 0 1px rgba(138,92,70,.22);font:12px/28px var(--wk);color:var(--c2)}
+.s8-v b{font:15px/1 var(--bx);color:var(--c)}
+.s8-v.ok{background:var(--ml);box-shadow:none;color:var(--mdd)}
+.s8-r.off{background:rgba(250,240,226,.78);box-shadow:none}
+.s8-r.off>*:not(.s8-tagm):not(.bad){opacity:.55}
+.s8-r.off .s8-sq{background:var(--cr);color:var(--c2);border:1.2px dashed var(--c2);border-radius:8px;padding:0}
+.s8-rows.ch .s8-r{padding-left:58px}
+.s8-tagm{position:absolute;left:-14px;top:50%;margin-top:-14px;height:28px;width:64px;border-style:solid;border-width:0 10px;border-image:url(sy8/tag.png) 0 22 fill/0 11px stretch;color:var(--c);font:12px/28px var(--zk);letter-spacing:.06em;text-align:center;padding:0;white-space:nowrap}
+.s8-r:nth-child(2) .s8-tagm{transform:rotate(-3deg)}.s8-r:nth-child(4) .s8-tagm{transform:rotate(2deg)}
+.s8-tagm[aria-pressed=false]{border-image:none;border:1.2px dashed var(--c2);border-radius:9px;background:var(--cr);color:var(--c3)}
+.s8-v.bad{background:#fde3ea;box-shadow:0 0 0 1px rgba(217,88,122,.35);color:#b0445f}
+.s8-add{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-left:-12px;border-radius:22px;background:rgba(255,249,238,.55);border:1.5px dashed rgba(91,58,44,.55);font:15px/1 var(--wk);color:var(--c)}
+.s8-add b{font:15px/1 var(--bx);color:var(--pk)}
+
+/* ── 最近调用：每条一枚奶油胶囊 ── */
+.s8-log{display:flex;flex-direction:column;gap:8px;padding-bottom:4px}
+.s8-l{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px 0 6px;border-radius:22px;background:var(--cap);box-shadow:0 2px 0 rgba(74,46,34,.16)}
+.s8-l time{flex:none;height:28px;padding:0 8px;border-radius:14px;background:#f3e2c8;font:12px/28px var(--bx);color:var(--c2)}
+.s8-l p{flex:none;font:15px/20px var(--wk);color:var(--c)}
+.s8-l p em{font-style:normal;font-family:Baloo,sans-serif;font-weight:700}
+.s8-l .s8-ld{flex:1;min-width:12px;height:0;border-bottom:2px dotted rgba(138,92,70,.3);margin:6px 2px 0}
+.s8-l .ok{flex:none;width:22px;height:22px;border-radius:50%;background:var(--md);color:#fff;display:grid;place-items:center;font:12px/1 system-ui}
+.s8-l .no{flex:none;height:26px;padding:0 10px;border-radius:13px;background:#fde3ea;font:12px/26px var(--wk);color:#b0445f}
+</style>
+</head>
+<body>
+<div class="vp"><div class="app" id="app">
+<img class="s8-drip" src="sy8/drip.png" alt="">
+<main class="s8" id="s8">
+
+  <!-- 主卡顶上的芭菲奶油顶 + 今日 128 次蛋糕签 -->
+  <img class="s8-swirl" src="sy8/swirl.png" alt="">
+  <span class="s8-flag" role="img" aria-label="今日调用 128 次"><img src="sy8/flag.png" alt=""><span class="lb"><small>今日</small><b>128<i>次</i></b></span></span>
+
+  <!-- 回复方案（主卡：深可可 + 巧克力碎，整页最高对比） -->
+  <section class="s8-cd hero" aria-label="回复方案">
+    <span class="s8-hd">回复方案<small>日常聊天 ▾</small></span>
+    <div class="s8-no"><span class="s8-sq"><small>No</small>1</span>现在先回你</div>
+    <div class="s8-main">
+      <div class="s8-key" id="key">claude-sonnet-4-5</div>
+      <div class="s8-meta">
+        <span class="s8-kv"><span class="s8-lb">渠道</span><span>主渠道</span></span>
+        <button class="s8-pick" id="think" type="button">思考 · <b>中等</b> ▾</button>
+      </div>
+      <span class="s8-cookie" aria-label="上次 1.8 秒，成功"><small>上次</small><b id="lat">1.8<i>秒</i></b><span class="ok">✓</span></span>
+    </div>
+    <button class="s8-go" id="run" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.2v9.6L12.6 8z" fill="#2b170f"/></svg>试跑方案</button>
+  </section>
+
+  <!-- 接力顺序：薄荷巧克力碎冰淇淋 + 巧克力框 + 稀奶油珠 + 巧克力排块贴纸 -->
+  <section class="s8-cd relay" aria-label="接力顺序">
+    <i class="s8-pipe"></i>
+    <span class="s8-hd mint">接力顺序</span>
+    <img class="s8-st" src="sy8/st-bar.svg" alt="" style="right:-30px;bottom:-40px;width:64px;transform:rotate(14deg)">
+    <div class="s8-rows">
+      <div class="s8-r"><span class="s8-sq">2</span><div class="s8-tx"><p>claude-sonnet-4-5</p><span>备用</span></div><span class="s8-v ok"><b>2.4</b>秒 ✓</span></div>
+      <div class="s8-r"><span class="s8-sq">3</span><div class="s8-tx"><p>gemini-2.5-flash</p><span>便宜站</span></div><span class="s8-v">待命</span></div>
+      <div class="s8-r off"><span class="s8-sq">4</span><div class="s8-tx"><p>gpt-4.1-mini</p><span>试用站</span></div><span class="s8-v">停用</span></div>
+    </div>
+  </section>
+
+  <!-- 渠道：草莓粉 + 彩针糖 + 巧克力淋面 + 薄荷马卡龙贴纸 -->
+  <section class="s8-cd chn" aria-label="渠道">
+    <img class="s8-edge" src="sy8/top-drip.png" alt="">
+    <span class="s8-hd">渠道<span class="n">4</span></span>
+    <img class="s8-st" src="sy8/st-mac.svg" alt="" style="left:-34px;bottom:-46px;width:62px;transform:rotate(-12deg)">
+    <div class="s8-rows ch">
+      <div class="s8-r"><button class="s8-tagm" type="button" aria-pressed="true" aria-label="主渠道，开着，点一下切换">主渠道</button><div class="s8-tx"><p>Anthropic</p><span><em>····a1b2</em></span></div><span class="s8-v"><b>12</b>个模型</span></div>
+      <div class="s8-r"><button class="s8-tagm" type="button" aria-pressed="true" aria-label="备用，开着，点一下切换">备用</button><div class="s8-tx"><p>Anthropic</p><span><em>····c3d4</em></span></div><span class="s8-v"><b>6</b>个模型</span></div>
+      <div class="s8-r"><button class="s8-tagm" type="button" aria-pressed="true" aria-label="便宜站，开着，点一下切换">便宜站</button><div class="s8-tx"><p>Gemini</p><span><em>····e5f6</em></span></div><span class="s8-v"><b>4</b>个模型</span></div>
+      <div class="s8-r off"><button class="s8-tagm" type="button" aria-pressed="false" aria-label="试用站，停用，点一下切换">试用站</button><div class="s8-tx"><p>OpenAI</p><span><em>····7a8b</em></span></div><span class="s8-v bad">测试没过</span></div>
+      <button class="s8-add" type="button"><b>＋</b>新渠道</button>
+    </div>
+  </section>
+
+  <!-- 最近调用：焦糖华夫格 + 甜筒贴纸 -->
+  <section class="s8-cd log" aria-label="最近调用">
+    <span class="s8-hd mint">最近调用</span>
+    <img class="s8-st" src="sy8/st-cone.svg" alt="" style="right:-26px;top:-70px;width:46px;transform:rotate(16deg)">
+    <div class="s8-log" id="log">
+      <div class="s8-l"><time>23:01</time><p>主渠道 · <em>1.8</em> 秒</p><i class="s8-ld"></i><span class="ok">✓</span></div>
+      <div class="s8-l"><time>22:58</time><p>1 号没回 → 备用接上</p><i class="s8-ld"></i><span class="ok">✓</span></div>
+      <div class="s8-l"><time>22:41</time><p>便宜站 · 超时</p><i class="s8-ld"></i><span class="no">没发出去</span></div>
+      <div class="s8-l"><time>22:40</time><p>试跑 · 日常聊天</p><i class="s8-ld"></i><span class="ok">✓</span></div>
+    </div>
+  </section>
+
+</main>
+</div></div>
+<script src="../ui.js?v=68"></script>
+<script src="../mc/mc.js?v=3"></script>
+<script>
+(()=>{
+const app=document.getElementById('app'),S=document.getElementById('s8');
+const hd=MC.head({title:'渠道',back:'回到设置'});
+app.insertBefore(hd,S);
+/* 小交互（演示） */
+const lv=['轻','中等','深'];let li=1;const th=document.getElementById('think');th.onclick=()=>{li=(li+1)%3;th.querySelector('b').textContent=lv[li]};
+document.querySelectorAll('.s8-tagm').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.closest('.s8-r').classList.toggle('off',!on);b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/开着|停用/,on?'开着':'停用'))});
+document.getElementById('run').onclick=()=>{const s=(1.2+Math.random()*1.2).toFixed(1);document.getElementById('lat').innerHTML=s+'<i>秒</i>';
+ const r=document.createElement('div');r.className='s8-l';r.innerHTML=`<time>${MC.now()}</time><p>试跑 · 日常聊天</p><i class="s8-ld"></i><span class="ok">✓</span>`;const lg=document.getElementById('log');lg.prepend(r);lg.lastElementChild.remove()};
+MC.nav('设置');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>渠道 · 上色样张 2</title>
+<!-- 方向 A「挂单轨」上色样张。
+     主角：1 号候选是一张大单子，被饰面弹簧夹夹在可可木轨上；2–4 号越往后越小，叠在它后面。
+     主操作：拽取餐铃的绳子＝试跑方案。成功：1 号单子盖店章；没回：1 号抖一下、卷角、落到收据钉上，2 号荡进主位。
+     渠道：柜台抽屉里竖着的索引卡。最近调用：收据钉上的一叠纸，点开成扇形。
+     图层：L0 奶油纸底 / L1 鱼鳞瓷砖后墙 + 小黑板 + 护墙板 / L2 单子、索引卡、收据 / L3 字 / L4 夹子、铃、钉、撒粉罐、抽屉面 / L5 提示。
+     上色：没有平涂。每块颜色 = 底色 + 左上来光的晕染 + 水彩斑（sy2/wash.webp）+ 彩铅排线（sy2/hatch.webp）+ 内缘积色。
+     摆动只用阻尼关键帧（弹簧曲线手算），离屏、切后台暂停，prefers-reduced-motion 全关。
+     组件取自 ../mc/mc.css + mc.js（页顶、底栏、info、记号）；本页样式一律 z2- 前缀。 -->
+<link rel="stylesheet" href="../mc/mc.css?v=3">
+<style>
+@font-face{font-family:z2ZK;src:url(sy2/zk.ttf)}
+@font-face{font-family:z2WK;src:url(sy2/wk.ttf)}
+:root{--zk:z2ZK;--wash:url(sy2/wash.webp);--hatch:url(sy2/hatch.webp);--paper:url(sy2/paper.webp)}
+body{font-family:z2WK,sans-serif}
+/* L0 奶油牛皮纸底（替掉库里的条纹底） */
+.vp{background:var(--paper) 0 0/128px 128px,#f4ecdc}
+.app{overflow-x:hidden}
+.z2{position:relative;width:100%;overflow:hidden}
+.z2 img{display:block;max-width:none}
+.z2-a{position:absolute}
+.lhead{z-index:30}
+.lhead .ttl h1{font-family:var(--zk)}
+.drizzle{z-index:31}
+
+/* ── L1 后墙：鱼鳞薄荷砖，上沿化进纸底 ── */
+.z2-wall{position:absolute;left:0;right:0;top:0;pointer-events:none;
+ background:var(--hatch) 0 0/96px 96px,var(--wash) 30px 0/220px 220px,url(sy2/scale.webp) 0 6px/192px 96px;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 64px,#000 136px);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 64px,#000 136px);opacity:.72}
+.z2-wall::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 32% 38%,rgba(255,252,242,.5),rgba(255,252,242,0) 75%),linear-gradient(180deg,rgba(250,246,234,0) 60%,rgba(250,246,234,.35)),linear-gradient(90deg,rgba(91,58,44,.07),transparent 18%,transparent 82%,rgba(91,58,44,.09))}
+/* 墙裙收边：一道细木压条 */
+.z2-trim{position:absolute;left:-4px;right:-4px;height:8px;pointer-events:none;
+ background:var(--hatch) 0 0/96px,var(--wash) 0 0/160px,linear-gradient(180deg,#d9b48a,#c49468 60%,#a97a55);border-top:1.2px solid #8a5c46;border-bottom:1.2px solid #8a5c46}
+
+/* 木轨 */
+.z2-rail{position:absolute;left:-8px;right:-8px;height:16px;z-index:4;border-radius:8px;
+ background:var(--hatch) 0 0/80px,var(--wash) 12px 0/150px,radial-gradient(60% 160% at 22% 0,rgba(255,236,210,.34),transparent 70%),linear-gradient(180deg,#a8775a 0,#8f6047 45%,#74493a 100%);
+ border:1.3px solid #5b3a2c;box-shadow:inset 0 1.5px 0 rgba(255,236,214,.35),inset 0 -3px 4px rgba(58,33,23,.25)}
+.z2-rail i{position:absolute;top:5px;height:1px;background:rgba(58,33,23,.35);border-radius:1px}
+.z2-railsh{position:absolute;left:0;right:0;height:22px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(91,58,44,.20),rgba(91,58,44,0));-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.z2-brk{position:absolute;width:16px;height:30px;z-index:3;border:1.3px solid #5b3a2c;border-radius:4px 4px 6px 6px;background:var(--hatch) 0 0/60px,var(--wash) 0 0/120px,linear-gradient(180deg,#e9c991,#cf9f5f)}
+.z2-brk::after{content:"";position:absolute;left:4.5px;top:19px;width:5px;height:5px;border-radius:50%;background:#7a5238;box-shadow:inset 1px 1px 0 rgba(255,240,210,.5)}
+
+/* 小黑板 */
+.z2-board{position:absolute;z-index:3}
+.z2-board img{width:100%}
+.z2-board .pl{position:absolute;left:0;right:0;text-align:center;font:19px/1 var(--zk);letter-spacing:.08em;white-space:nowrap;color:transparent;
+ background:var(--hatch) 0 0/48px,linear-gradient(#f6f1e2,#e9efe4);-webkit-background-clip:text;background-clip:text}
+.z2-board .ii{position:absolute;margin:0}
+.z2-tip{position:absolute;z-index:60;width:184px;font:13px/1.55 z2WK;color:var(--ink);padding:8px 12px;border-radius:10px;border:1.2px solid #8a5c46;
+ background:var(--wash) 0 0/200px,radial-gradient(80% 90% at 20% 10%,#fffdf6,#f8efdc);box-shadow:2px 4px 0 rgba(91,58,44,.10),4px 10px 16px -8px rgba(91,58,44,.4);
+ opacity:0;transform:translateY(-4px);transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1);pointer-events:none}
+.z2-tip.on{opacity:1;transform:none}
+.z2-tip b{font:700 13px Baloo;color:var(--mint-dd)}
+
+/* 护墙板 + 台面 */
+.z2-wain{position:absolute;left:0;right:0;bottom:0;pointer-events:none;
+ background:var(--hatch) 0 0/96px,var(--wash) 0 0/240px,
+ repeating-linear-gradient(90deg,rgba(138,92,70,0) 0,rgba(138,92,70,0) 33px,rgba(138,92,70,.30) 33px,rgba(138,92,70,.30) 34px,rgba(255,252,240,.5) 34px,rgba(255,252,240,.5) 35.5px,rgba(138,92,70,0) 35.5px,rgba(138,92,70,0) 36px),
+ linear-gradient(180deg,#e7efe2,#eef2e6 40%,#e6e9da)}
+.z2-wain::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:linear-gradient(180deg,rgba(91,58,44,.28),rgba(91,58,44,0))}
+.z2-top{position:absolute;left:-6px;right:-6px;height:18px;z-index:5;pointer-events:none;border:1.3px solid #5b3a2c;border-radius:3px;
+ background:var(--hatch) 0 0/88px,var(--wash) 40px 0/170px,radial-gradient(50% 140% at 25% 0,rgba(255,234,206,.38),transparent 70%),linear-gradient(180deg,#b5876a 0,#9a6a50 35%,#7d5140)}
+.z2-top::before{content:"";position:absolute;left:0;right:0;top:3px;height:1.2px;background:rgba(255,236,214,.45)}
+
+/* ── 单子（L2 纸 + L3 字） ── */
+.z2-tk{position:absolute;transform-origin:50% 0;rotate:var(--r,0deg)}
+.z2-tk>svg{position:absolute;left:0;top:0;overflow:visible}
+.z2-tk .tx{position:absolute;inset:0}
+.z2-tk.hero{z-index:12}
+.z2-tk.dim{opacity:.55}
+.z2-tk.bk .z2-sm{opacity:0;transition:opacity .2s}
+.z2-tk.peek .z2-sm{opacity:1}
+.z2-tk.peek{z-index:13!important}
+.z2-tk{transition:translate .3s cubic-bezier(.23,1,.32,1)}
+.z2-no{position:absolute;font:13px/1 BalooX;color:var(--ink);letter-spacing:.02em}
+.z2-no b{font:30px/1 BalooX;margin-left:2px}
+.z2-mn1{position:absolute;font:600 15px/1 Baloo;color:var(--cocoa);letter-spacing:.01em}
+.z2-mn2{position:absolute;font:34px/1 BalooX;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+.z2-chl{position:absolute;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.z2-chl span{font:15px/1 var(--zk);color:var(--ink);letter-spacing:.04em}
+.z2-chl b{font:13px/1 BalooX;color:var(--cocoa)}
+.z2-chl b i{font:11px var(--zk);font-style:normal;margin-left:1px}
+.z2-caps{position:absolute;display:flex;gap:4px}
+.z2-caps img{width:16px;height:16px}
+.z2-caps img.nx{opacity:.25;filter:grayscale(1)}
+.z2-sm{position:absolute;right:12px;text-align:right}
+.z2-sm .n{font:13px/1 BalooX;color:var(--ink);display:block}
+.z2-sm .n b{font:22px/1 BalooX}
+.z2-sm .m{display:block;margin-top:8px;font:600 12.5px/1.25 Baloo;color:var(--ink);word-break:break-all}
+.z2-sm .c{display:block;margin-top:6px;font:13px/1 var(--zk);color:var(--cocoa);white-space:nowrap}
+.z2-sm .c b{font:12px BalooX;margin-left:4px}
+/* 夹子 */
+.z2-clip{position:absolute;z-index:14;pointer-events:none}
+.z2-pin{position:absolute;width:22px;height:18px;z-index:6;pointer-events:none;border:1.2px solid #5b3a2c;border-radius:5px 5px 3px 3px;
+ background:var(--hatch) 0 0/50px,var(--wash) 0 0/90px,linear-gradient(180deg,#ecd3a2,#cfa167)}
+.z2-pin::after{content:"";position:absolute;left:3px;right:3px;top:5px;height:1.2px;background:rgba(91,58,44,.45)}
+/* 角上那一撮：白巧克力挤花 + 薄荷叶 + 珍珠 + 糖针 */
+.z2-cl{position:absolute;z-index:15;pointer-events:none}
+.z2-cl>*{position:absolute}
+/* 店章 */
+.z2-stamp{position:absolute;z-index:3;pointer-events:none;opacity:0;
+ -webkit-mask:url(sy2/ink.webp) 0 0/120px;mask:url(sy2/ink.webp) 0 0/120px}
+.z2-stamp.on{opacity:.9}
+/* 卷角 */
+.z2-curl{position:absolute;right:0;bottom:0;pointer-events:none;width:0;height:0}
+
+/* ── 取餐铃（L4，压在右边屏幕边上） ── */
+.z2-bell{position:absolute;z-index:20;width:100px;pointer-events:none}
+.z2-bell .b{width:100px;transform-origin:50% 22%}
+.z2-cord{position:absolute;z-index:21;width:100px;height:150px;transform-origin:50% 0;cursor:grab;touch-action:none}
+.z2-cord img{width:100px;position:absolute;left:0;top:0;pointer-events:none}
+.z2-cord .tag{position:absolute;top:62px;right:52px;padding:8px 10px 7px 11px;font:18px/1 var(--zk);letter-spacing:.12em;color:var(--ink);white-space:nowrap;border:1.2px solid #8a5c46;border-radius:3px 8px 8px 3px;
+ background:var(--hatch) 0 0/64px,var(--wash) 0 0/120px,radial-gradient(90% 120% at 20% 10%,#c9ecdd,#a9dbc6);box-shadow:1.5px 3px 0 rgba(91,58,44,.13);transform-origin:100% 50%;rotate:-6deg}
+.z2-cord .tag::after{content:"";position:absolute;right:-12px;top:50%;width:12px;height:1.2px;background:#8a5c46}
+.z2-cord .tag::before{content:"";position:absolute;right:4px;top:calc(50% - 2.5px);width:5px;height:5px;border-radius:50%;background:#f4ecdc;border:1px solid #8a5c46}
+
+/* ── 收据钉 + 一叠纸 ── */
+.z2-spike{position:absolute;z-index:8;pointer-events:none}
+.z2-stk{position:absolute;z-index:9;cursor:pointer}
+.z2-slip{position:absolute;left:0;width:156px;height:48px;transform-origin:30px 50%;transition:transform .32s cubic-bezier(.23,1,.32,1);
+ clip-path:polygon(0 0,100% 0,100% 84%,96% 100%,92% 86%,88% 100%,84% 86%,80% 100%,76% 86%,72% 100%,68% 86%,64% 100%,60% 86%,56% 100%,52% 86%,48% 100%,44% 86%,40% 100%,36% 86%,32% 100%,28% 86%,24% 100%,20% 86%,16% 100%,12% 86%,8% 100%,4% 86%,0 100%);
+ background-image:var(--wash),var(--paper);background-size:150px,96px;background-position:var(--wx,0) 0,0 0;background-color:#fbf5e7;
+ box-shadow:inset 0 0 0 1.1px rgba(138,92,70,.7),inset 0 0 10px rgba(138,92,70,.12)}
+.z2-slip .t{position:absolute;left:44px;top:8px;font:13px/1 BalooX;color:var(--ink)}
+.z2-slip .c{position:absolute;left:44px;top:26px;font:13px/1 var(--zk);color:var(--cocoa);white-space:nowrap}
+.z2-slip .c b{font:12px BalooX;color:var(--ink);margin-left:6px}
+.z2-slip .c b.bad{color:#a8574a}
+.z2-slip .mk{position:absolute;right:10px;top:12px;width:18px;height:18px}
+.z2-slip:not(.top){clip-path:polygon(0 0,100% 0,99% 100%,1% 98%)}
+.z2-slip:not(.top) .t,.z2-slip:not(.top) .c,.z2-slip:not(.top) .mk{opacity:0;transition:opacity .2s}
+.z2-stk[aria-expanded=true] .z2-slip .t,.z2-stk[aria-expanded=true] .z2-slip .c,.z2-stk[aria-expanded=true] .z2-slip .mk{opacity:1}
+.z2-slip .hole{position:absolute;left:24px;top:19px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#5b3a2c 0 2px,rgba(91,58,44,.25) 2.5px,transparent 5px)}
+.z2-slip.top .hole{background:radial-gradient(circle,#5b3a2c 0 2.4px,rgba(91,58,44,.3) 3px,transparent 5px)}
+.z2-needle{position:absolute;z-index:10;width:4px;pointer-events:none;border-radius:2px 2px 0 0;background:linear-gradient(90deg,#9b8a7c,#d8cbbd 45%,#8c7a6c);border:1px solid #5b3a2c;border-bottom:0}
+
+/* ── 抽屉：索引卡竖在里面，抽屉面压住下半截 ── */
+.z2-dwin{position:absolute;left:-4px;right:-4px;height:18px;z-index:6;border:1.3px solid #5b3a2c;border-bottom:0;
+ background:var(--hatch) 0 0/80px,linear-gradient(180deg,#4a2e22,#6e4636)}
+.z2-card{position:absolute;z-index:7;width:var(--w);height:84px;cursor:pointer;transform-origin:50% 100%;transition:translate .3s cubic-bezier(.23,1,.32,1)}
+.z2-card svg{position:absolute;left:0;top:0;overflow:visible}
+.z2-card .nm{position:absolute;left:0;right:0;top:22px;text-align:center;font:15px/1 var(--zk);letter-spacing:.06em;color:var(--ink);white-space:nowrap}
+.z2-card .ky{position:absolute;left:0;right:0;top:44px;text-align:center;font:12px/1 Baloo;font-weight:700;letter-spacing:.06em;color:var(--cocoa)}
+.z2-card[aria-selected=true]{translate:0 -10px}
+.z2-dfront{position:absolute;z-index:8;pointer-events:none}
+.z2-shaker{position:absolute;z-index:22;pointer-events:none}
+
+/* 读屏 */
+.z2-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* 待机：各自的周期，不同步 */
+@keyframes z2sw{from{rotate:calc(var(--r,0deg) - var(--a,.5deg))}to{rotate:calc(var(--r,0deg) + var(--a,.5deg))}}
+@keyframes z2cord{from{rotate:-2.2deg}to{rotate:2.2deg}}
+.z2-tk{animation:z2sw var(--d,6s) ease-in-out infinite alternate}
+.z2-cord{animation:z2cord 4.7s ease-in-out infinite alternate}
+.z2.off .z2-tk,.z2.off .z2-cord{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.z2-tk,.z2-cord{animation:none}.z2-slip,.z2-card,.z2-tip{transition:none}}
+</style></head><body>
+<div class="vp"><div class="app" id="app"><div class="z2" id="S"></div></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <pattern id="pW" patternUnits="userSpaceOnUse" width="128" height="128"><image href="sy2/wash.webp" width="128" height="128"/></pattern>
+ <pattern id="pW2" patternUnits="userSpaceOnUse" width="170" height="170" patternTransform="translate(40 17)"><image href="sy2/wash.webp" width="170" height="170"/></pattern>
+ <pattern id="pH" patternUnits="userSpaceOnUse" width="96" height="96"><image href="sy2/hatch.webp" width="96" height="96"/></pattern>
+ <pattern id="pP" patternUnits="userSpaceOnUse" width="96" height="96"><image href="sy2/paper.webp" width="96" height="96"/></pattern>
+ <radialGradient id="gLt" cx=".22" cy=".12" r=".95"><stop offset="0" stop-color="#fffdf5" stop-opacity=".55"/><stop offset=".6" stop-color="#fffdf5" stop-opacity=".08"/><stop offset="1" stop-color="#fffdf5" stop-opacity="0"/></radialGradient>
+</defs></svg>
+<div class="z2-sr" id="live" aria-live="polite"></div>
+<script src="../ui.js?v=68"></script>
+<script src="../mc/mc.js?v=3"></script>
+<script>
+(function(){
+const INK='#5b3a2c',C='#8a5c46',TOK='../tok/',RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const K=+new URLSearchParams(location.search).get('slow')||1; /* 自查截图用：动画放慢 K 倍 */
+const S=document.getElementById('S'),app=document.getElementById('app');
+let uid=0;const U=p=>(p||'z')+(uid++);
+const el=(h,p)=>{const t=document.createElement('template');t.innerHTML=h.trim();const e=t.content.firstChild;(p||S).appendChild(e);return e};
+
+/* 演示数据：方案「日常聊天」的 4 个候选、4 个渠道、最近调用 */
+const CAP=[['drop','流式'],['square','工具'],['leaf','思考'],['ice','看图'],['pearl','缓存']];
+let CAND=[
+ {m:'claude-sonnet-4-5',ch:'主渠道',lat:'1.8',st:'ok',cp:'11111',run:'1.6',col:['#9fd8c2','#c6ebdc']},
+ {m:'claude-sonnet-4-5',ch:'备用',lat:'2.4',st:'ok',cp:'11111',run:'2.4',col:['#b6e0cf','#d6f0e4']},
+ {m:'gemini-2.5-flash',ch:'便宜站',lat:null,st:'empty',cp:'10110',run:'3.1',col:['#ecd3a2','#f5e6c4']},
+ {m:'gpt-4.1-mini',ch:'试用站',lat:null,st:'off',cp:'11011',col:['#d8cfc4','#ebe4da']}];
+const CH=[['主渠道','a1b2','ok',['#a9dcc7','#cdeee0']],['备用','c3d4','ok',['#bfe3d4','#dcf2e8']],['便宜站','e5f6','warn',['#ecd09a','#f6e4c0']],['试用站','7a8b','fail',['#eab3a5','#f6d6cb']]];
+let SLIPS=[
+ {tm:'23:01',c:'主渠道',v:'1.8',st:'ok'},
+ {tm:'22:58',c:'备用',v:'2.4',st:'ok',relay:1},
+ {tm:'22:41',c:'便宜站',v:'30',st:'fail'},
+ {tm:'22:40',c:'主渠道',v:'1.6',st:'ok'},
+ {tm:'22:31',c:'主渠道',v:'2.0',st:'ok'}];
+
+/* ── 上色：底色 + 左上来光 + 水彩斑 + 彩铅排线 + 内缘积色 + 可可描边。不平涂。 ── */
+function paint(d,base,o={}){const id=U('c');
+ return `<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>
+ <path d="${d}" fill="${base}"/>
+ ${o.tint?`<path d="${d}" fill="${o.tint}" opacity=".55" clip-path="url(#${id})" style="mask:none"/>`:''}
+ <g clip-path="url(#${id})">
+  ${o.blot||''}
+  <path d="${d}" fill="url(#gLt)"/>
+  <rect x="-20" y="-20" width="${(o.w||400)+40}" height="${(o.h||400)+40}" fill="url(#${o.w2?'pW2':'pW'})" opacity="${o.wo??1}"/>
+  <rect x="-20" y="-20" width="${(o.w||400)+40}" height="${(o.h||400)+40}" fill="url(#pH)" opacity="${o.ho??.55}"/>
+  <path d="${d}" fill="none" stroke="${o.edge||'#8a5c46'}" stroke-width="${o.ew||7}" opacity="${o.eo??.16}"/>
+ </g>
+ <path d="${d}" fill="none" stroke="${o.line||C}" stroke-width="${o.lw||1.3}" stroke-linejoin="round" ${o.dash?'stroke-dasharray="6 4"':''}/>`}
+/* 一团不规则的颜色斑（水彩积水） */
+const blot=(x,y,rx,ry,c,op)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" opacity="${op}"/>`;
+/* 撕口底边 */
+function tornPath(w,h,seed,r=3){let s=seed||1;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+ let d=`M${r} 0H${w-r}Q${w} 0 ${w} ${r}V${h-6}`;const n=Math.round(w/9);
+ for(let i=1;i<=n;i++){const x=w-w*i/n;d+=`L${(x+w/n/2).toFixed(1)} ${(h-(i%2?0:6)+rnd()*2.4-1.2).toFixed(1)}`;d+=`L${x.toFixed(1)} ${(h-6+rnd()*2-1).toFixed(1)}`}
+ return d+`V${r}Q0 0 ${r} 0Z`}
+
+/* ── 单子 ── */
+function ticket(c,i,box){const {x,y,w,h,r}=box,hero=i===0,id=U('t');
+ const d=tornPath(w,h,7+i*13),hh=hero?64:Math.round(h*.24);
+ const head=`M0 0H${w}V${hh}H0Z`;
+ const paper=paint(d,'#fcf7ea',{w,h,blot:blot(w*.75,h*.8,w*.45,h*.25,'#f1e3c8',.55)+blot(w*.15,h*.5,w*.3,h*.2,'#eaf3e8',.7),ho:.22,wo:.38,line:c.st==='off'?'#a58c7a':C,dash:c.st==='off'});
+ let svg=`<svg width="${w}" height="${h+8}" aria-hidden="true">
+  <path d="${d}" transform="translate(${hero?4:3} ${hero?5:4})" fill="${INK}" opacity="${hero?.11:.09}"/>
+  ${paper}
+  <defs><clipPath id="h${id}"><path d="${d}"/></clipPath></defs>
+  <g clip-path="url(#h${id})">${paint(head,c.col[0],{w,h:hh,w2:1,blot:blot(w*.3,hh*.3,w*.35,hh*.6,c.col[1],.8)+blot(w*.85,hh*.8,w*.3,hh*.5,c.col[0],.6),ho:.5,lw:0,eo:.0})}
+  <path d="M0 ${hh}H${w}" stroke="${C}" stroke-width="1.1"/></g>`;
+ if(hero){ // 白巧克力裱的一排小珠（只在主角页眉下沿）
+  let pip='';const n=Math.floor((w-8)/9);for(let k=0;k<n;k++){const cx=6+k*((w-12)/(n-1)),cy=hh+(k%2?.6:-.4);
+   pip+=`<ellipse cx="${cx}" cy="${cy+1.6}" rx="5" ry="4" fill="${INK}" opacity=".12"/><ellipse cx="${cx}" cy="${cy}" rx="5" ry="4.3" fill="#fbf2df" stroke="${C}" stroke-width=".9"/><path d="M${cx-2.6} ${cy-1.2}q1.6-2 3.6-.9" fill="none" stroke="#fff" stroke-width="1" opacity=".8" stroke-linecap="round"/><path d="M${cx-3} ${cy+2.4}q3 1.6 6 0" fill="none" stroke="#d9c3a0" stroke-width="1"/>`}
+  svg+=pip;
+  svg+=`<path d="M14 ${h-64}H${w-14}" stroke="${C}" stroke-width="1.1" stroke-dasharray="2 4" stroke-linecap="round" opacity=".7"/><circle cx="0" cy="${h-64}" r="5" fill="#f4ecdc" stroke="${C}" stroke-width="1.1"/><circle cx="${w}" cy="${h-64}" r="5" fill="#f4ecdc" stroke="${C}" stroke-width="1.1"/>`}
+ svg+=`<path class="dog" d="M${w} ${h-22}L${w-18} ${h-6}L${w} ${h-6}Z" fill="#efe2c8" stroke="${C}" stroke-width="1" opacity="${hero?1:0}"/></svg>`;
+ let tx='';
+ if(hero){const fs=Math.min(34,(w-28)/5.7),parts=c.m.split('-'),a=parts[0]+'-',b=parts.slice(1).join('-');
+  tx=`<span class="z2-no" style="left:16px;top:18px">No.<b>1</b></span>
+  <span class="z2-mn1" style="left:16px;top:${hh+20}px">${a}</span><span class="z2-mn2" style="left:14px;top:${hh+40}px;font-size:${fs}px">${b}</span>
+  <span class="z2-chl" style="left:16px;top:${hh+86}px"><span>${c.ch}</span><b class="lat">${c.lat}<i>秒</i></b></span>
+  <span class="z2-caps" style="left:16px;top:${h-42}px">${CAP.map((k,j)=>`<img class="${c.cp[j]==='1'?'':'nx'}" src="${TOK}rs-${k[0]}.png" alt="">`).join('')}</span>`}
+ else{tx=`<span class="z2-no" style="right:12px;top:${Math.max(6,hh/2-14)}px">No.<b style="font-size:${i===1?24:20}px">${i+1}</b></span>
+  <span class="z2-sm" style="top:${hh+12}px;left:${i===1?34:30}px"><span class="m">${c.m}</span><span class="c">${c.ch}${c.lat?`<b>${c.lat}秒</b>`:''}</span></span>`}
+ const lab=`${i+1} 号 ${c.m}，${c.ch}${c.lat?`，上次 ${c.lat} 秒`:''}${c.st==='off'?'，停用':''}`;
+ const e=el(`<div class="z2-tk${hero?' hero':''}${i>=2?' bk':''}${c.st==='off'?' dim':''}" role="button" tabindex="0" aria-label="${lab}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;--r:${r}deg;--d:${[6.1,7.3,8.9,9.7][i]}s;--a:${hero?.35:.6}deg;z-index:${12-i}">${svg}<div class="tx">${tx}</div></div>`);
+ e._c=c;
+ if(!hero)e.onclick=()=>{const on=!e.classList.contains('peek');G.tk.forEach(t=>{t.classList.remove('peek');t.style.translate=''});if(!on)return;
+  e.classList.add('peek');e.style.translate=`${Math.min(0,G.W-8-(box.x+w))}px 6px`;clearTimeout(e._pt);e._pt=setTimeout(()=>{e.classList.remove('peek');e.style.translate=''},2600)};
+ return e}
+
+/* 主角角上的一撮：挤花 + 叶子 + 珍珠 + 糖针（都长在挤花上，不飘） */
+function cluster(x,y){const sp=(cx,cy,a,c)=>`<g transform="translate(${cx} ${cy}) rotate(${a})"><rect x="-1" y="-1" width="11" height="4.6" rx="2.3" fill="${INK}" opacity=".18"/><rect x="-2" y="-2.6" width="11" height="4.6" rx="2.3" fill="${c}" stroke="${C}" stroke-width=".8"/><path d="M0 -1.6h6" stroke="#fff" stroke-width=".8" opacity=".6" stroke-linecap="round"/></g>`;
+ return el(`<div class="z2-cl" style="left:${x}px;top:${y}px;width:72px;height:60px">
+ <svg width="72" height="60" style="left:0;top:0;overflow:visible" aria-hidden="true">
+  <ellipse cx="34" cy="35" rx="20" ry="9" fill="${INK}" opacity=".13"/>
+  <path d="M16 30c-3-6 3-11 8-9 1-6 9-8 13-3 5-4 12 0 11 6 6 1 7 9 1 11-3 4-9 4-12 2-4 3-11 3-14-1-5 0-9-3-7-6Z" fill="#fbf2df" stroke="${C}" stroke-width="1"/>
+  <path d="M16 30c-3-6 3-11 8-9 1-6 9-8 13-3 5-4 12 0 11 6 6 1 7 9 1 11-3 4-9 4-12 2-4 3-11 3-14-1-5 0-9-3-7-6Z" fill="url(#pH)" opacity=".35"/>
+  <path d="M21 25c3-3 7-3 9 0M33 20c3-2 7-1 8 2M24 33c4 2 9 2 13 0" fill="none" stroke="#d9c3a0" stroke-width="1" stroke-linecap="round"/>
+  <path d="M20 23q2-3 6-3" fill="none" stroke="#fff" stroke-width="1.2" opacity=".9" stroke-linecap="round"/>
+  ${sp(8,40,-28,'#e3a08f')}${sp(50,44,18,'#a9dcc7')}${sp(58,30,-62,'#f1d9a4')}${sp(14,48,12,'#a9dcc7')}
+ </svg>
+ <img src="${TOK}tg-leaf.png" alt="" style="left:30px;top:-12px;width:30px;rotate:22deg">
+ <img src="../mc/img/pearl.png" alt="" style="left:48px;top:30px;width:14px">
+ </div>`)}
+
+/* 店章：薄荷印泥，环字是这次的秒数 */
+function stamp(v){const id=U('sp');return `<svg viewBox="0 0 100 100" width="92" height="92" aria-hidden="true"><g fill="none" stroke="#2f6e58" stroke-width="3"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="38" stroke-width="1.2"/></g>
+ <path d="M30 47l12 12 26-26" fill="none" stroke="#2f6e58" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+ <text x="50" y="80" text-anchor="middle" font-family="BalooX" font-size="15" fill="#2f6e58">${v}s</text>
+ <g fill="#2f6e58">${[0,1,2,3,4,5,6,7].map(k=>`<circle cx="${50+41*Math.cos(k*Math.PI/4+.4)}" cy="${50+41*Math.sin(k*Math.PI/4+.4)}" r="1.4"/>`).join('')}</g></svg>`}
+
+/* 收据纸 */
+function slipHTML(s,i,top){const mk=s.st==='ok'?'ok':'fail';
+ return `<div class="z2-slip${top?' top':''}" style="top:${i*5}px;left:${[0,7,-5,9,-7,4][i%6]}px;--wx:${i*37}px;background-color:${['#fbf5e7','#f7efdf','#f4ead8','#f1e6d2','#eee2cd'][i%5]};transform:rotate(${[-2,5,-6,4,-3,6][i%6]}deg)"><i class="hole"></i><span class="t">${s.tm}${s.relay?'<span style="font:12px BalooX;color:var(--mint-dd);margin-left:8px">1→2</span>':''}</span><span class="c">${s.c}<b class="${s.st==='ok'?'':'bad'}">${s.v}秒</b></span><svg class="mk" viewBox="-9 -9 18 18">${MC.mark(mk)}</svg></div>`}
+
+let G={};
+function build(){S.innerHTML='';uid=0;document.querySelectorAll('body>.pnav,body>.navfade').forEach(x=>x.remove());
+ const W=Math.min(app.clientWidth,412),H=916;S.style.height=H+'px';G={W,H};
+ const WALL=572;
+ // L1
+ el(`<div class="z2-wall" style="height:${WALL}px"></div>`);
+ el(`<div class="z2-top" style="top:${WALL}px"></div>`);
+ el(`<div class="z2-wain" style="top:${WALL+18}px"></div>`);
+ // 页顶
+ S.appendChild(MC.head({title:'渠道',back:'回到设置'}));
+ el(`<img class="drizzle" src="../mc/img/drizzle.png" alt="">`);
+ // 小黑板（方案名）
+ const bw=Math.min(118,W*.29),bx=W-bw-14,by=30;
+ const bd=el(`<div class="z2-board" style="left:${bx}px;top:${by}px;width:${bw}px"><img src="sy2/board.webp" alt=""><span class="pl" style="top:${bw*.56}px;font-size:${Math.round(bw*.16)}px">日常聊天</span></div>`);
+ const ib=el(MC.info('方案说明'),bd);ib.style.cssText=`right:${-4}px;top:${bw*.78}px;position:absolute`;ib.setAttribute('aria-expanded','false');
+ ib.querySelector('circle').setAttribute('fill','#f6f1e2');
+ const tip=el(`<div class="z2-tip" role="tooltip" id="tip1" style="right:14px;top:${by+bw+6}px">方案 <b>日常聊天</b>：1 号先上，没回就轮到下一张。<br>拽铃铛的绳子试跑一次。</div>`);
+ ib.setAttribute('aria-describedby','tip1');
+ ib.onclick=e=>{e.stopPropagation();const on=!tip.classList.contains('on');tip.classList.toggle('on',on);ib.setAttribute('aria-expanded',on)};
+ document.addEventListener('click',()=>{tip.classList.remove('on');ib.setAttribute('aria-expanded','false')});
+ // 木轨
+ const RY=150;
+ el(`<div class="z2-railsh" style="top:${RY+12}px"></div>`);
+ el(`<div class="z2-brk" style="left:12px;top:${RY-8}px"></div>`);
+ el(`<div class="z2-brk" style="right:8px;top:${RY-8}px"></div>`);
+ const rail=el(`<div class="z2-rail" style="top:${RY}px"></div>`);
+ [[18,60],[110,90],[240,70],[330,50]].forEach(([l,w])=>el(`<i style="left:${l}px;width:${w}px;top:${l%2?5:8}px"></i>`,rail));
+ // 单子
+ G.RY=RY;layTickets(false);
+ // 取餐铃 + 绳
+ const bl=el(`<div class="z2-bell" style="left:${W-64}px;top:${RY+168}px"><img class="b" src="sy2/bell.webp" alt=""></div>`);
+ const cord=el(`<button class="z2-cord" aria-label="试跑方案" style="left:${W-64}px;top:${RY+168+146}px"><img src="sy2/cord.webp" alt=""><span class="tag">试跑</span></button>`);
+ G.bell=bl;G.cord=cord;
+ // 收据钉 + 纸
+ const sx=Math.max(14,W*.08),sbase=WALL+6,sh=128;
+ el(`<img class="z2-spike" src="sy2/spike.webp" alt="" style="left:${sx}px;top:${sbase-sh}px;height:${sh}px">`);
+ G.nx=sx+25.5;G.ny=sbase-sh;
+ const stk=el(`<button class="z2-stk" aria-label="最近调用 ${SLIPS.length} 条，点开看" aria-expanded="false" style="left:${G.nx-29}px;top:${sbase-80}px;width:160px;height:72px"></button>`);
+ G.stk=stk;drawSlips();
+ el(`<i class="z2-needle" style="left:${G.nx-2}px;top:${G.ny}px;height:${sbase-80+24-G.ny}px"></i>`);G.needle=S.lastChild;
+ stk.onclick=()=>{const on=stk.getAttribute('aria-expanded')!=='true';stk.setAttribute('aria-expanded',on);stk.style.zIndex=on?24:9;fan(on)};
+ // 抽屉：内膛 + 索引卡 + 抽屉面
+ const DY=704,dh=Math.round((W+8)*209/840);
+ el(`<div class="z2-dwin" style="top:${DY-14}px"></div>`);
+ const cw=Math.min(78,(W-112)/4),gap=Math.min(8,(W-104-cw*4)/3);
+ CH.forEach((c,i)=>{const sel=i===0,x=16+i*(cw+gap),id=U('k');
+  const tab=`M0 18Q0 12 6 12H${cw*.22}l4-10h${cw*.36}l4 10H${cw-6}Q${cw} 12 ${cw} 18V84H0Z`;
+  const svg=`<svg width="${cw}" height="84" aria-hidden="true"><path d="${tab}" transform="translate(2 3)" fill="${INK}" opacity=".12"/>${paint(tab,'#fbf5e7',{w:cw,h:84,ho:.25,wo:.7})}
+   <defs><clipPath id="${id}"><path d="${tab}"/></clipPath></defs><g clip-path="url(#${id})">${paint(`M0 0H${cw}V16H0Z`,c[3][0],{w:cw,h:16,ho:.5,lw:0,eo:0,blot:blot(cw*.3,6,cw*.4,8,c[3][1],.8)})}<path d="M0 16H${cw}" stroke="${C}" stroke-width="1"/></g>
+   <path d="${tab}" fill="none" stroke="${C}" stroke-width="1.3"/></svg>`;
+  const e=el(`<div class="z2-card" role="option" tabindex="0" aria-selected="${sel}" aria-label="${c[0]}，钥匙尾号 ${c[1]}" style="--w:${cw}px;left:${x}px;top:${DY-62}px">${svg}<span class="nm">${c[0]}</span><span class="ky">····${c[1]}</span>${c[2]==='fail'?`<svg style="position:absolute;right:4px;top:-1px;width:16px;height:16px" viewBox="-9 -9 18 18">${MC.mark('fail')}</svg>`:c[2]==='warn'?`<svg style="position:absolute;right:4px;top:-1px;width:16px;height:16px" viewBox="-9 -9 18 18"><circle r="6.5" fill="#e6bf7a" stroke="${INK}" stroke-width="1.2"/><path d="M0-3.2v3.4" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/><circle cy="3.2" r="1" fill="${INK}"/></svg>`:''}</div>`);
+  e.onclick=()=>{S.querySelectorAll('.z2-card').forEach(k=>k.setAttribute('aria-selected',k===e))}});
+ S.querySelector('.z2-card').parentNode;
+ el(`<div class="z2-a" role="listbox" aria-label="渠道" style="display:none"></div>`);
+ el(`<img class="z2-dfront" src="sy2/drawer.webp" alt="" style="left:-4px;top:${DY}px;width:${W+8}px">`);
+ // 撒粉罐从右下角探进来
+ el(`<img class="z2-shaker" src="sy2/shaker.webp" alt="" style="left:${W-84}px;top:${DY-58}px;width:96px;transform:scaleX(-1) rotate(-6deg)">`);
+ el(`<svg class="z2-a" style="left:${W-120}px;top:${DY-40}px;z-index:21;overflow:visible" width="60" height="40" aria-hidden="true">${[[50,6,1.6],[42,12,1.3],[47,18,1.1],[36,20,1.4],[40,28,1],[30,30,1.2],[33,37,.9]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#7a5040" opacity=".55"/>`).join('')}</svg>`);
+ MC.nav('设置',{dots:[]});
+ cord.onclick=()=>run();
+ dragCord(cord);
+ // 离屏暂停
+ if(G.io)G.io.disconnect();G.io=new IntersectionObserver(es=>es.forEach(en=>S.classList.toggle('off',!en.isIntersecting)),{threshold:0});G.io.observe(rail);
+}
+function layTickets(anim){S.querySelectorAll('.z2-tk,.z2-clip,.z2-pin,.z2-cl').forEach(e=>e.remove());
+ const W=G.W,RY=G.RY,hw=Math.max(196,W-176),hx=16;
+ const boxes=[{x:hx,y:RY+12,w:hw,h:244,r:0},{x:hx+hw-30,y:RY+12,w:142,h:172,r:3.5},{x:hx+hw+40,y:RY+12,w:118,h:142,r:8},{x:hx+hw+92,y:RY+12,w:104,h:120,r:13}];
+ G.tk=CAND.map((c,i)=>ticket(c,i,boxes[i]));G.boxes=boxes;
+ // 主角夹子（饰面弹簧夹咬住木轨和纸）
+ el(`<img class="z2-clip" src="sy2/clip.webp" alt="" style="left:${hx+hw/2-34}px;top:${RY-26}px;width:68px">`);
+ boxes.slice(1).forEach((b,i)=>{if(!CAND[i+1])return;el(`<i class="z2-pin" style="left:${b.x+b.w/2-11+(i?4:0)}px;top:${RY+4}px;z-index:${11-i};rotate:${b.r*.4}deg"></i>`)});
+ G.cl=cluster(hx+hw-50,RY+2);
+ const st=el(`<div class="z2-stamp" style="left:${hw-108}px;top:${244-112}px;rotate:-14deg"></div>`,G.tk[0]);G.stamp=st;
+}
+function drawSlips(){const s=G.stk;s.innerHTML=SLIPS.slice(0,5).map((x,i)=>slipHTML(x,i,i===0)).reverse().join('');s.setAttribute('aria-label',`最近调用 ${SLIPS.length} 条，最上面 ${SLIPS[0].tm} ${SLIPS[0].c} ${SLIPS[0].v} 秒，点开看`)}
+function fan(on){const sl=[...G.stk.querySelectorAll('.z2-slip')].reverse();sl.forEach((e,i)=>{e.style.transform=on?`translate(${i*2}px,${-i*2}px) rotate(${-i*17}deg)`:`rotate(${[-2,5,-6,4,-3,6][i%6]}deg)`})}
+
+/* ── 动：阻尼摆（手算弹簧关键帧，不跑物理循环） ── */
+const damp=(amp,n,dec)=>Array.from({length:n},(_,k)=>amp*Math.pow(dec,k)*(k%2?-1:1)).concat([0]);
+function swing(e,amp,dur,origin){if(RM)return;const a=damp(amp,6,.55);return e.animate(a.map(v=>({transform:`rotate(${v}deg)`})),{duration:K*dur,easing:'ease-in-out'})}
+const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms*K));
+let busy=0,runs=0;
+async function pull(){const c=G.cord;if(!RM){c.animate([{transform:'translateY(0)'},{transform:'translateY(18px)'},{transform:'translateY(-4px)'},{transform:'translateY(2px)'},{transform:'translateY(0)'}],{duration:K*620,easing:'cubic-bezier(.23,1,.32,1)'})}
+ swing(G.bell.querySelector('.b'),9,1100)}
+async function run(kind){if(busy)return;busy=1;runs++;kind=kind||(runs===2||new URLSearchParams(location.search).get('demo')==='fallback'&&runs===1?'fallback':'ok');
+ G.stamp.classList.remove('on');await pull();await wait(520);
+ if(kind==='fallback'&&CAND.filter(c=>c.st!=='off').length>1)await fallback();else await success();
+ busy=0}
+async function success(){const c=CAND[0],t=G.tk[0];G.stamp.innerHTML=stamp(c.run);
+ if(!RM){G.stamp.animate([{opacity:0,transform:'scale(1.35)'},{opacity:.95,transform:'scale(.97)',offset:.7},{opacity:.9,transform:'scale(1)'}],{duration:K*240,easing:'cubic-bezier(.23,1,.32,1)'});t.animate([{transform:'translateY(0)'},{transform:'translateY(3px)'},{transform:'translateY(0)'}],{duration:K*260,delay:K*150})}
+ G.stamp.classList.add('on');
+ const lt=t.querySelector('.lat');if(lt){lt.innerHTML=`${c.run}<i>秒</i>`;c.lat=c.run}
+ addSlip({tm:MC.now(),c:c.ch,v:c.run,st:'ok'});say(`1 号回好了，${c.run} 秒`)}
+async function addSlip(s){SLIPS.unshift(s);drawSlips();G.stk.setAttribute('aria-expanded','false');G.stk.style.zIndex=9;
+ const top=G.stk.lastElementChild;if(!RM)top.animate([{transform:'translateY(-70px) rotate(-2deg)',opacity:.2},{transform:'translateY(4px) rotate(-2deg)',opacity:1,offset:.8},{transform:'translateY(0) rotate(-2deg)'}],{duration:K*380,easing:'cubic-bezier(.23,1,.32,1)'})}
+async function fallback(){const t=G.tk[0],c=CAND[0];
+ // 1 抖一下
+ if(!RM)await t.animate([0,-3,3,-3,2,0].map(v=>({transform:`translateX(${v}px) rotate(${v*.4}deg)`})),{duration:K*380}).finished;
+ // 2 卷角
+ const dog=t.querySelector('.dog');if(!RM){dog.animate([{transform:'scale(1)'},{transform:'scale(2.2)'}],{duration:K*240,fill:'forwards',easing:'cubic-bezier(.23,1,.32,1)'});dog.style.transformOrigin=`${G.boxes[0].w}px ${G.boxes[0].h-6}px`;dog.style.transformBox='view-box'}
+ await wait(240);
+ // 3 从夹子里滑下来，落到收据钉上
+ const b=G.boxes[0],tx=G.nx-29-b.x,ty=(G.stk.offsetTop)-b.y,sc=156/b.w;
+ G.cl.style.visibility='hidden';
+ if(!RM)await t.animate([{transform:'none',opacity:1},{transform:`translate(${tx*.3}px,${ty*.45}px) rotate(-9deg) scale(${(1+sc)/2})`,opacity:1,offset:.55},{transform:`translate(${tx}px,${ty}px) rotate(-3deg) scale(${sc},${48/b.h})`,opacity:.4}],{duration:K*640,easing:'cubic-bezier(.45,.05,.55,.95)',fill:'forwards'}).finished;
+ addSlip({tm:MC.now(),c:c.ch,v:'30',st:'fail'});
+ // 4 2 号荡进主位
+ const old=G.tk.slice(1).map(e=>e.getBoundingClientRect());
+ CAND.push(CAND.shift());CAND[CAND.length-1]={...c,st:'off',lat:null,col:['#d8cfc4','#ebe4da']};
+ // 掉下来的那张排到最后、停用；剩下的往前挪
+ const live=CAND.filter(x=>x.st!=='off'),dead=CAND.filter(x=>x.st==='off');CAND=live.concat(dead).slice(0,4);
+ layTickets(true);
+ G.tk.forEach((e,i)=>{const o=old[i];if(!o||RM)return;const n=e.getBoundingClientRect();
+  const dx=o.left-n.left,dy=o.top-n.top,s=o.width/n.width;
+  const sw=damp(i===0?10:5,5,.5);
+  e.animate([{transform:`translate(${dx}px,${dy}px) scale(${s})`},...sw.map((v,k)=>({transform:`translate(${dx*Math.pow(.25,k+1)}px,${dy*Math.pow(.25,k+1)}px) scale(${1+(s-1)*Math.pow(.25,k+1)}) rotate(${v}deg)`}))],{duration:K*(i===0?1300:900),easing:'ease-out'})});
+ if(!RM)G.cl.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:K*260,delay:K*900,fill:'backwards'});
+ await wait(900);await success();say(`1 号没回，${CAND[0].ch}接上了`)}
+function say(t){document.getElementById('live').textContent=t}
+/* 拽绳子：往下拽超过 18px 松手就算拽响 */
+function dragCord(c){let y0=null,dy=0;c.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;c.setPointerCapture(e.pointerId)});
+ c.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,Math.min(40,e.clientY-y0));c.style.translate=`0 ${dy}px`});
+ const up=()=>{if(y0==null)return;y0=null;c.style.translate='';if(dy>18){c._skip=1;run()}};
+ c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+ c.addEventListener('click',e=>{if(c._skip){c._skip=0;e.stopImmediatePropagation()}},true)}
+window.SY2={run,fan:o=>{G.stk.setAttribute('aria-expanded',o);G.stk.style.zIndex=o?24:9;fan(o)}};
+let rt,lw=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.min(app.clientWidth,412)!==lw){lw=Math.min(app.clientWidth,412);build()}},200)});
+document.fonts.ready.then(()=>{lw=Math.min(app.clientWidth,412);build()});
+})();
+</script></body></html>
