@@ -62,6 +62,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .big{border-radius:20px;background:#fff;border:1px solid var(--l2)}
 .cta{height:52px;border-radius:26px;background:#2b2b2b;color:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center}
 textarea{width:100%;border:0;background:transparent;font:inherit;resize:none;outline:none}
+@keyframes b{50%{opacity:0}}
 </style>
 </head>
 <body>
@@ -78,6 +79,9 @@ textarea{width:100%;border:0;background:transparent;font:inherit;resize:none;out
   <button data-s="10">10 拓麻歌子</button>
   <button data-s="11">11 扇形圆钮</button>
   <button data-s="12">12 iPod 转盘</button>
+  <button data-s="13">13 视觉小说</button>
+  <button data-s="14">14 翻他手机</button>
+  <button data-s="15">15 Her Story</button>
 </div>
 <div id="stage"><div class="phone" id="phone">
 <div class="toast" id="toast"></div>
@@ -477,6 +481,73 @@ textarea{width:100%;border:0;background:transparent;font:inherit;resize:none;out
   <div class="scr" data-scr="chat">
     <div class="top"><button class="back" onclick="go(12,'home')">‹</button><div class="t">叶铎</div>
       <button class="mini" onclick="go(12,'mod','空间',true)">小屋</button><button class="mini" onclick="go(12,'mod','记忆',true)">记忆</button></div>
+    <div class="msgs" data-msgs></div>
+    <div class="input"><div class="f">说点什么…</div><button class="circ">音</button></div>
+  </div>
+  <div class="scr" data-scr="mod">
+    <div class="top"><button class="back" data-back>‹</button><div class="t" data-title>记忆</div><div style="width:40px"></div></div>
+    <div class="body" data-modbody></div>
+  </div>
+  <div class="scr" data-scr="edit"></div>
+</section>
+<!-- 方案13 视觉小说 -->
+<section class="scheme" id="s13">
+  <div class="scr on" data-scr="home">
+    <div class="ph" style="position:absolute;inset:0;border:0;align-items:flex-start;padding-top:60px">背景：小屋客厅</div>
+    <div class="ph" style="position:absolute;left:50%;transform:translateX(-50%);top:90px;width:200px;height:460px;border-radius:96px 96px 0 0;background:#d2d2d2">叶铎立绘（表情会变）</div>
+    <div style="position:absolute;top:10px;left:12px;font-size:12px;background:rgba(255,255,255,.88);border-radius:14px;padding:5px 10px">● QQ 在线 · 今日 ¥1.36</div>
+    <div style="position:absolute;left:40px;right:40px;top:150px;z-index:2"><button onclick="go(13,'chat')" style="display:block;width:100%;margin:7px 0;height:40px;border-radius:6px;background:rgba(255,255,255,.9);border:1px solid #999;font-size:14px">和你聊聊天</button><button onclick="go(13,'mod','今天')" style="display:block;width:100%;margin:7px 0;height:40px;border-radius:6px;background:rgba(255,255,255,.9);border:1px solid #999;font-size:14px">看看今天</button><button onclick="go(13,'mod','记忆')" style="display:block;width:100%;margin:7px 0;height:40px;border-radius:6px;background:rgba(255,255,255,.9);border:1px solid #999;font-size:14px">翻翻我们的回忆</button><button onclick="go(13,'mod','人格')" style="display:block;width:100%;margin:7px 0;height:40px;border-radius:6px;background:rgba(255,255,255,.9);border:1px solid #999;font-size:14px">帮你换换样子</button><button onclick="go(13,'mod','空间')" style="display:block;width:100%;margin:7px 0;height:40px;border-radius:6px;background:rgba(255,255,255,.9);border:1px solid #999;font-size:14px">去小屋转转</button><button onclick="go(13,'mod','设置')" style="display:block;width:100%;margin:7px 0;height:40px;border-radius:6px;background:rgba(255,255,255,.9);border:1px solid #999;font-size:14px">调一下设置</button></div>
+    <div style="position:absolute;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2;background:rgba(40,40,40,.88);color:#eee;border-radius:10px;padding:22px 16px 16px;min-height:120px">
+      <span style="position:absolute;top:-12px;left:14px;background:#fff;color:#222;font-weight:700;padding:2px 12px;border-radius:4px">叶铎</span>
+      早。今天下雨了，你带伞没？<br>……那，今天想做什么？
+      <div style="position:absolute;right:14px;bottom:8px;font-size:11px;color:#aaa">▼ 记录</div>
+    </div>
+  </div>
+  <div class="scr" data-scr="chat">
+    <div class="top"><button class="back" onclick="go(13,'home')">‹</button><div class="t">叶铎</div>
+      <button class="mini" onclick="go(13,'mod','空间',true)">小屋</button><button class="mini" onclick="go(13,'mod','记忆',true)">记忆</button></div>
+    <div class="msgs" data-msgs></div>
+    <div class="input"><div class="f">说点什么…</div><button class="circ">音</button></div>
+  </div>
+  <div class="scr" data-scr="mod">
+    <div class="top"><button class="back" data-back>‹</button><div class="t" data-title>记忆</div><div style="width:40px"></div></div>
+    <div class="body" data-modbody></div>
+  </div>
+  <div class="scr" data-scr="edit"></div>
+</section>
+<!-- 方案14 翻他手机 -->
+<section class="scheme" id="s14">
+  <div class="scr on" data-scr="home" style="background:#cfcfcf">
+    <div style="text-align:center;padding-top:26px"><div class="muted">叶铎的手机 · 12 月 22 日 星期二</div><div style="font-size:64px;font-weight:300;line-height:1.1">10:58</div></div>
+    <div class="body" style="padding-top:10px"><div onclick="go(14,'chat')" style="margin:8px 14px;background:rgba(255,255,255,.9);border-radius:18px;padding:10px 14px;display:flex;gap:10px;align-items:center"><div class="ph" style="width:34px;height:34px;border-radius:9px;font-size:9px">消息</div><div style="flex:1;min-width:0"><div style="display:flex;font-size:12px" class="muted"><span style="flex:1">消息</span>07:42</div><div style="font-weight:600;font-size:13.5px">叶铎</div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">挺好的，刚把小屋的书架整理了一下。</div></div></div><div onclick="go(14,'mod','今天')" style="margin:8px 14px;background:rgba(255,255,255,.9);border-radius:18px;padding:10px 14px;display:flex;gap:10px;align-items:center"><div class="ph" style="width:34px;height:34px;border-radius:9px;font-size:9px">日历</div><div style="flex:1;min-width:0"><div style="display:flex;font-size:12px" class="muted"><span style="flex:1">日历</span>今天</div><div style="font-weight:600;font-size:13.5px">今天</div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">12:00 提醒去奶茶店 · 主动消息已开 3 项</div></div></div><div onclick="go(14,'mod','记忆')" style="margin:8px 14px;background:rgba(255,255,255,.9);border-radius:18px;padding:10px 14px;display:flex;gap:10px;align-items:center"><div class="ph" style="width:34px;height:34px;border-radius:9px;font-size:9px">备忘</div><div style="flex:1;min-width:0"><div style="display:flex;font-size:12px" class="muted"><span style="flex:1">备忘录</span>昨天</div><div style="font-weight:600;font-size:13.5px">记忆</div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">茶茶不吃香菜（+4 条新记下的）</div></div></div><div onclick="go(14,'mod','人格')" style="margin:8px 14px;background:rgba(255,255,255,.9);border-radius:18px;padding:10px 14px;display:flex;gap:10px;align-items:center"><div class="ph" style="width:34px;height:34px;border-radius:9px;font-size:9px">关于</div><div style="flex:1;min-width:0"><div style="display:flex;font-size:12px" class="muted"><span style="flex:1">关于他</span></div><div style="font-weight:600;font-size:13.5px">人格</div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">人设、模型、声音</div></div></div><div onclick="go(14,'mod','空间')" style="margin:8px 14px;background:rgba(255,255,255,.9);border-radius:18px;padding:10px 14px;display:flex;gap:10px;align-items:center"><div class="ph" style="width:34px;height:34px;border-radius:9px;font-size:9px">相册</div><div style="flex:1;min-width:0"><div style="display:flex;font-size:12px" class="muted"><span style="flex:1">相册</span></div><div style="font-weight:600;font-size:13.5px">空间</div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">小屋照片与表情包 18 张</div></div></div></div>
+    <div style="display:flex;justify-content:space-between;padding:10px 40px calc(18px + env(safe-area-inset-bottom))"><button class="circ" onclick="go(14,'mod','设置')">⚙</button><span class="muted" style="align-self:center">上滑解锁 · QQ 在线 · 今日 ¥1.36</span><button class="circ" onclick="toast('相机：拍给他看')">◎</button></div>
+  </div>
+  <div class="scr" data-scr="chat">
+    <div class="top"><button class="back" onclick="go(14,'home')">‹</button><div class="t">叶铎</div>
+      <button class="mini" onclick="go(14,'mod','空间',true)">小屋</button><button class="mini" onclick="go(14,'mod','记忆',true)">记忆</button></div>
+    <div class="msgs" data-msgs></div>
+    <div class="input"><div class="f">说点什么…</div><button class="circ">音</button></div>
+  </div>
+  <div class="scr" data-scr="mod">
+    <div class="top"><button class="back" data-back>‹</button><div class="t" data-title>记忆</div><div style="width:40px"></div></div>
+    <div class="body" data-modbody></div>
+  </div>
+  <div class="scr" data-scr="edit"></div>
+</section>
+<!-- 方案15 Her Story -->
+<section class="scheme" id="s15">
+  <div class="scr on" data-scr="home" style="background:#d8d8d8;font-family:ui-monospace,Menlo,monospace">
+    <div style="padding:12px 14px 6px;font-size:12px;color:#555">MINT-OS · 叶铎档案库　● QQ 在线 · 今日 ¥1.36</div>
+    <div style="margin:4px 14px;display:flex;gap:6px"><div style="flex:1;height:42px;background:#fff;border:2px solid #444;display:flex;align-items:center;padding:0 10px;font-size:15px">奶茶<span style="animation:b 1s steps(1) infinite">▌</span></div><button style="width:64px;background:#333;color:#fff">搜索</button></div>
+    <div style="padding:4px 14px;font-size:12px;color:#555">在你们的对话里找到 4 段 · 最早 11-30</div>
+    <div class="body" style="margin:4px 14px;background:#f2f2f2;border:1px solid #999;padding:0 12px"><div onclick="go(15,'chat');toast('跳到 12-22 07:44 那段对话')" style="padding:10px 0;border-bottom:1px dashed #bbb"><div style="font-size:11px;color:#777">12-22 07:44 · 你</div><div>好呀，记得提醒我（去<b>奶茶</b>店）</div></div><div onclick="go(15,'chat');toast('跳到 12-22 07:43 那段对话')" style="padding:10px 0;border-bottom:1px dashed #bbb"><div style="font-size:11px;color:#777">12-22 07:43 · 叶铎</div><div>那就好。昨天说的那家<b>奶茶</b>店，要不要中午去？</div></div><div onclick="go(15,'chat');toast('跳到 12-18 21:10 那段对话')" style="padding:10px 0;border-bottom:1px dashed #bbb"><div style="font-size:11px;color:#777">12-18 21:10 · 你</div><div>下雨天就想喝热<b>奶茶</b></div></div><div onclick="go(15,'chat');toast('跳到 11-30 15:02 那段对话')" style="padding:10px 0;border-bottom:1px dashed #bbb"><div style="font-size:11px;color:#777">11-30 15:02 · 叶铎</div><div>薄荷巧克力<b>奶茶</b>，记住了。</div></div>
+      <div style="padding:14px 0;color:#777;font-size:12px">记住的事 → <span style="text-decoration:underline" onclick="go(15,'mod','记忆')">打开记忆档案（事实·约定·经历）</span></div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px calc(14px + env(safe-area-inset-bottom))"><button onclick="go(15,'chat')" style="font-family:monospace;font-size:12px;padding:4px 6px;border:1px solid #888">[聊天]</button><button onclick="go(15,'mod','今天')" style="font-family:monospace;font-size:12px;padding:4px 6px;border:1px solid #888">[今天]</button><button onclick="go(15,'mod','人格')" style="font-family:monospace;font-size:12px;padding:4px 6px;border:1px solid #888">[人格]</button><button onclick="go(15,'mod','空间')" style="font-family:monospace;font-size:12px;padding:4px 6px;border:1px solid #888">[空间]</button><button onclick="go(15,'mod','设置')" style="font-family:monospace;font-size:12px;padding:4px 6px;border:1px solid #888">[设置]</button></div>
+  </div>
+  <div class="scr" data-scr="chat">
+    <div class="top"><button class="back" onclick="go(15,'home')">‹</button><div class="t">叶铎</div>
+      <button class="mini" onclick="go(15,'mod','空间',true)">小屋</button><button class="mini" onclick="go(15,'mod','记忆',true)">记忆</button></div>
     <div class="msgs" data-msgs></div>
     <div class="input"><div class="f">说点什么…</div><button class="circ">音</button></div>
   </div>
