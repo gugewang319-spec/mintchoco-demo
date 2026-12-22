@@ -10,7 +10,7 @@
 html,body{height:100%;background:#d9d9d9;font:14px/1.45 -apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;color:var(--ink)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #sw{position:fixed;top:0;left:0;right:0;height:44px;z-index:50;display:flex;gap:6px;align-items:center;justify-content:center;background:#1f1f1f;padding:0 8px}
-#sw button{flex:1;max-width:124px;height:30px;border-radius:15px;color:#bbb;font-size:12.5px;border:1px solid #444}
+#sw button{flex:1;max-width:100px;height:30px;border-radius:15px;color:#bbb;font-size:12px;white-space:nowrap;padding:0 2px;border:1px solid #444}
 #sw button.on{background:#fff;color:#111;border-color:#fff;font-weight:600}
 #stage{position:fixed;top:44px;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center}
 .phone{position:relative;width:100%;height:100%;background:var(--bg);overflow:hidden}
@@ -66,9 +66,10 @@ textarea{width:100%;border:0;background:transparent;font:inherit;resize:none;out
 </head>
 <body>
 <div id="sw">
-  <button data-s="1" class="on">方案1 游戏大厅</button>
-  <button data-s="2">方案2 对话优先</button>
-  <button data-s="3">方案3 轻底栏</button>
+  <button data-s="1" class="on">1 游戏大厅</button>
+  <button data-s="2">2 对话优先</button>
+  <button data-s="3">3 轻底栏</button>
+  <button data-s="4">4 极简通透</button>
 </div>
 <div id="stage"><div class="phone" id="phone">
 <div class="toast" id="toast"></div>
@@ -183,6 +184,79 @@ textarea{width:100%;border:0;background:transparent;font:inherit;resize:none;out
   <div style="position:absolute;right:10px;top:10px;z-index:30;display:none" id="t45"></div>
 </section>
 
+
+<!-- ================= 方案4 iMessage/TG 极简通透 ================= -->
+<section class="scheme" id="s4">
+  <div class="scr on" data-scr="home">
+    <div class="top" style="justify-content:flex-end"><button class="circ" onclick="go(4,'mod','设置')">⚙</button></div>
+    <div class="body">
+      <div style="padding:4px 22px 0" class="h1">消息</div>
+      <div style="display:flex;gap:22px;padding:22px 22px 10px;justify-content:center">
+        <div style="text-align:center;width:160px" onclick="go(4,'chat')">
+          <div class="ph" style="width:96px;height:96px;border-radius:50%;margin:0 auto">叶铎头像</div>
+          <div class="h2" style="margin-top:8px">叶铎</div>
+          <div class="muted" style="font-size:11.5px">● QQ 在线 · 今日 ¥1.36</div>
+        </div>
+        <div style="text-align:center;width:96px;opacity:.55" onclick="toast('以后的角色')">
+          <div class="ph" style="width:76px;height:76px;border-radius:50%;margin:10px auto 0">＋</div>
+          <div class="muted" style="margin-top:8px">新角色</div>
+        </div>
+      </div>
+      <div class="line" style="margin:14px 22px 4px"></div>
+      <div class="row" onclick="go(4,'chat')"><div class="ph" style="width:44px;height:44px;border-radius:50%;font-size:9px">头像</div><div class="tx"><div style="display:flex"><b style="flex:1">叶铎</b><span class="muted">07:42</span></div><div class="muted">挺好的，刚把小屋的书架整理了一下。</div></div></div>
+      <div class="row" style="padding-top:2px"><div style="width:44px"></div><div class="tx muted" style="font-size:12px">主动消息已开 3 项 · 约定：12:00 提醒去奶茶店</div></div>
+    </div>
+  </div>
+  <div class="scr" data-scr="chat" style="background:#ececec">
+    <div class="msgs" data-msgs style="padding-top:84px;padding-bottom:84px"></div>
+    <div style="position:absolute;left:0;right:0;top:0;height:76px;background:rgba(244,244,244,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;padding:0 12px;gap:8px;z-index:3">
+      <button class="circ" onclick="go(4,'home')">‹</button>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center" onclick="go(4,'prof')">
+        <div class="ph" style="width:40px;height:40px;border-radius:50%;font-size:9px">头像</div>
+        <div style="font-size:12px;margin-top:2px">叶铎 ›</div>
+      </div>
+      <button class="circ" onclick="toast('语音')">音</button>
+    </div>
+    <div id="plus4" style="position:absolute;left:12px;right:12px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:4;background:rgba(255,255,255,.95);border:1px solid var(--l2);border-radius:18px;padding:6px 0;display:none">
+      <div class="row" onclick="toast('选图')"><span class="tx">发图片</span></div>
+      <div class="row" onclick="toast('表情包')"><span class="tx">表情包</span></div>
+      <div class="row" onclick="go(4,'mod','空间',true)"><span class="tx">进小屋看看</span><span class="ar">›</span></div>
+      <div class="row" onclick="go(4,'mod','记忆',true)"><span class="tx">翻记忆糖罐</span><span class="ar">›</span></div>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(244,244,244,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;gap:8px;align-items:center;z-index:3">
+      <button class="circ" onclick="var e=document.getElementById('plus4');e.style.display=e.style.display=='block'?'none':'block'">＋</button>
+      <div class="input" style="flex:1;padding:0;border:0;background:none"><div class="f">说点什么…</div></div>
+    </div>
+  </div>
+  <div class="scr" data-scr="prof">
+    <div class="top"><button class="back" onclick="go(4,'chat')">‹</button><div class="t"></div><div style="width:40px"></div></div>
+    <div class="body">
+      <div style="text-align:center;padding:4px 0 14px"><div class="ph" style="width:88px;height:88px;border-radius:50%;margin:0 auto">头像</div><div class="h1" style="margin-top:8px">叶铎</div><div class="muted">● QQ 在线 · 今日 ¥1.36</div></div>
+      <div style="display:flex;justify-content:center;gap:26px;padding-bottom:12px">
+        <div style="text-align:center" onclick="go(4,'chat')"><div class="circ" style="margin:0 auto">聊</div><div class="tag">聊天</div></div>
+        <div style="text-align:center" onclick="toast('试听')"><div class="circ" style="margin:0 auto">听</div><div class="tag">试听声音</div></div>
+        <div style="text-align:center" onclick="toast('暂停主动消息')"><div class="circ" style="margin:0 auto">停</div><div class="tag">暂停主动</div></div>
+      </div>
+      <div class="sec">人设</div>
+      <div class="row" onclick="openEdit(4,'人设与称呼','prof')"><span class="tx">人设与称呼<div class="muted">长文 · 进全屏编辑</div></span><span class="ar">›</span></div>
+      <div class="sec">模型与声音</div>
+      <div class="row"><span class="tx">聊天模型</span><span class="pill">方案 A ▾</span></div>
+      <div class="row"><span class="tx">QQ 私聊语音</span><span class="pill">按需发语音 ▾</span></div>
+      <div class="sec">主动消息与约定</div>
+      <div class="row"><span class="tx">随机检查 · 已开 3 项</span><span class="ar">›</span></div>
+      <div class="row"><span class="tx">12:00 提醒去奶茶店</span></div>
+      <div class="sec">记忆与媒体</div>
+      <div class="row" onclick="go(4,'mod','记忆',false,'prof')"><span class="tx">记忆 <span class="muted">事实·约定·经历</span></span><span class="ar">›</span></div>
+      <div class="row" onclick="go(4,'mod','空间',false,'prof')"><span class="tx">小屋与表情包</span><span class="ar">›</span></div>
+      <div style="height:24px"></div>
+    </div>
+  </div>
+  <div class="scr" data-scr="mod">
+    <div class="top"><button class="back" data-back>‹</button><div class="t" data-title>设置</div><div style="width:40px"></div></div>
+    <div class="body" data-modbody></div>
+  </div>
+  <div class="scr" data-scr="edit"></div>
+</section>
 </div></div>
 
 <script>
@@ -234,24 +308,24 @@ function modHTML(name,sid){
  return '';
 }
 function scr(sid,name){const root=$('#s'+sid);$$('.scr',root).forEach(x=>x.classList.toggle('on',x.dataset.scr==name));return $(`.scr[data-scr="${name}"]`,root)}
-function go(sid,name,mod,fromChat){
- if(sid==2)drawer(2,false);
+function go(sid,name,mod,fromChat,backTo){
+ if(sid==2)drawer(2,false);if(sid==4){const e=document.getElementById('plus4');if(e)e.style.display='none'}
  const el=scr(sid,name);
  if(name=='mod'){
   $('[data-title]',el).textContent=mod;$('[data-modbody]',el).innerHTML=modHTML(mod,sid);
-  const back=sid==1?(fromChat?'chat':'home'):sid==2?'chat':(fromChat?'chat':'home');
+  const back=backTo||(sid==1?(fromChat?'chat':'home'):sid==2?'chat':(fromChat?'chat':'home'));
   $('[data-back]',el).onclick=()=>{go(sid,back);if(fromChat)toast('回到聊天，草稿还在')};
  }
 }
 function drawer(sid,o){$('#s'+sid+' .scr[data-scr="chat"]').classList.toggle('dopen',o)}
-function openEdit(sid,title){
+function openEdit(sid,title,backScr){
  const el=scr(sid,'edit');const prev=$('#s'+sid+' .scr[data-scr="mod"] [data-title]').textContent;
  el.innerHTML=`<div class="top"><button class="back" id="eb${sid}">‹</button><div class="t">${title}</div><button class="mini" style="background:#2b2b2b;color:#fff;border-color:#2b2b2b" id="es${sid}">保存</button></div>
  <div class="muted" style="padding:0 18px 8px">${title=='人设与称呼'?'只改当前角色':'所有角色共用'}</div>
  <div class="body" style="padding:0 18px"><textarea rows="18">${title}的长文写在这里。全屏编辑，键盘弹起也能看到光标和保存键。</textarea></div>`;
  let dirty=false;$('textarea',el).oninput=()=>dirty=true;
- $('#eb'+sid).onclick=()=>{if(dirty&&!confirm('改动还没保存，放弃吗？'))return;go(sid,'mod',prev)};
- $('#es'+sid).onclick=()=>{toast('已保存');dirty=false;go(sid,'mod',prev)};
+ $('#eb'+sid).onclick=()=>{if(dirty&&!confirm('改动还没保存，放弃吗？'))return;backScr?go(sid,backScr):go(sid,'mod',prev)};
+ $('#es'+sid).onclick=()=>{toast('已保存');dirty=false;backScr?go(sid,backScr):go(sid,'mod',prev)};
 }
 /* 方案3 底栏 */
 function bar3(){
@@ -286,7 +360,7 @@ function set45(n){tabs3=n;if(n==4&&cur3=='设置')cur3='今天';tab3(cur3);$$('#
 })();
 tab3('今天');
 // URL 直达：#s2 / #s3-chat / #s1-mod-记忆
-function route(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const[a,b,c]=h.split('-');const n=+a.slice(1);if(!n)return;sch(n,true);if(b){if(b=='tab')tab3(c);else if(b=='drawer')drawer(n,true);else go(n,b,c)}}
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const[a,b,c]=h.split('-');const n=+a.slice(1);if(!n)return;sch(n,true);if(b){if(b=='tab')tab3(c);else if(b=='drawer')drawer(n,true);else if(b=='plus'){go(n,'chat');document.getElementById('plus4').style.display='block'}else go(n,b,c)}}
 route();
 </script>
 </body>
