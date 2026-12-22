@@ -62,6 +62,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .big{border-radius:20px;background:#fff;border:1px solid var(--l2)}
 .cta{height:52px;border-radius:26px;background:#2b2b2b;color:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center}
 textarea{width:100%;border:0;background:transparent;font:inherit;resize:none;outline:none}
+
+#s16 .rib16{position:absolute;right:0;top:0;width:280px;height:280px;transform-origin:100% 0;transform:rotate(0deg);transition:transform .5s cubic-bezier(.2,1.3,.5,1);clip-path:polygon(100% 0,0 0,0 26.8%);background:#f6f6f6;border-top:1px solid #999;opacity:0}
+#s16 .rib16:nth-child(odd){background:#ececec}
+#s16 .rib16 span{position:absolute;left:58px;top:12px;font-size:14px;font-weight:600;transform:rotate(7deg)}
+#s16 .rib16.on{background:#cfcfcf}
+#s16.open16 .rib16{opacity:1}
+#cat16{position:absolute;right:0;top:0;width:280px;height:0;transform-origin:100% 0;transition:transform .55s cubic-bezier(.3,1.2,.5,1);opacity:0;pointer-events:none}
+#cat16 b{position:absolute;left:-18px;top:-18px;width:36px;height:36px;border-radius:50% 50% 40% 40%;background:#2b2b2b;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+#trail16{position:absolute;right:0;top:0;width:330px;height:330px;transform-origin:100% 0;clip-path:polygon(100% 0,0 0,0 26.8%);background:linear-gradient(90deg,rgba(120,120,120,.55),rgba(120,120,120,0) 35%);transition:transform .55s cubic-bezier(.3,1.2,.5,1) .06s;opacity:0;pointer-events:none;filter:blur(2px)}
+#s16.open16 #cat16,#s16.open16 #trail16{opacity:1}
 @keyframes b{50%{opacity:0}}
 </style>
 </head>
@@ -82,6 +92,7 @@ textarea{width:100%;border:0;background:transparent;font:inherit;resize:none;out
   <button data-s="13">13 视觉小说</button>
   <button data-s="14">14 翻他手机</button>
   <button data-s="15">15 Her Story</button>
+  <button data-s="16">16 猫与折扇</button>
 </div>
 <div id="stage"><div class="phone" id="phone">
 <div class="toast" id="toast"></div>
@@ -556,6 +567,31 @@ textarea{width:100%;border:0;background:transparent;font:inherit;resize:none;out
     <div class="body" data-modbody></div>
   </div>
   <div class="scr" data-scr="edit"></div>
+</section>
+<!-- 方案16 猫与折扇 -->
+<section class="scheme" id="s16">
+  <div class="scr on" data-scr="home" style="overflow:hidden">
+    <div class="ph" style="position:absolute;inset:0;border:0;align-items:flex-start;padding-top:70px">当前页面（任意模块都行）</div>
+    <div style="position:absolute;top:12px;left:12px;font-size:12px;background:rgba(255,255,255,.88);border-radius:14px;padding:5px 10px">● QQ 在线 · 今日 ¥1.36</div>
+    <button id="bm16" onclick="fan16()" style="position:absolute;right:0;top:26%;width:34px;height:96px;background:#2b2b2b;color:#fff;border-radius:10px 0 0 10px;font-size:12px;writing-mode:vertical-rl;z-index:6">书签 · 导航</button>
+    <div id="mask16" onclick="fan16(false)" style="position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.3s;z-index:4"></div>
+    <div id="fan16" style="position:absolute;right:0;top:calc(26% + 48px);width:0;height:0;z-index:5">
+      <div id="trail16"></div>
+      <div class="rib16" data-i="0" data-t="聊天" onclick="pick16(0)"><span>聊天</span></div><div class="rib16" data-i="1" data-t="今天" onclick="pick16(1)"><span>今天</span></div><div class="rib16" data-i="2" data-t="记忆" onclick="pick16(2)"><span>记忆</span></div><div class="rib16" data-i="3" data-t="人格" onclick="pick16(3)"><span>人格</span></div><div class="rib16" data-i="4" data-t="空间" onclick="pick16(4)"><span>空间</span></div><div class="rib16" data-i="5" data-t="设置" onclick="pick16(5)"><span>设置</span></div>
+      <div id="cat16"><b>猫</b></div>
+    </div>
+  </div>
+  <div class="scr" data-scr="chat">
+    <div class="top"><button class="back" onclick="go(16,'home')">‹</button><div class="t">叶铎</div>
+      <button class="mini" onclick="go(16,'mod','空间',true)">小屋</button><button class="mini" onclick="go(16,'mod','记忆',true)">记忆</button></div>
+    <div class="msgs" data-msgs></div>
+    <div class="input"><div class="f">说点什么…</div><button class="circ">音</button></div>
+  </div>
+  <div class="scr" data-scr="mod">
+    <div class="top"><button class="back" data-back>‹</button><div class="t" data-title>记忆</div><div style="width:40px"></div></div>
+    <div class="body" data-modbody></div>
+  </div>
+  <div class="scr" data-scr="edit"></div>
 </section></div></div>
 
 <script>
@@ -660,7 +696,7 @@ function set45(n){tabs3=n;if(n==4&&cur3=='设置')cur3='今天';tab3(cur3);$$('#
 tab3('今天');
 const R8=$('#rooms8');R8.addEventListener('scroll',()=>{const k=Math.round(R8.scrollLeft/R8.clientWidth);$$('#dots8 i').forEach((d,i)=>{const z=Math.max(6,12-Math.abs(i-k)*3);d.style.width=d.style.height=z+'px';d.style.background=i==k?'#2b2b2b':'#999'})});
 // URL 直达：#s2 / #s3-chat / #s1-mod-记忆
-function route(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const[a,b,c]=h.split('-');const n=+a.slice(1);if(!n)return;sch(n,true);if(b){if(b=='tab')tab3(c);else if(b=='fan'){fan11(true)}else if(b=='sel'){sel12(+c)}else if(b=='room'){R8.scrollLeft=R8.clientWidth*(+c)}else if(b=='drawer')drawer(n,true);else if(b=='plus'){go(n,'chat');document.getElementById('plus4').style.display='block'}else go(n,b,c)}}
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const[a,b,c]=h.split('-');const n=+a.slice(1);if(!n)return;sch(n,true);if(b){if(b=='tab')tab3(c);else if(b=='fan'){n==16?fan16(true):fan11(true)}else if(b=='sel'){sel12(+c)}else if(b=='room'){R8.scrollLeft=R8.clientWidth*(+c)}else if(b=='drawer')drawer(n,true);else if(b=='plus'){go(n,'chat');document.getElementById('plus4').style.display='block'}else go(n,b,c)}}
 
 function fan11(o){const b=$('#btn11');o=o===undefined?!b.classList.contains('open'):o;b.classList.toggle('open',o);b.style.transform=o?'rotate(45deg)':'';$('#mask11').style.opacity=o?1:0;$('#mask11').style.pointerEvents=o?'auto':'none';$$('.fan11').forEach(e=>{e.style.opacity=o?1:0;e.style.transform=o?`translate(${e.dataset.x}px,${e.dataset.y}px) scale(1)`:'translate(0,0) scale(.3)'})}
 const D12={聊天:'07:42 今天下雨了，你带伞没？',今天:'主动消息已开 3 项 · 12:00 提醒去奶茶店',记忆:'事实 · 约定 · 经历，最近 10 条可撤销',人格:'人设、模型、QQ 语音、声音试听',空间:'小屋与表情包',设置:'渠道、搜索、语音、QQ、备份'};let i12=0;
@@ -671,6 +707,13 @@ w.addEventListener('pointerdown',e=>{a0=ang(e);w.setPointerCapture(e.pointerId)}
 w.addEventListener('pointermove',e=>{if(a0===null)return;let d=ang(e)-a0;if(d>180)d-=360;if(d<-180)d+=360;if(Math.abs(d)>40){sel12(i12+(d>0?1:-1));a0=ang(e)}});
 w.addEventListener('pointerup',()=>a0=null)})();
 sel12(0);
+
+let i16=0;
+function fan16(o){const sc=$('#s16');o=o===undefined?!sc.classList.contains('open16'):o;sc.classList.toggle('open16',o);$('#mask16').style.opacity=o?1:0;$('#mask16').style.pointerEvents=o?'auto':'none';
+ $$('.rib16').forEach((r,i)=>{r.style.transitionDelay=(o?i*0.04:0)+'s';r.style.transform=o?`rotate(${-15*i}deg)`:'rotate(0deg)'});
+ cat16(o?i16:0,o)}
+function cat16(i,o=true){const a=o?(-15*i-7.5):0;$('#cat16').style.transform=`rotate(${a}deg)`;$('#trail16').style.transform=`rotate(${o?-15*i:0}deg)`;$$('.rib16').forEach((r,k)=>r.classList.toggle('on',k==i&&o))}
+function pick16(i){i16=i;cat16(i);const t=$$('.rib16')[i].dataset.t;setTimeout(()=>{fan16(false);t=='聊天'?go(16,'chat'):go(16,'mod',t)},650)}
 route();
 </script>
 </body>
