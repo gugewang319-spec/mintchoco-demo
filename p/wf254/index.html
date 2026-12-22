@@ -9,8 +9,8 @@
 :root{--bg:#f4f4f4;--paper:#fff;--l1:#e6e6e6;--l2:#cfcfcf;--l3:#9a9a9a;--ink:#2b2b2b;--ink2:#666;--r:14px}
 html,body{height:100%;background:#d9d9d9;font:14px/1.45 -apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;color:var(--ink)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-#sw{position:fixed;top:0;left:0;right:0;height:44px;z-index:50;display:flex;gap:6px;align-items:center;justify-content:center;background:#1f1f1f;padding:0 8px}
-#sw button{flex:1;max-width:100px;height:30px;border-radius:15px;color:#bbb;font-size:12px;white-space:nowrap;padding:0 2px;border:1px solid #444}
+#sw{position:fixed;top:0;left:0;right:0;height:44px;z-index:50;display:flex;gap:6px;align-items:center;justify-content:safe center;overflow-x:auto;scrollbar-width:none;background:#1f1f1f;padding:0 8px}
+#sw button{flex:none;width:84px;height:30px;border-radius:15px;color:#bbb;font-size:12px;white-space:nowrap;padding:0 2px;border:1px solid #444}
 #sw button.on{background:#fff;color:#111;border-color:#fff;font-weight:600}
 #stage{position:fixed;top:44px;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center}
 .phone{position:relative;width:100%;height:100%;background:var(--bg);overflow:hidden}
@@ -70,6 +70,9 @@ textarea{width:100%;border:0;background:transparent;font:inherit;resize:none;out
   <button data-s="2">2 对话优先</button>
   <button data-s="3">3 轻底栏</button>
   <button data-s="4">4 极简通透</button>
+  <button data-s="5">5 恋与深空</button>
+  <button data-s="6">6 旅行青蛙</button>
+  <button data-s="7">7 Replika</button>
 </div>
 <div id="stage"><div class="phone" id="phone">
 <div class="toast" id="toast"></div>
@@ -257,13 +260,99 @@ textarea{width:100%;border:0;background:transparent;font:inherit;resize:none;out
   </div>
   <div class="scr" data-scr="edit"></div>
 </section>
+
+<!-- ================= 方案5 恋与深空式 ================= -->
+<section class="scheme" id="s5">
+  <div class="scr on" data-scr="home">
+    <div class="ph" style="position:absolute;inset:0;border:0">场景背景（小屋一角）</div>
+    <div class="ph" style="position:absolute;z-index:1;left:50%;transform:translateX(-50%);bottom:90px;width:190px;height:470px;border-radius:90px 90px 20px 20px;background:#d6d6d6">叶铎立绘<br>（点他会说一句话）</div>
+    <div style="position:absolute;z-index:2;left:12px;top:12px;font-size:12px;background:rgba(255,255,255,.88);border-radius:14px;padding:5px 10px" onclick="go(5,'mod','今天')">● QQ 在线 · 今日 ¥1.36 ›</div>
+    <button class="circ" style="position:absolute;z-index:2;right:12px;top:8px" onclick="go(5,'mod','设置')">⚙</button>
+    <button style="position:absolute;z-index:2;left:12px;top:150px;display:flex;flex-direction:column;align-items:center;gap:3px" onclick="go(5,'mod','记忆')"><span class="circ">罐</span><span class="tag" style="background:rgba(255,255,255,.8);border-radius:6px;padding:0 4px">记忆</span></button>
+    <button style="position:absolute;z-index:2;left:12px;top:220px;display:flex;flex-direction:column;align-items:center;gap:3px" onclick="go(5,'mod','人格')"><span class="circ">镜</span><span class="tag" style="background:rgba(255,255,255,.8);border-radius:6px;padding:0 4px">人格</span></button>
+    <button style="position:absolute;z-index:2;left:12px;top:290px;display:flex;flex-direction:column;align-items:center;gap:3px" onclick="go(5,'mod','空间')"><span class="circ">屋</span><span class="tag" style="background:rgba(255,255,255,.8);border-radius:6px;padding:0 4px">空间</span></button>
+    <div style="position:absolute;z-index:2;left:50%;transform:translateX(-50%);top:120px;background:#fff;border:1px solid var(--l2);border-radius:14px;padding:6px 12px;font-size:12.5px;white-space:nowrap">今天下雨了，你带伞没？</div>
+    <button onclick="go(5,'phone')" style="position:absolute;z-index:2;right:18px;bottom:calc(24px + env(safe-area-inset-bottom));width:64px;height:84px;border-radius:14px;background:#2b2b2b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px">手机<span style="position:absolute;top:-6px;right:-6px;background:#888;border-radius:10px;padding:0 6px;font-size:11px">2</span></button>
+  </div>
+  <div class="scr" data-scr="phone" style="background:rgba(0,0,0,.35);align-items:center;justify-content:center">
+    <div style="width:86%;height:86%;background:var(--bg);border-radius:28px;border:6px solid #2b2b2b;display:flex;flex-direction:column;overflow:hidden">
+      <div class="top"><button class="back" onclick="go(5,'home')">×</button><div class="t">手机 · 消息</div><div style="width:40px"></div></div>
+      <div class="row" onclick="go(5,'chat')"><div class="ph" style="width:44px;height:44px;border-radius:50%;font-size:9px">头像</div><div class="tx"><div style="display:flex"><b style="flex:1">叶铎</b><span class="muted">07:42</span></div><div class="muted">挺好的，刚把小屋的书架整理了一下。</div></div></div>
+      <div class="line" style="margin:0 18px"></div>
+      <div class="sec">他主动找你</div>
+      <div class="row"><span class="tx muted">随机检查已开 3 项 · 12:00 提醒去奶茶店</span></div>
+      <div style="flex:1"></div>
+      <div class="muted" style="text-align:center;padding:10px">点聊天后整屏展开，不留底栏</div>
+    </div>
+  </div>
+  <div class="scr" data-scr="chat">
+    <div class="top"><button class="back" onclick="go(5,'phone')">‹</button><div class="t">叶铎</div>
+      <button class="mini" onclick="go(5,'mod','空间',true)">小屋</button><button class="mini" onclick="go(5,'mod','记忆',true)">记忆</button></div>
+    <div class="msgs" data-msgs></div>
+    <div class="input"><div class="f">说点什么…</div><button class="circ">音</button></div>
+  </div>
+  <div class="scr" data-scr="mod">
+    <div class="top"><button class="back" data-back>‹</button><div class="t" data-title>记忆</div><div style="width:40px"></div></div>
+    <div class="body" data-modbody></div>
+  </div>
+  <div class="scr" data-scr="edit"></div>
+</section>
+<!-- ================= 方案6 旅行青蛙式 ================= -->
+<section class="scheme" id="s6">
+  <div class="scr on" data-scr="home">
+    <div class="ph" style="position:absolute;inset:0;border:0;align-items:flex-start;padding-top:24px">整屏都是小屋（没有底栏、没有菜单）</div>
+    <div class="ph" style="position:absolute;z-index:1;left:44%;top:330px;width:90px;height:170px;border-radius:44px 44px 12px 12px;background:#d2d2d2" onclick="go(6,'chat')">叶铎<br>点他聊天</div>
+    <button style="position:absolute;z-index:2;left:28px;top:90px;display:flex;flex-direction:column;align-items:center;gap:3px" onclick="go(6,'mod','今天')"><span class="circ">信</span><span class="tag" style="background:rgba(255,255,255,.8);border-radius:6px;padding:0 4px">信箱·今天</span></button>
+    <button style="position:absolute;z-index:2;right:28px;top:120px;display:flex;flex-direction:column;align-items:center;gap:3px" onclick="go(6,'mod','记忆')"><span class="circ">罐</span><span class="tag" style="background:rgba(255,255,255,.8);border-radius:6px;padding:0 4px">糖罐·记忆</span></button>
+    <button style="position:absolute;z-index:2;left:30px;top:420px;display:flex;flex-direction:column;align-items:center;gap:3px" onclick="go(6,'mod','人格')"><span class="circ">镜</span><span class="tag" style="background:rgba(255,255,255,.8);border-radius:6px;padding:0 4px">镜子·人格</span></button>
+    <button style="position:absolute;z-index:2;right:26px;top:470px;display:flex;flex-direction:column;align-items:center;gap:3px" onclick="go(6,'mod','空间')"><span class="circ">柜</span><span class="tag" style="background:rgba(255,255,255,.8);border-radius:6px;padding:0 4px">柜子·表情包</span></button>
+    <button style="position:absolute;z-index:2;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.7);border:1px solid var(--l2);font-size:12px" onclick="go(6,'mod','设置')">⚙</button>
+    <div class="tag" style="position:absolute;z-index:2;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center">长按屋里任意处显示所有物件名字</div>
+  </div>
+  <div class="scr" data-scr="chat">
+    <div class="top"><button class="back" onclick="go(6,'home')">‹</button><div class="t">叶铎</div>
+      <button class="mini" onclick="go(6,'mod','空间',true)">小屋</button><button class="mini" onclick="go(6,'mod','记忆',true)">记忆</button></div>
+    <div class="msgs" data-msgs></div>
+    <div class="input"><div class="f">说点什么…</div><button class="circ">音</button></div>
+  </div>
+  <div class="scr" data-scr="mod">
+    <div class="top"><button class="back" data-back>‹</button><div class="t" data-title>记忆</div><div style="width:40px"></div></div>
+    <div class="body" data-modbody></div>
+  </div>
+  <div class="scr" data-scr="edit"></div>
+</section>
+<!-- ================= 方案7 Replika 式 ================= -->
+<section class="scheme" id="s7">
+  <div class="scr on" data-scr="home">
+    <div class="top" style="justify-content:space-between"><span class="muted" style="padding-left:6px" onclick="go(7,'mod','今天')">● QQ 在线 · 今日 ¥1.36 ›</span><button class="circ" onclick="toast('今天的约定和主动消息')">铃</button></div>
+    <div class="ph" style="flex:1;margin:0 0 0;border-left:0;border-right:0">小屋房间<br>叶铎全身站在中间</div>
+    <div style="padding:10px 12px;background:var(--bg)"><button onclick="go(7,'chat')" style="width:100%;height:44px;border-radius:22px;background:#fff;border:1px solid var(--l2);text-align:left;padding:0 16px;color:var(--l3)">和叶铎说点什么…</button></div>
+    <div class="tab">
+      <button class="on"><i></i>小屋</button>
+      <button onclick="go(7,'mod','记忆',false,'home')"><i></i>记忆</button>
+      <button onclick="go(7,'mod','人格',false,'home')"><i></i>人格</button>
+      <button onclick="go(7,'mod','设置',false,'home')"><i></i>设置</button>
+    </div>
+  </div>
+  <div class="scr" data-scr="chat">
+    <div class="top"><button class="back" onclick="go(7,'home')">‹</button><div class="t">叶铎</div>
+      <button class="mini" onclick="go(7,'mod','空间',true)">小屋</button><button class="mini" onclick="go(7,'mod','记忆',true)">记忆</button></div>
+    <div class="msgs" data-msgs></div>
+    <div class="input"><div class="f">说点什么…</div><button class="circ">音</button></div>
+  </div>
+  <div class="scr" data-scr="mod">
+    <div class="top"><button class="back" data-back>‹</button><div class="t" data-title>记忆</div><div style="width:40px"></div></div>
+    <div class="body" data-modbody></div>
+  </div>
+  <div class="scr" data-scr="edit"></div>
+</section>
 </div></div>
 
 <script>
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 let S=1, ret={1:null,2:null,3:null}, tabs3=5, cur3='今天';
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',1400)}
-function sch(n,keep){S=n;$$('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.s==n));$$('.scheme').forEach(x=>x.classList.toggle('on',x.id=='s'+n));if(!keep)history.replaceState(null,'','#s'+n)}
+function sch(n,keep){S=n;$$('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.s==n));$$('.scheme').forEach(x=>x.classList.toggle('on',x.id=='s'+n));if(!keep)history.replaceState(null,'','#s'+n);const ab=$('#sw button.on');ab&&ab.scrollIntoView({inline:'center',block:'nearest'})}
 $$('#sw button').forEach(b=>b.onclick=()=>sch(+b.dataset.s));
 
 const MSG=`<div class="day">今天 07:42</div>
