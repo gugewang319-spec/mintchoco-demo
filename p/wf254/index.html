@@ -73,6 +73,8 @@ textarea{width:100%;border:0;background:transparent;font:inherit;resize:none;out
   <button data-s="5">5 恋与深空</button>
   <button data-s="6">6 旅行青蛙</button>
   <button data-s="7">7 Replika</button>
+  <button data-s="8">8 剖面小楼</button>
+  <button data-s="9">9 女神异闻录</button>
 </div>
 <div id="stage"><div class="phone" id="phone">
 <div class="toast" id="toast"></div>
@@ -346,6 +348,67 @@ textarea{width:100%;border:0;background:transparent;font:inherit;resize:none;out
   </div>
   <div class="scr" data-scr="edit"></div>
 </section>
+
+<!-- ================= 方案8 剖面小楼 ================= -->
+<section class="scheme" id="s8">
+  <div class="scr on" data-scr="home">
+    <div style="flex:none;height:34px;display:flex;align-items:center;justify-content:center;font-size:12px" class="muted">● QQ 在线 · 今日 ¥1.36 · 左右滑换房间</div>
+    <div id="rooms8" style="flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none"><div style="flex:none;width:100%;height:100%;scroll-snap-align:center;position:relative;padding:14px">
+   <div style="display:flex;align-items:center"><span class="h1">客厅</span><span class="muted" style="margin-left:8px">今天 · 和叶铎聊天</span><button class="mini" style="margin-left:8px" onclick="go(8,'mod','今天')">今天 ›</button></div>
+   <div class="ph" style="position:absolute;left:14px;right:14px;top:60px;bottom:120px;border-radius:18px" onclick="go(8,'chat')">叶铎坐在沙发上<br>点他聊天</div>
+   <button class="cta" style="position:absolute;left:40px;right:40px;bottom:50px" onclick="go(8,'chat')">和叶铎聊天</button>
+  </div><div style="flex:none;width:100%;height:100%;scroll-snap-align:center;position:relative;padding:14px">
+   <div style="display:flex;align-items:center"><span class="h1">书房</span><span class="muted" style="margin-left:8px">记忆</span></div>
+   <div class="ph" style="position:absolute;left:14px;right:14px;top:60px;bottom:120px;border-radius:18px" onclick="go(8,'mod','记忆')">书架上的糖果罐 = 记忆</div>
+   <button class="cta" style="position:absolute;left:40px;right:40px;bottom:50px" onclick="go(8,'mod','记忆')">进书房</button>
+  </div><div style="flex:none;width:100%;height:100%;scroll-snap-align:center;position:relative;padding:14px">
+   <div style="display:flex;align-items:center"><span class="h1">衣帽间</span><span class="muted" style="margin-left:8px">人格</span></div>
+   <div class="ph" style="position:absolute;left:14px;right:14px;top:60px;bottom:120px;border-radius:18px" onclick="go(8,'mod','人格')">镜子与衣柜 = 人设、模型、声音</div>
+   <button class="cta" style="position:absolute;left:40px;right:40px;bottom:50px" onclick="go(8,'mod','人格')">进衣帽间</button>
+  </div><div style="flex:none;width:100%;height:100%;scroll-snap-align:center;position:relative;padding:14px">
+   <div style="display:flex;align-items:center"><span class="h1">阁楼</span><span class="muted" style="margin-left:8px">空间</span></div>
+   <div class="ph" style="position:absolute;left:14px;right:14px;top:60px;bottom:120px;border-radius:18px" onclick="go(8,'mod','空间')">小屋布置与表情包柜</div>
+   <button class="cta" style="position:absolute;left:40px;right:40px;bottom:50px" onclick="go(8,'mod','空间')">进阁楼</button>
+  </div><div style="flex:none;width:100%;height:100%;scroll-snap-align:center;position:relative;padding:14px">
+   <div style="display:flex;align-items:center"><span class="h1">工具间</span><span class="muted" style="margin-left:8px">设置</span></div>
+   <div class="ph" style="position:absolute;left:14px;right:14px;top:60px;bottom:120px;border-radius:18px" onclick="go(8,'mod','设置')">配电箱 = 渠道、QQ、备份</div>
+   <button class="cta" style="position:absolute;left:40px;right:40px;bottom:50px" onclick="go(8,'mod','设置')">进工具间</button>
+  </div></div>
+    <div id="dots8" style="position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;gap:6px;align-items:center;justify-content:center"><i data-d="0" style="display:block;border-radius:50%;background:#999;width:12px;height:12px"></i><i data-d="1" style="display:block;border-radius:50%;background:#999;width:6px;height:6px"></i><i data-d="2" style="display:block;border-radius:50%;background:#999;width:6px;height:6px"></i><i data-d="3" style="display:block;border-radius:50%;background:#999;width:6px;height:6px"></i><i data-d="4" style="display:block;border-radius:50%;background:#999;width:6px;height:6px"></i></div>
+  </div>
+  <div class="scr" data-scr="chat">
+    <div class="top"><button class="back" onclick="go(8,'home')">‹</button><div class="t">叶铎</div>
+      <button class="mini" onclick="go(8,'mod','空间',true)">小屋</button><button class="mini" onclick="go(8,'mod','记忆',true)">记忆</button></div>
+    <div class="msgs" data-msgs></div>
+    <div class="input"><div class="f">说点什么…</div><button class="circ">音</button></div>
+  </div>
+  <div class="scr" data-scr="mod">
+    <div class="top"><button class="back" data-back>‹</button><div class="t" data-title>记忆</div><div style="width:40px"></div></div>
+    <div class="body" data-modbody></div>
+  </div>
+  <div class="scr" data-scr="edit"></div>
+</section>
+
+<!-- ================= 方案9 女神异闻录5 式 ================= -->
+<section class="scheme" id="s9">
+  <div class="scr on" data-scr="home" style="background:#e2e2e2">
+    <div class="ph" style="position:absolute;right:-20px;bottom:0;width:230px;height:620px;border-radius:110px 110px 0 0;background:#cfcfcf;border:0">叶铎半身立绘</div>
+    <div style="position:absolute;z-index:2;left:14px;top:14px;transform:rotate(-3deg);background:#fff;padding:4px 10px;font-size:12px;border:1px solid #bbb">QQ 在线 · 今日 ¥1.36</div>
+    <div style="position:absolute;z-index:2;left:22px;top:90px"><button onclick="go(9,'chat')" style="display:block;transform:rotate(-7deg) translateX(0px);margin:10px 0;background:#2b2b2b;color:#fff;font-weight:800;font-size:34px;padding:2px 14px;clip-path:polygon(4% 0,100% 6%,96% 100%,0 92%)">聊天</button><button onclick="go(9,'mod','今天')" style="display:block;transform:rotate(-4deg) translateX(6px);margin:10px 0;background:#2b2b2b;color:#fff;font-weight:800;font-size:26px;padding:2px 14px;clip-path:polygon(4% 0,100% 6%,96% 100%,0 92%)">今天</button><button onclick="go(9,'mod','记忆')" style="display:block;transform:rotate(-8deg) translateX(12px);margin:10px 0;background:#2b2b2b;color:#fff;font-weight:800;font-size:30px;padding:2px 14px;clip-path:polygon(4% 0,100% 6%,96% 100%,0 92%)">记忆</button><button onclick="go(9,'mod','人格')" style="display:block;transform:rotate(-3deg) translateX(18px);margin:10px 0;background:#2b2b2b;color:#fff;font-weight:800;font-size:26px;padding:2px 14px;clip-path:polygon(4% 0,100% 6%,96% 100%,0 92%)">人格</button><button onclick="go(9,'mod','空间')" style="display:block;transform:rotate(-6deg) translateX(24px);margin:10px 0;background:#2b2b2b;color:#fff;font-weight:800;font-size:24px;padding:2px 14px;clip-path:polygon(4% 0,100% 6%,96% 100%,0 92%)">空间</button><button onclick="go(9,'mod','设置')" style="display:block;transform:rotate(-4deg) translateX(30px);margin:10px 0;background:#2b2b2b;color:#fff;font-weight:800;font-size:18px;padding:2px 14px;clip-path:polygon(4% 0,100% 6%,96% 100%,0 92%)">设置</button></div>
+    <div style="position:absolute;z-index:2;left:22px;bottom:calc(30px + env(safe-area-inset-bottom));transform:rotate(-2deg);background:#fff;border:1px solid #bbb;padding:6px 10px;font-size:12.5px;max-width:200px">叶铎：今天下雨了，你带伞没？</div>
+  </div>
+  <div class="scr" data-scr="chat">
+    <div class="top"><button class="back" onclick="go(9,'home')">‹</button><div class="t">叶铎</div>
+      <button class="mini" onclick="go(9,'mod','空间',true)">小屋</button><button class="mini" onclick="go(9,'mod','记忆',true)">记忆</button></div>
+    <div class="msgs" data-msgs></div>
+    <div class="input"><div class="f">说点什么…</div><button class="circ">音</button></div>
+  </div>
+  <div class="scr" data-scr="mod">
+    <div class="top"><button class="back" data-back>‹</button><div class="t" data-title>记忆</div><div style="width:40px"></div></div>
+    <div class="body" data-modbody></div>
+  </div>
+  <div class="scr" data-scr="edit"></div>
+</section>
 </div></div>
 
 <script>
@@ -448,8 +511,9 @@ function set45(n){tabs3=n;if(n==4&&cur3=='设置')cur3='今天';tab3(cur3);$$('#
  $$('button',sw)[0].style.background='#2b2b2b';$$('button',sw)[0].style.color='#fff';
 })();
 tab3('今天');
+const R8=$('#rooms8');R8.addEventListener('scroll',()=>{const k=Math.round(R8.scrollLeft/R8.clientWidth);$$('#dots8 i').forEach((d,i)=>{const z=Math.max(6,12-Math.abs(i-k)*3);d.style.width=d.style.height=z+'px';d.style.background=i==k?'#2b2b2b':'#999'})});
 // URL 直达：#s2 / #s3-chat / #s1-mod-记忆
-function route(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const[a,b,c]=h.split('-');const n=+a.slice(1);if(!n)return;sch(n,true);if(b){if(b=='tab')tab3(c);else if(b=='drawer')drawer(n,true);else if(b=='plus'){go(n,'chat');document.getElementById('plus4').style.display='block'}else go(n,b,c)}}
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const[a,b,c]=h.split('-');const n=+a.slice(1);if(!n)return;sch(n,true);if(b){if(b=='tab')tab3(c);else if(b=='room'){R8.scrollLeft=R8.clientWidth*(+c)}else if(b=='drawer')drawer(n,true);else if(b=='plus'){go(n,'chat');document.getElementById('plus4').style.display='block'}else go(n,b,c)}}
 route();
 </script>
 </body>
